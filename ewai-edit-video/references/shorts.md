@@ -119,7 +119,7 @@ Start each short's export as soon as it's verified, then go on editing the next 
 3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP. Relay any `CHECK THIS` file it writes.
 4. Move the normalized file into the same `yt_shorts/` folder the raw take came from, as **`<raw base name>-export.mp4`** (e.g. `v16 1 - Short_2026-12-03 09-22-05-export.mp4`). `ewai-publish-video` uploads the `-export` file in place of the raw one beside it, and pairs it with `## Short K` by the leading number.
 5. `ffprobe` it: 1080×1920, 30 fps, audio present, and a duration matching the Tella timeline. Pull one frame with ffmpeg to confirm the captions are burned in.
-6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Don't delete anything.
+6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Sam confirmed this layout on 2026-12-03, so do it every time. Don't delete anything.
 
 ### 9. Report (once, at the end of the batch)
 
