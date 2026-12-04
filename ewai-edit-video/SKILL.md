@@ -1,6 +1,6 @@
 ---
 name: "ewai-edit-video"
-description: "Edit an Everyday With AI recording in Tella into a polished video using the project's production script, visualization clips and screen recordings. Claude records missing screen-recording and B-roll beats itself (real browser and Mac app footage in 4K), places them in Tella and adds matching click and typing sounds; it also does recordings on their own when asked (\"record screen recording 7\", \"do the recordings for video 15\"), end to end: one preflight checklist for Sam, building missing results it can make (Claude Design decks, PowerPoint baselines, claude.ai chats, cross-check workbooks), automatic retakes, an index of clips, and closing every window and helper file it opened. When asked, export the 4K master with cleaned captions and a chapters.md into fcp_export/ for ewai-publish-video. Long-form YouTube (16:9) is defined; short-form is TBD."
+description: "Edit an Everyday With AI recording in Tella into a polished video using the project's production script, visualization clips and screen recordings. Claude records missing screen-recording and B-roll beats itself (real browser and Mac app footage in 4K), places them in Tella and adds matching click and typing sounds; it also does recordings on their own when asked (\"record screen recording 7\", \"do the recordings for video 15\"), end to end: one preflight checklist for Sam, building missing results it can make (Claude Design decks, PowerPoint baselines, claude.ai chats, cross-check workbooks), automatic retakes, an index of clips, and closing every window and helper file it opened. When asked, export the 4K master with cleaned captions and a chapters.md into fcp_export/ for ewai-publish-video. Also edits batches of vertical YouTube Shorts recorded in OBS (\"edit the shorts for video 16\"): uploads each to Tella in order, trims and tightens it, burns in word-highlighted captions corrected against the prompter script, adds on-screen phrase pop-ups and punch-ins, reading the takes, prompter script and package from the video's yt_shorts/ folder, then downloads each processed short from Tella, normalizes it and saves it back into that yt_shorts/ folder as a -export.mp4 beside the raw take, for ewai-publish-video."
 ---
 
 # Everyday With AI — Edit Video in Tella
@@ -20,7 +20,7 @@ Work through the Tella MCP tools. Do not export or publish unless asked. When Sa
 ## Formats
 
 - **Long-form YouTube (16:9, 1920×1080):** fully defined below.
-- **Short-form (vertical clips):** TBD. Different instructions and UI treatment will be added later. If asked to edit a short, say the short-form rules aren't defined yet and ask Sam how he wants it handled before touching anything.
+- **Shorts (9:16, 1080×1920):** OBS recordings in `videos/video NN - <slug>/yt_shorts/`, which also holds the shorts script and package. They're edited one after another, and the processed files are downloaded from Tella back into that same folder. Read `references/shorts.md` and follow it in place of the long-form steps below.
 
 ## Inputs
 
