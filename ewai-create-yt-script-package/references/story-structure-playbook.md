@@ -21,7 +21,7 @@ Write the hook last-pass: after the body is drafted, check that every promise in
 
 Prefer a numbered body when the material is a set of steps, levels, tools, settings, mistakes or comparisons. Each numbered item becomes one `## Section N – Title` (or a clearly signposted beat inside a section).
 
-- **Signpost every item out loud** with its number and name: "Level two: writing a good order." "Setting number four, and this is the one almost nobody checks." The edit uses these lines for the counter overlay and chapters.
+- **Signpost every item out loud** with its number and name: "Level two: writing a good order." "Setting number four, and this is the one almost nobody checks." The edit uses these lines for chapters, and each one gets a `[OVERLAY: OVnn topic — NN / Title / total]` line (see SKILL.md, "Plan on-camera overlays").
 - **Order by escalation.** Easiest/most common first, most powerful or surprising last. Say so when it helps ("each level builds on the last").
 - **Keep items balanced.** Roughly 60–120 seconds each for a 10–14 minute video. An item that needs more is probably two items.
 - Experiments and comparisons are numbered spines too ("I built the same app at all six effort levels"): same setup, same rubric, scored on screen, verdict at the end.
