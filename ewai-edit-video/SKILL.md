@@ -1,6 +1,6 @@
 ---
 name: "ewai-edit-video"
-description: "Edit an Everyday With AI recording in Tella into a polished video using the project's production script, visualization clips and screen recordings. Claude records missing screen-recording and B-roll beats itself (real browser and Mac app footage in 4K), places them in Tella and adds matching click and typing sounds; it also does recordings on their own when asked (\"record screen recording 7\", \"do the recordings for video 15\"), end to end: one preflight checklist for Sam, building missing results it can make (Claude Design decks, PowerPoint baselines, claude.ai chats, cross-check workbooks), automatic retakes, an index of clips, and closing every window and helper file it opened. When asked, export the 4K master with cleaned captions and a chapters.md into fcp_export/ for ewai-publish-video. Also edits batches of vertical YouTube Shorts recorded in OBS (\"edit the shorts for video 16\"): uploads each to Tella in order, trims and tightens it, burns in word-highlighted captions corrected against the prompter script, adds on-screen phrase pop-ups and punch-ins, reading the takes, prompter script and package from the video's yt_shorts/ folder, then downloads each processed short from Tella, normalizes it and saves it back into that yt_shorts/ folder as a -export.mp4 beside the raw take, for ewai-publish-video."
+description: "Edit an Everyday With AI recording in Tella into a polished video using the project's production script, visualization clips and screen recordings. Claude records missing screen-recording and B-roll beats itself (real browser and Mac app footage in 4K), places them in Tella and adds matching click and typing sounds; builds any missing visualization clip with ewai-create-yt-visualizations before placing it; it also does recordings on their own when asked (\"record screen recording 7\", \"do the recordings for video 15\"), end to end: one preflight checklist for Sam, building missing results it can make (Claude Design decks, PowerPoint baselines, claude.ai chats, cross-check workbooks), automatic retakes, an index of clips, and closing every window and helper file it opened. When asked, export the 4K master with cleaned captions and a chapters.md into fcp_export/ for ewai-publish-video. Also edits batches of vertical YouTube Shorts recorded in OBS (\"edit the shorts for video 16\"): uploads each to Tella in order, trims and tightens it, burns in word-highlighted captions corrected against the prompter script, adds on-screen phrase pop-ups and punch-ins, reading the takes, prompter script and package from the video's yt_shorts/ folder, then downloads each processed short from Tella, normalizes it and saves it back into that yt_shorts/ folder as a -export.mp4 beside the raw take, for ewai-publish-video."
 ---
 
 # Everyday With AI — Edit Video in Tella
@@ -28,7 +28,7 @@ Work through the Tella MCP tools. Do not export or publish unless asked. When Sa
 2. **Project folder** (on Sam's computer, usually `Everyday With AI/videos/video NN - <slug>/`). Use the **highest-numbered** version of each folder. The script, viz and B-roll versions can differ (e.g. script v2 with viz v1); use the newest of each that exists.
    - `yt_production_package_vN/production_script_vN.md` – the edit plan. Every section has a `### Tella edit map` table when present (v2+).
    - `yt_production_package_vN/visualization_requirements_vN.md` and `b_roll_requirements_vN.md` – context for each asset.
-   - `yt_video_vizualizations_vN/NN_name_4k30.mp4` – rendered viz clips (made by `ewai-create-yt-visualizations`).
+   - `yt_video_vizualizations_vN/NN_name_4k30.mp4` – rendered viz clips (made by `ewai-create-yt-visualizations`). Look each clip up across **all** viz version folders, newest first: a later folder may hold only the clips that were rebuilt. A clip found in none of them is built during the edit (step 5, "Missing visualization clips").
    - B-roll files named in the edit map. Search the whole project folder (`find . -iname '*<name>*'`), not just `b-roll/`: they also turn up in `screen_studio_recording/` and elsewhere.
    - `yt_screen_recordings_vN/NN_<name>_4k30.mp4` – clean screen recordings Claude made for specific script sections (`NN` = section number). They're silent and usually look better than Sam's live capture. Each has an `NN_<name>_4k30.events.json` beside it (when each click, key press and typing run happens), which drives the UI sounds (step 7). When Sam asks to use them, they replace the screen footage for that section's beats (step 5, "Replacement screen recordings"). Claude also records new ones for beats with no footage (see "Screen recordings and B-roll: Claude records them").
    - `fcp_export/` – where the final export, its `.srt` and `chapters.md` go (step 12). It's gitignored.
@@ -43,6 +43,7 @@ Sam's rule: **Claude solves video problems on its own and brings him only what h
 
 **Fix without asking** (each of these was once asked about and shouldn't have been):
 - Recording beats that have no footage during an edit: the edit request is the go-ahead. Never ask "should I run the recording pass?". The preflight message lists only what Sam must physically do, then the pass runs.
+- Visualization beats with no rendered clip: build them with `ewai-create-yt-visualizations` (step 5). Never ask "should I make the missing viz?".
 - Narration running ahead of or behind a clip: move the in-point, split the layout with a jump cut, or re-record the clip paced to the transcript.
 - A clip that loops or is too short: re-record it (step 5).
 - A beat that opens on the wrong thing (e.g. keys before the test document): reorder or split its coverage so it follows the narration.
@@ -134,7 +135,7 @@ Rules:
 
 ## Workflow
 
-Create a task list: record missing screen and B-roll footage (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, zooms, UI sounds, badge, blurs → verify & report.
+Create a task list: record missing screen and B-roll footage (if any) → build missing viz clips (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, zooms, UI sounds, badge, blurs → verify & report.
 
 ### 1. Inventory
 
@@ -217,6 +218,16 @@ Files live on Sam's Mac. Run the commands below with `Bash` when this session ru
 4. If the Mac can't reach `tella-prod-tella-raw.s3.us-east-2.amazonaws.com`, stage the files and PUT from the container instead; that needs the host on the session's network allowlist (claude.ai Settings → Capabilities).
 
 Media uploaded in Tella's own editor has no `sourceId` and can't be placed through the API.
+
+**Missing visualization clips** – a `Visualization` beat whose `NN_name_4k30.mp4` is in no `yt_video_vizualizations_vN/` folder (and isn't already a clip in the Tella video):
+
+1. Collect every missing filename first, so one run builds them all. If only the `.html` exists, list it too: the clip still needs rendering.
+2. Run the `ewai-create-yt-visualizations` skill (Skill tool) for the project folder, naming exactly those files, e.g. `args: "video 15 project folder; build only 03_cost_breakdown.html and 07_final_recap.html"`. Don't write or render visualization HTML in this skill: that skill owns the visual system, the file contract, number checks against `analysis/` and the 4K render.
+3. Let it pick its own version folder. The new clips land in the next `yt_video_vizualizations_vN/`, which is why clips are looked up across all versions.
+4. Upload and place the new clips like any other viz clip (below).
+5. In the report, list each clip that was built and the folder it's in, so Sam can review the visuals.
+
+If the build fails or the visual needs a decision the script and visualization brief don't settle, place nothing for that beat, keep the rest of the edit going, and say in the report what's blocking it.
 
 **Visualization beats** – full-frame video overlay (`add_media_overlay` in the batch):
 
