@@ -1,6 +1,6 @@
 # Everyday With AI visualization system
 
-Use this reference for every visualization created by the skill. The eight files in `../assets/layout-library/` provide foreground layout patterns. The HyperFrames shell and Scatter Drift background in `../assets/base-visualization.html` are the canonical presentation layer.
+Use this reference for every visualization and on-camera overlay created by the skill. The design language is **Paper Studio** (approved by Sam on 2026-12-06): the existing light tokens plus a small set of motion patterns borrowed from explainer channels — numbered reveals with a progress counter, source receipts, before → after stats, struck-out old advice, and on-camera overlays. The twelve files in `../assets/layout-library/` provide foreground layout patterns. The HyperFrames shell and Scatter Drift background in `../assets/base-visualization.html` are the canonical presentation layer.
 
 ## The visual standard
 
@@ -100,12 +100,53 @@ Choose the closest file and adapt its structure without changing the visual lang
 | Activity versus result review | `06-review-the-result.html` | A small contrast plus a three-part evaluation |
 | Reusable prompt or pattern set | `07-three-reusable-prompts.html` | Three compact examples with one shared formula |
 | Final recap | `08-final-recap.html` | A short three-step summary and one verdict |
+| Numbered item in a list video | `09-numbered-reveal.html` | "Habit 2 of 5": done rows, one active row, grey placeholder bars for what's still to come, a `2 / 5` counter pill |
+| Source receipt | `10-source-receipt.html` | A real page's exact sentence, highlighted, with one "what it means" line |
+| Before → after number | `11-stat-before-after.html` | One measured change: struck-through old value, large teal new value, one verdict |
+| Old advice → current guidance | `12-old-advice-current-guidance.html` | Two or three struck-out myths next to the one current rule |
 
 For architecture, hierarchy, timeline, funnel, or cause/effect concepts that do not fit exactly, combine only the smallest relevant pieces from these patterns while retaining the shared canvas, type scale, spacing, color roles, and Scatter Drift shell.
 
 The canonical files intentionally do not contain the binary logo data. Run `scripts/apply_brand_mark.py` after generating the package to add the final mark.
 
-## Logo treatment
+## Paper Studio patterns
+
+These patterns come from the approved design boards. Use them when the script calls for them; they don't replace the eight original layouts.
+
+### Numbered reveal (list videos)
+
+- Use for every numbered item of a list or levels video (the script's Story spine has a `Count`). One visualization per item is not required; use it where the item needs a visual, and let the on-camera topic overlay carry the count elsewhere.
+- Rows: done rows plain, the current row in `--blue-soft` with a `--blue` border and a filled blue number, upcoming rows as grey placeholder bars (`#e3e7eb` / `#eef1f4`) at falling opacity (.55, .4, .3). Never write the upcoming items' text: the placeholders keep the open loop.
+- Counter pill top right: monospace, `N / total`, white with a quiet border.
+- Motion: container rises, done rows appear together, the active row slides in 16px from the left and gets the one payoff glow, placeholders fade in last without motion.
+
+### Receipts
+
+- **Source card** (`10`): a light browser frame (three grey dots and a monospace URL chip) tilted `-1.2deg`, placeholder lines for the surrounding text, and only the quoted sentence as real text, highlighted with `#fde58a` (the only use of yellow). The quote is word for word from the source the script names; the URL chip shows the real domain and path from the script. Motion: the card rises, then the highlight sweeps left → right once (animate `background-size` from `0 100%` to `100% 100%` over 700ms). This is a full-screen visualization, never an overlay.
+- **Stat** (`11`): before value in orange-brown `#b4601c` with a strikethrough, after value large in teal. Numbers only from the script or `analysis/`. Mark nothing as `[SAMPLE]` in a real package.
+- **Old advice → current guidance** (`12`): struck-out lines in `#9aa3ab` with an orange strike, the current rule in a teal-soft card. Strike lines draw left → right one after another (scaleX on a pseudo-element), then the rule card enters with the payoff glow.
+
+### "Make it pop" chip
+
+A small white chip under a stage: struck-out monospace label in orange → arrow → the better instruction in semibold. Use once per visual at most, for a vague instruction rewritten as a concrete one.
+
+## On-camera overlays
+
+Overlays sit on top of Sam's on-camera footage in Tella. They are rendered by `scripts/render_overlays.py` to transparent PNGs and animated by Tella, so they carry no CSS animation. Four types, all built from the tokens above:
+
+| Type | Where (1920×1080 artboard) | What it shows | Limits |
+|---|---|---|---|
+| `topic` | Top strip: pill at left 56px / top 44px, progress segments top right | Item number in a blue monospace chip, the item title, one segment per item (done white, current blue with a white ring, upcoming translucent) | One per numbered item, at the item's first on-camera beat. Title ≤ 5 words |
+| `card` | Right column, left edge 1304px, top 200px, 560px wide | Blue monospace label plus 2–3 short items with teal dots | Label ≤ 5 words, each item ≤ 6 words |
+| `stat` | Right column under a card that shares its time, else at the card position | One number or `before -> after`, with a caption | Caption ≤ 6 words; numbers only from the script or analysis |
+| `pop` | Centred, bottom band (bottom edge 1010px) | Two to five spoken words in an ink pill; `*words*` get the blue highlight | At most one per minute of on-camera time; must be words Sam actually says |
+
+- Keep overlays off Sam's face. Sam sits centre frame in the on-camera punch-in, so the right column and the top strip are clear. If the frame shows him right of centre, `ewai-edit-video` mirrors the card column to the left (left edge 56px).
+- Never more than two overlays on screen at once (the topic strip plus one other).
+- No overlays on screen-recording, B-roll or visualization beats.
+- Overlays don't repeat a full-screen visualization that plays in the same beat range.
+
+
 
 Use only `../assets/everyday-with-ai-logo.png`. Do not redraw, recolor, edit, or generate a replacement.
 

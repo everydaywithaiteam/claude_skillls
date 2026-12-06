@@ -49,6 +49,40 @@ def visible_word_count(html: str) -> int:
     return len(re.findall(r"\b[\w’'-]+\b", without_tags))
 
 
+OVERLAY_RE = re.compile(r"^OV(\d{2})_(topic|card|stat|pop)\.png$")
+
+
+def validate_overlays(folder: Path, errors: list[str]) -> None:
+    import json
+
+    names = sorted(path.name for path in folder.iterdir())
+    pngs = [name for name in names if OVERLAY_RE.fullmatch(name)]
+    extra = [name for name in names if name not in pngs and name != "overlays.json"]
+    if extra:
+        errors.append("overlays/: unexpected files: " + ", ".join(extra))
+    manifest_path = folder / "overlays.json"
+    if not manifest_path.is_file():
+        errors.append("overlays/: missing overlays.json")
+        return
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"overlays/overlays.json is not valid JSON: {exc}")
+        return
+    listed = [entry.get("file") for entry in manifest]
+    if sorted(listed) != pngs:
+        errors.append("overlays/: overlays.json must list exactly the OVnn_<type>.png files present")
+    numbers = [int(OVERLAY_RE.fullmatch(name)[1]) for name in listed if name and OVERLAY_RE.fullmatch(name)]
+    if numbers != list(range(1, len(numbers) + 1)):
+        errors.append(f"overlays/: ids must run OV01, OV02, ... in order; found {numbers}")
+    for entry in manifest:
+        point, dims = entry.get("point", {}), entry.get("dimensions", {})
+        if not (0 <= point.get("xPct", -1) <= 100 and 0 <= point.get("yPct", -1) <= 100):
+            errors.append(f"overlays/{entry.get('file')}: point must be inside the frame")
+        if not (dims.get("width", 0) > 0 and dims.get("height", 0) > 0):
+            errors.append(f"overlays/{entry.get('file')}: missing dimensions")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path, help="Path to yt_video_vizualizations_vN")
@@ -65,6 +99,11 @@ def main() -> int:
         errors.append("output directory must be named yt_video_vizualizations_vN, where N is a positive integer without leading zeros")
 
     files = sorted(path for path in package.iterdir() if path.is_file())
+    for folder in sorted(path for path in package.iterdir() if path.is_dir()):
+        if folder.name != "overlays":
+            errors.append(f"unexpected subfolder: {folder.name}/ (only overlays/ is allowed)")
+            continue
+        validate_overlays(folder, errors)
     if not files:
         errors.append("package is empty")
 

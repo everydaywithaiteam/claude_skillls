@@ -28,6 +28,12 @@ CAPTURE_HEADING_RE = re.compile(r"^### recording-(\d{2,})[ \t]*$", re.MULTILINE)
 SECTION_RE = re.compile(r"^##\s+(Section\s+\d+\s+–\s+.+?)\s*$", re.MULTILINE)
 TELLA_MAP_HEADING_RE = re.compile(r"^###\s+Tella edit map\s*$", re.MULTILINE)
 WORD_RE = re.compile(r"\b[\w’'-]+\b")
+OVERLAY_CUE_RE = re.compile(
+    r"^\[OVERLAY: (?P<id>OV\d{2}) (?P<type>topic|card|stat|pop) — (?P<content>[^\]]+)\]\s*$", re.MULTILINE
+)
+ANY_OVERLAY_RE = re.compile(r"^\[OVERLAY:.*$", re.MULTILINE)
+OVERLAYS_HEADING_RE = re.compile(r"^####\s+Overlays\s*$", re.MULTILINE)
+FIELD_SPLIT_RE = re.compile(r"\s+/\s+")
 MIN_INSERT_COVERAGE_WORDS = 18
 
 
@@ -113,7 +119,7 @@ def insert_coverage(text: str) -> list[tuple[str, int]]:
             stripped = line.strip()
             if stripped.startswith("#"):
                 break
-            if stripped and not stripped.startswith("-"):
+            if stripped and not stripped.startswith(("-", "[OVERLAY:")):
                 spoken_lines.append(line)
         coverage.append((cue, len(WORD_RE.findall(" ".join(spoken_lines)))))
     return coverage
@@ -212,6 +218,108 @@ def validate_tella_maps(script: str, errors: list[str], map_path: Path) -> None:
                 errors.append(f"{label} Tella edit-map row {row_number} must contain five non-empty cells")
 
 
+def overlay_problems(kind: str, content: str) -> list[str]:
+    fields = FIELD_SPLIT_RE.split(content.strip())
+    words = lambda text: len(WORD_RE.findall(text))
+    if kind == "topic":
+        if len(fields) != 3 or not fields[0].isdigit() or not fields[2].isdigit():
+            return ["topic content must be 'NN / Title / total'"]
+        if words(fields[1]) > 5:
+            return ["topic title must be 5 words or fewer"]
+    elif kind == "card":
+        if not 3 <= len(fields) <= 4:
+            return ["card content must be 'Label / item / item' with 2-3 items"]
+        problems = ["card label must be 5 words or fewer"] if words(fields[0]) > 5 else []
+        problems += ["card items must be 6 words or fewer"] if any(words(f) > 6 for f in fields[1:]) else []
+        return problems
+    elif kind == "stat":
+        if len(fields) != 2:
+            return ["stat content must be 'value / caption'"]
+        if words(fields[1]) > 6:
+            return ["stat caption must be 6 words or fewer"]
+    elif kind == "pop":
+        count = words(content.replace("*", ""))
+        if not 2 <= count <= 5:
+            return ["pop phrase must be 2-5 words"]
+    return []
+
+
+def overlay_rows(map_body: str) -> list[list[str]]:
+    heading = OVERLAYS_HEADING_RE.search(map_body)
+    if not heading:
+        return []
+    rows: list[list[str]] = []
+    for line in map_body[heading.end():].splitlines():
+        stripped = line.strip()
+        if not stripped:
+            if rows:
+                break
+            continue
+        if not stripped.startswith("|"):
+            break
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if cells[0].lower() == "overlay" or set(cells[0]) <= {"-", ":"}:
+            continue
+        rows.append(cells)
+    return rows
+
+
+def validate_overlays(script: str, elgato: str, map_path: Path, errors: list[str]) -> None:
+    if ANY_OVERLAY_RE.search(elgato):
+        errors.append("Elgato script must not contain [OVERLAY: ...] lines")
+    all_lines = ANY_OVERLAY_RE.findall(script)
+    overlays = list(OVERLAY_CUE_RE.finditer(script))
+    if len(all_lines) != len(overlays):
+        errors.append("every overlay line must read '[OVERLAY: OVnn <topic|card|stat|pop> — <content>]'")
+    if not overlays:
+        return
+    ids = [int(match["id"][2:]) for match in overlays]
+    if ids != list(range(1, len(ids) + 1)):
+        errors.append(f"overlay ids must run OV01, OV02, ... in script order; found {ids}")
+    cue_matches = list(CUE_RE.finditer(script))
+    totals = set()
+    numbers = []
+    for match in overlays:
+        label = f"{match['id']} {match['type']}"
+        previous = [cue for cue in cue_matches if cue.start() < match.start()]
+        if not previous or cue_coverage(previous[-1]["cue"]) != "On camera":
+            errors.append(f"{label}: overlays may only sit inside an [ON CAMERA] beat")
+        for problem in overlay_problems(match["type"], match["content"]):
+            errors.append(f"{label}: {problem}")
+        if match["type"] == "topic":
+            fields = FIELD_SPLIT_RE.split(match["content"].strip())
+            if len(fields) == 3 and fields[0].isdigit() and fields[2].isdigit():
+                numbers.append(int(fields[0]))
+                totals.add(int(fields[2]))
+    if len(totals) > 1:
+        errors.append("every topic overlay must name the same total")
+    if numbers and numbers != sorted(numbers):
+        errors.append("topic overlay numbers must increase through the script")
+
+    if not map_path.is_file():
+        errors.append("overlays need a standalone Tella edit map with '#### Overlays' tables")
+        return
+    map_text = read(map_path)
+    sections = list(SECTION_RE.finditer(script))
+    map_sections = list(SECTION_RE.finditer(map_text))
+    if [section[1] for section in sections] != [section[1] for section in map_sections]:
+        return  # already reported by validate_tella_maps
+    for index, section in enumerate(sections):
+        end = sections[index + 1].start() if index + 1 < len(sections) else len(script)
+        expected = [
+            (match["id"], match["type"], match["content"].strip())
+            for match in overlays if section.end() <= match.start() < end
+        ]
+        map_end = map_sections[index + 1].start() if index + 1 < len(map_sections) else len(map_text)
+        rows = overlay_rows(map_text[map_sections[index].end():map_end])
+        actual = [tuple(row[:3]) for row in rows]
+        if actual != expected:
+            errors.append(f"{section[1]}: '#### Overlays' table must list this section's overlays (id, type, content) in script order")
+        for row in rows:
+            if len(row) != 5 or any(not cell for cell in row):
+                errors.append(f"{section[1]}: overlay row {row[0] if row else '?'} must contain five non-empty cells")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path, help="Path to yt_production_package_vN")
@@ -252,6 +360,7 @@ def main() -> int:
     if script_path:
         map_path = script_path.with_name(script_path.name.replace("production_script_", "tella_edit_map_", 1))
         validate_tella_maps(script, errors, map_path)
+        validate_overlays(script, elgato, map_path, errors)
 
     if args.outline:
         outline_path = args.outline.resolve()

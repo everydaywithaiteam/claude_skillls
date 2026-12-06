@@ -62,6 +62,8 @@ On every invocation of this package skill, load and use [EwAI - Script Voice](re
 - Generate the Elgato spoken copy from that voice-matched production script. Do not draft a separate generic teleprompter version.
 - Use the same voice workflow for hooks, transitions, explanations, calls to action, description, and pinned comment. Apply it to titles and thumbnail headlines where natural without weakening clarity or search intent.
 
+Also read [references/story-structure-playbook.md](references/story-structure-playbook.md) before drafting a long-form script. The voice reference decides how each line sounds; the playbook decides how the video is built: the hook (proof, problem, promise, count), a numbered spine with spoken signposts, one anchor analogy, the per-item micro-structure ending in a bridge to the next item, one open loop with its payoff, sourced receipts, one voiced viewer objection, an honest fine-print beat, and the calls to action. Apply only the patterns the source supports, and record the result in the `### Story spine` block at the top of the production script. For Shorts, use only the hook and receipt patterns.
+
 Use the durable spoken qualities from that skill, not its email formatting. Do not draft a generic script first and merely imitate Sam's tone afterward. If the voice skill or its required guide cannot be read, stop before generating the production script and tell the user; never silently substitute another voice workflow.
 
 ### 2. Gather and inspect inputs
@@ -130,6 +132,20 @@ After freezing the production script, create a same-version `tella_edit_map_vN.m
 - Use the map's spoken anchors to place and size Tella timeline segments after dialogue cleanup. Do not invent global timecodes before editing: removing pauses, trimming takes, and adjusting timeline handles changes them. B-roll and visualization target durations remain the duration authority for those inserts.
 - Keep the tables in the standalone map. Use its same-version filename as the entry point for a downstream Tella editing workflow.
 
+#### Plan on-camera overlays
+
+Overlays are the Paper Studio graphics that sit on top of Sam's on-camera footage (approved design language, see `ewai-create-yt-visualizations/references/visual-system.md#on-camera-overlays`). They are not production cues: they never change the cue order, the beat tables or the Elgato script. Add them after the cues are frozen.
+
+- Put each one on its own line inside an `[ON CAMERA]` beat, immediately before the sentence it supports: `[OVERLAY: OV01 topic — 02 / Write a real brief / 5]`. Number `OV01`, `OV02`, … in script order across the video. Separate fields with ` / ` (spaces around the slash).
+- Four types:
+  - `topic` — `NN / Title / total`. One per numbered item of the Story spine's `Count`, at the item's first on-camera beat. Title ≤ 5 words, the same wording Sam says in the spoken signpost. Every topic uses the same total.
+  - `card` — `Label / item / item [/ item]`. 2–3 items, label ≤ 5 words, items ≤ 6 words. Use for a short list Sam says out loud on camera.
+  - `stat` — `value / caption`, value either one number or `before -> after`. Only numbers the script states (and `analysis/` confirms). Caption ≤ 6 words.
+  - `pop` — 2–5 words Sam actually says in that beat; wrap the one or two words to highlight in `*asterisks*`. At most one per minute of on-camera time.
+- Budget: a 10-minute video normally has one topic per item plus 3–6 other overlays. Leave plain stretches; an overlay should land a point, not decorate every sentence. Don't plan a card or stat for a beat that a visualization already covers.
+- Under each section's beat table in `tella_edit_map_vN.md`, add a `#### Overlays` table (only in sections that have overlays) with one row per overlay in script order: `| Overlay | Type | Content | Start anchor | Hold through |`. Copy id, type and content exactly from the script line. The start anchor is the first words of the sentence the overlay supports; hold through is the last words it should stay up for (keep cards and stats up 4–10 s, pops 2–3 s, topics through the item's first on-camera beat or 8 s, whichever is shorter).
+- Shorts keep their own `On-screen phrases` style and get no overlays.
+
 Treat every direct visualization and B-roll cue as the **start of an on-screen coverage window**, not as a point marker or end-of-section label. Place the cue immediately before the first spoken sentence that the asset supports, then keep the asset on screen through a complete explanation, example, comparison, or result. Do not place an insert cue before only a short concluding sentence when the asset itself needs more time to play.
 
 Match the narration block to the planned asset duration:
@@ -157,7 +173,7 @@ Freeze this annotated script before producing downstream files. Its spoken wordi
 
 ### 4. Choose the video hook
 
-Select the clearest truthful hook from the source material. For technical build logs, favor one of these angles:
+Select the clearest truthful hook from the source material and build the first ~20 seconds per section 1 of the story-structure playbook: open on proof or the sharpest true problem, frame the problem as a pattern the viewer recognises, state a concrete outcome promise, and say the item count when the body is a list. Check after drafting that every promise in the hook is paid off in the body. For technical build logs, favor one of these angles:
 
 1. Problem → solution: a real obstacle the build had to overcome, such as a broken API or a failed approach that led to a better solution.
 2. Measurable payoff: time, size, accuracy, cost, or steps saved.
@@ -238,7 +254,7 @@ Use [references/upload-package-template.md](references/upload-package-template.m
 - a linked `automated_capture_vN.md` whenever the script requires primary screen recordings or recorded/rendered B-roll, including B-roll-only packages;
 - a separate `b_roll_requirements_vN.md` whenever the script contains one or more `[B-ROLL: ...]` cues;
 - `upload_metadata_vN.md`, built from the upload template headings exactly (`ewai-publish-video` parses them), containing:
-- one recommended title and three alternatives;
+- one recommended title and three alternatives, drawn from the title patterns in section 12 of the story-structure playbook (number + outcome, experiment, time-boxed promise, plain how-to with the result), hook in the first 40 characters, no all-caps or claims the video doesn't prove;
 - a description whose first two lines communicate the hook, followed by the video summary, key topics, source/code links, and any necessary disclosure;
 - chapters beginning at `00:00`, based on outline timings and adjusted for the actual edit when known;
 - search tags, three or fewer hashtags, and a natural pinned comment;
@@ -355,7 +371,7 @@ Build the `f` value from the index file's full path relative to `Everyday With A
 
 Save all deliverables in the selected `yt_production_package_vN/` folder. Keep unselected package folders unchanged. Validate that every finished thumbnail is 1280×720, its text is legible, its main subject is not hidden, and no passcodes, private URLs, email addresses, or private identities appear. Confirm that no filename containing `_base` remains in the selected production-package folder after all final thumbnails pass inspection. Report the production-package version, finished thumbnail paths and recommendation, and final title choice. When screen or B-roll capture is planned, also link the automation handoff and report approval or test blockers that affect the footage.
 
-Run `python3 scripts/validate_production_cues.py <selected-production-package> --outline <controlling-project-outline>` from the skill folder when a controlling outline exists; omit `--outline` otherwise. Fix every error before delivery. This check validates literal recording headings and their owning sections, compares the ordered production cues with the shortened Elgato callouts, verifies visualization and B-roll filename contracts, checks B-roll requirement headings, and confirms that direct visualization cues match the controlling outline when supplied.
+Run `python3 scripts/validate_production_cues.py <selected-production-package> --outline <controlling-project-outline>` from the skill folder when a controlling outline exists; omit `--outline` otherwise. Fix every error before delivery. This check validates literal recording headings and their owning sections, on-camera overlay lines and their `#### Overlays` tables, compares the ordered production cues with the shortened Elgato callouts, verifies visualization and B-roll filename contracts, checks B-roll requirement headings, and confirms that direct visualization cues match the controlling outline when supplied.
 
 Run `python3 scripts/validate_package_links.py <video-project> --generated-dir <selected-production-package>` from the skill folder after every production deliverable is in place. Add `--generated-dir <selected-visualization-folder>` only when that completed visualization folder already exists and is in scope. Use `--content-root <path-to-Everyday-With-AI>` only when the script cannot infer that root from an ancestor named `Everyday With AI`. Fix every reported unindexed deliverable, local-file, heading, back-link, section-heading, visual-pair, viewer-link, URL-mapping, raw-space, absolute-path, or wikilink error before delivery. The validator ignores planned visualization filenames that are not links, checks the local file behind every live visualization URL, and verifies the exact encoded viewer URL for `00-index.md`; it does not require an already deployed Cloudflare page. It scopes checks to the current generated directories and files linked from the index, leaving unselected package versions unchanged.
 
@@ -371,7 +387,9 @@ Validate the frozen production map across files before delivery:
 
 - the Script Voice reference (`references/script-voice.md`) and its required voice guide were read before any spoken script text was drafted or revised;
 - `production_script_vN.md` was generated or revised through that voice workflow, every narrative beat has one primary production cue, and the Elgato script was derived from it rather than drafted independently;
+- for long-form videos, the production script has a `### Story spine` block above the first section; every hook promise, the open loop and the objection are paid off where the spine says; each numbered item is signposted aloud and, except the last, ends with a bridge to the next problem; every quoted source is word-for-word and paired with a source cue; no title or line uses hype the footage doesn't support;
 - the standalone Tella edit map has every production-script section in order, with one row per cue, exact spoken start/end anchors, and the explicit next cut or handoff;
+- every `[OVERLAY: …]` line sits inside an on-camera beat, uses a valid type and stays within its word limits, is missing from the Elgato script, and appears with the same id, type and content in its section's `#### Overlays` table; list videos have one `topic` overlay per numbered item;
 - the Elgato script preserves the ordered cue types and matching recording numbers or asset filenames, with descriptions omitted;
 - every Markdown screen-recording cue links to its exact capture entry, with an actionable Open destination or verified native-app/terminal instructions, preparation, visible actions, end state, and explicit missing inputs; recording notes retain the script’s section headings, and index recording links use the literal capture IDs;
 - the counts and filenames in the visualization contract, visualization-requirements file, and B-roll requirements file match the production asset contract in the script;

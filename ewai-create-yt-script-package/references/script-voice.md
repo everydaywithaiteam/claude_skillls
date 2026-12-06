@@ -36,7 +36,7 @@ Choose the clearest truthful hook in the source material. Establish the problem,
 - An automation outcome: what goes in, what happens, and what comes out
 - A failed or limited approach and the useful lesson it revealed
 
-Use only the structure the material needs. A typical script may move from hook to orientation, demonstration or explanation, limitations, takeaway, and a brief call to action, but do not force these beats when another order sounds more natural.
+Use only the structure the material needs. A typical script may move from hook to orientation, demonstration or explanation, limitations, takeaway, and a brief call to action, but do not force these beats when another order sounds more natural. For long-form videos, take the structure from [story-structure-playbook.md](story-structure-playbook.md) (hook, numbered spine, anchor analogy, item bridges, open loop, receipts, objection, fine print, calls to action) and keep this guide in charge of the wording.
 
 ## Spoken delivery
 

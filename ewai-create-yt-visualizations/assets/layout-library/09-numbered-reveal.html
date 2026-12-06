@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbered reveal: item 2 of 5</title>
+<style>
+:root{--ink:#20252b;--muted:#626b75;--paper:#f7f8fa;--card:#fff;--line:#cbd2d8;--blue:#2868d8;--blue-soft:#eaf1ff;--teal:#138b82;--teal-soft:#e6f6f3;--orange:#d47727;--orange-soft:#fff0df;--placeholder:#eef1f4;--highlight:#fde58a;--shadow:0 18px 48px rgba(32,37,43,.11)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;display:grid;place-items:center;padding:38px;min-height:100vh}.sheet{width:min(100%,1480px);aspect-ratio:16/9;min-height:640px;background:var(--paper);padding:34px 44px 26px;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+header{display:flex;justify-content:space-between;align-items:start;gap:28px}.kicker{margin:0 0 10px;color:var(--blue);font-size:14px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}h1{margin:0;font-size:clamp(32px,3.6vw,54px);line-height:1;letter-spacing:-.042em;max-width:900px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.label{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stage{display:grid;align-content:center;gap:20px}footer{display:flex;justify-content:space-between;align-items:center;border-top:0;padding-top:14px}.takeaway,.note{margin:0}
+.counter{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.list{background:#fff;border:1px solid #dfe4e8;border-radius:22px;box-shadow:var(--shadow);padding:14px;display:grid;gap:8px}.row{display:grid;grid-template-columns:52px 300px minmax(0,1fr);align-items:center;gap:18px;padding:18px 20px;border-radius:15px}.num{width:38px;height:38px;border-radius:50%;background:var(--placeholder);color:var(--muted);font-weight:750;display:grid;place-items:center}.row h2{margin:0;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em}.row p{margin:0;color:var(--muted);font-size:clamp(15px,1.2vw,19px)}
+.row.active{background:var(--blue-soft);border:1.5px solid var(--blue)}.row.active .num{background:var(--blue);color:#fff}.row.active h2{color:#1d4fa8}.row.active p{color:var(--ink)}
+.row.next{opacity:.55}.row.next:nth-child(4){opacity:.4}.row.next:nth-child(5){opacity:.3}.bar{height:12px;border-radius:6px;background:#e3e7eb}.bar.long{background:var(--placeholder)}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header><div><p class="kicker">Habit 2 of 5</p><h1>Write a real brief, not a one-liner</h1></div><span class="counter">2 / 5</span></header>
+<section class="stage">
+  <div class="list">
+    <div class="row done"><span class="num">1</span><h2>The outcome</h2><p>A one-page proposal, ready to send.</p></div>
+    <div class="row active"><span class="num">2</span><h2>What Claude can't see</h2><p>Dentist, two locations, price over speed.</p></div>
+    <div class="row next"><span class="num">3</span><span class="bar" style="width:180px"></span><span class="bar long" style="width:320px"></span></div>
+    <div class="row next"><span class="num">4</span><span class="bar" style="width:150px"></span><span class="bar long" style="width:260px"></span></div>
+    <div class="row next"><span class="num">5</span><span class="bar" style="width:130px"></span><span class="bar long" style="width:220px"></span></div>
+  </div>
+</section>
+<footer><p class="takeaway" aria-hidden="true"></p><p class="note" aria-hidden="true"></p></footer>
+</main>
+</body>
+</html>

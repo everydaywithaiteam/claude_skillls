@@ -1,0 +1,118 @@
+# EwAI - Story structure playbook
+
+Structure patterns for long-form Everyday With AI scripts. They were studied from a high-performing AI-tools channel (December 2026 review of ~20 recent uploads) and adapted to Sam's voice. The voice guide still decides *how a line sounds*; this playbook decides *how the video is built*. Use the patterns the material supports and skip the rest. Never force a count, a metaphor or a tease that the source does not back.
+
+Do not copy the reference channel's hype register. No ALL-CAPS titles, "holy smokes", "this changes everything", "killed 1,000 startups" or invented stakes. Sam's version of every pattern below is calmer, more specific and more honest.
+
+## 1. The hook: proof, problem, promise, count (first ~20 seconds)
+
+Build the opening from these four parts, in whichever order sounds natural:
+
+1. **Proof or result first.** Open on something the viewer can see or check: the finished result, a number, a before/after, "everything you're looking at was made by…". If the footage cannot show it yet, use the sharpest true statement of the problem instead.
+2. **The real problem, framed as a pattern the viewer recognises.** "Most people do X, and that's why Y keeps happening." Keep it specific and fair; don't insult the viewer.
+3. **A concrete promise.** What the viewer will be able to do by the end, stated as an outcome, not a topic. "By the end you'll have…", "I'll show you exactly how to set up each one."
+4. **The count.** When the body is a list, say the number in the hook ("five levels", "seven settings", "three ways"). It tells the viewer how long the ride is and gives the edit a spine.
+
+Then weave in the channel identity line from `script-voice.md` and move straight into item one. Aim for 60–90 spoken words before the first numbered item. Sam's kick-off can be a short natural transition ("Let's start with the one most people skip.") rather than a catchphrase.
+
+Write the hook last-pass: after the body is drafted, check that every promise in the hook is paid off in the body.
+
+## 2. A numbered spine
+
+Prefer a numbered body when the material is a set of steps, levels, tools, settings, mistakes or comparisons. Each numbered item becomes one `## Section N – Title` (or a clearly signposted beat inside a section).
+
+- **Signpost every item out loud** with its number and name: "Level two: writing a good order." "Setting number four, and this is the one almost nobody checks." The edit uses these lines for chapters, and each one gets a `[OVERLAY: OVnn topic — NN / Title / total]` line (see SKILL.md, "Plan on-camera overlays").
+- **Order by escalation.** Easiest/most common first, most powerful or surprising last. Say so when it helps ("each level builds on the last").
+- **Keep items balanced.** Roughly 60–120 seconds each for a 10–14 minute video. An item that needs more is probably two items.
+- Experiments and comparisons are numbered spines too ("I built the same app at all six effort levels"): same setup, same rubric, scored on screen, verdict at the end.
+
+## 3. One anchor analogy, carried the whole way
+
+Pick **one** everyday analogy in the first minute and map each numbered item onto a part of it (kitchen → chef → recipe card → the plate → the prep crew; a video team's jobs; off-the-rack vs a tailor; a garden you weed weekly). Rules:
+
+- It must clarify, not decorate. If it needs explaining, drop it.
+- Introduce it once, then reuse its vocabulary as section names or signposts.
+- One anchor per video. Small one-line comparisons ("like re-reading the whole book instead of the next page") are fine on top.
+- Record the anchor and its mapping in the story spine (below) so the visualizations can reuse the same picture.
+
+## 4. The item micro-structure
+
+Inside each numbered item, use this order unless the material reads better another way:
+
+1. **Name it** (the spoken signpost).
+2. **The familiar pain**: one or two sentences the viewer has lived. "You ask a simple question and it takes two minutes to answer."
+3. **What's actually going on**, in plain English, ideally through the anchor analogy.
+4. **What to do**: the exact click path, setting or prompt, spoken verbatim when it's short. Long prompts go to the companion page, not the teleprompter.
+5. **Proof**: the result, a number, a source, or the visible state change on screen.
+6. **Bridge**: end on the problem the *next* item solves. "That fixes the effort. But even on low you might be paying for the wrong model." This bridge is the main retention device; every item except the last gets one.
+
+## 5. Open loops and payoffs
+
+- Plant **one** forward tease in the first third that pays off near the end: "At the end I'll show you the one line in the docs that decides whether you can sell these." Say where the payoff lands in the story spine and make sure the body delivers it.
+- Use "here's the detail most tutorials get wrong" only when there is a real, sourced correction.
+- Never tease something the video doesn't deliver.
+
+## 6. Receipts: quote the source, show the number
+
+Sam's credibility comes from specifics. Plan "receipt" moments on purpose:
+
+- **Quote the primary source** when a claim comes from docs, a talk, a changelog or a named person: "Anthropic's own docs say…, and I'm quoting here…". Pair each spoken quote with a source cue (B-roll of the real page, or a source card once the overlay system is approved) and keep the quote word-for-word.
+- **Show the cost/time/size**: tokens, dollars, minutes, error counts, before → after. Exact numbers from the source only; mark estimates as estimates.
+- **Myth vs current guidance**: "A lot of tutorials still say X. The current guidance is Y." Only when Y is sourced. This is a strong visual beat (strike through the old rule).
+
+## 7. Voice the viewer's objection
+
+Once per video, where it fits, ask the question a skeptical viewer would ask and answer it plainly: "Fair question: isn't this just a saved prompt? Not quite…". It replaces a defensive paragraph and keeps the tone conversational.
+
+## 8. The fine print beat
+
+When covering a launch, tool or technique, include a short, honest **"what the announcement doesn't mention"** beat: usually two or three limitations, each with its practical impact. This is on-brand for Sam and builds trust; keep it before the takeaway, not as an afterthought.
+
+## 9. Light, specific humor
+
+One or two small self-aware asides per video, tied to the moment (a misheard word, an over-engineered result, the cost of an experiment). Keep them to one sentence and never at the viewer's expense. The voice guide's "process detective" rules still apply.
+
+## 10. Calls to action
+
+- **One mid-video resource mention**, early in the body, the first time a prompt or setting is too long to say: "Don't try to write these down, every prompt is on the companion page linked below." Point to something that actually exists (description links, the video's page on the videos site, or a repo); otherwise omit it.
+- **Subscribe ask**: at most one, short, near the end, ideally tied to the value just delivered.
+- **Next-video handoff with a reason**: name the specific next video and why it follows ("if you want to build the skills we just talked about, this one walks through all three ways"). Mark it `[END SCREEN: <video title or placeholder>]` in the production script notes, not as a production cue.
+- Then Sam's standard sign-off from `script-voice.md`.
+
+## 11. Pacing targets
+
+- Write for roughly 150–165 spoken words per minute. A 12-minute video is about 1,800–2,000 words.
+- Keep spoken sentences short; one idea per sentence in the hook.
+- Plan a visual change (cut, overlay, insert, screen beat) at least every 8–12 seconds of on-camera talk. The production cues plus the edit map carry this; flag long `[ON CAMERA]` stretches (over ~120 words) in the Tella edit map notes as candidates for an overlay or insert.
+
+## 12. Title and thumbnail patterns that fit the channel
+
+Prefer these honest, specific formats for title options:
+
+- **Number + outcome**: "7 Claude Settings That Stop You Hitting Your Limit"
+- **Experiment**: "I Built the Same App at Every Effort Level"
+- **Time-boxed promise**: "Give Me 10 Minutes and Your Claude Setup Will Be Twice as Useful" (only when the video actually delivers it in that time)
+- **Plain how-to with the result**: "How I Let Claude Edit My Videos (Full Setup)"
+
+Keep the hook in the first 40 characters. Avoid all-caps words, fake urgency and claims the video doesn't prove.
+
+## The story spine block
+
+At the top of `production_script_vN.md`, below the title and the Tella edit map link and above the first `## Section`, add a short `### Story spine` block so every downstream skill can see the shape of the video:
+
+```markdown
+### Story spine
+
+- Hook type: [proof-first | problem-first | experiment]
+- Promise: [one sentence outcome]
+- Count: [N items, or "not a list"]
+- Anchor analogy: [analogy] → [item 1 = …, item 2 = …, …] or "none"
+- Open loop: [the tease] → paid off in Section N
+- Receipts: [each sourced quote or number, with its section]
+- Objection: [the viewer question] → Section N
+- Fine print: [limitations covered] → Section N, or "n/a"
+- Resource mention: [what and where it lives] or "none"
+- Next video: [title or placeholder]
+```
+
+Keep it to these lines. It is planning metadata: it carries no production cue and is not copied into the Elgato script.

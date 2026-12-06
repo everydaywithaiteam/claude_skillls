@@ -7,7 +7,7 @@ description: "Create HyperFrames-ready HTML visualizations plus matching 4K/30fp
 
 Turn an annotated Markdown production script and its visualization requirements brief into the smallest useful set of clean, screen-share-ready HTML visuals, then render each one to a 4K/30fps MP4 b-roll clip. Preserve the established Everyday With AI visual system exactly.
 
-Every run delivers two files per visual: the `.html` source and its `_4k30.mp4` render. Each clip is 40 seconds long: the foreground animation plays out in the first 6–8 seconds, then the finished frame holds while the Scatter Drift background keeps moving for the rest of the clip, so the editor can trim it to whatever length the edit needs. Do not export JPG/PNG previews or stills unless the user asks.
+Every run delivers two files per visual: the `.html` source and its `_4k30.mp4` render. When the package's Tella edit map has `#### Overlays` tables, the run also renders the on-camera overlays (see **Render the on-camera overlays**). Each clip is 40 seconds long: the foreground animation plays out in the first 6–8 seconds, then the finished frame holds while the Scatter Drift background keeps moving for the rest of the clip, so the editor can trim it to whatever length the edit needs. Do not export JPG/PNG previews or stills unless the user asks.
 
 ## Inputs and output
 
@@ -23,7 +23,7 @@ Every run delivers two files per visual: the `.html` source and its `_4k30.mp4` 
   - Determine the next number from the highest existing version. Never fill an older numbering gap or reuse a non-empty earlier version.
   - If a legacy unversioned `<project-directory>/yt_video_vizualizations/` folder exists and no versioned folder exists, preserve it, treat it as version 1, and create `yt_video_vizualizations_v2/` next.
 - Create the selected version folder directly under the project directory. Do not add wrapper folders such as `regenerated/`, `animated/`, `b-roll/`, or `archive/`.
-- The selected version folder holds only the finished visualization `.html` files and their matching `<same-stem>_4k30.mp4` renders. No images, logs, previews, or HyperFrames project folders.
+- The selected version folder holds only the finished visualization `.html` files and their matching `<same-stem>_4k30.mp4` renders, plus an `overlays/` subfolder when the package plans overlays (only `OVnn_<type>.png` files and `overlays.json`). No other images, logs, previews, or HyperFrames project folders.
 - Preserve exact filenames from a binding visualization file contract. When no contract exists, name files consecutively in narrative order: `01_<short_name>.html`, `02_<short_name>.html`, and so on. Use lowercase ASCII words joined by underscores. Each MP4 uses the same stem: `01_<short_name>_4k30.mp4`.
 - Produce one finished visual direction per concept. Do not create A/B/C alternatives, legacy-style duplicates, or earlier design variants unless the user explicitly asks for options.
 - Treat every non-empty version folder as a completed, immutable package. Never delete, rename, overwrite, or edit an earlier non-empty version while creating a new package. Only edit a particular completed version in place when the user explicitly asks for that exact version to be changed.
@@ -34,6 +34,7 @@ Every run delivers two files per visual: the `.html` source and its `_4k30.mp4` 
 - **Production script** — source of truth for narrative, facts, wording, the inline `[VISUALIZATION: filename.html — purpose]` cues, and the `Visualization file contract`.
 - **Visualization requirements** — the build brief. For each planned visual it specifies: script section and narration coverage; the message the viewer should understand; visual structure, states, and animation; target duration and final hold; interaction or autoplay behavior; and privacy and content constraints. Treat each entry as binding for that visual, within the house style below.
 - **Screen-recording requirements** (`recording_notes_vN.md`, the name `ewai-create-yt-script-package` writes; older packages call it `screen_recording_requirements_vN.md` — treat either as this file wherever it is named below; optional for older packages) — the authority for real browser, terminal, Finder, app, and command-line demonstrations: what actual footage will be recorded and which actions and results viewers will see. Use it to plan around real footage, never as a list of things to recreate.
+- **Tella edit map** (`tella_edit_map_vN.md`) — read only its `#### Overlays` tables, which list the on-camera overlays (id, type, content). Ignore its beat tables here; they belong to `ewai-edit-video`.
 - **B-roll requirements** — a recording contract, not a build brief. Read it to deconflict (nothing this skill builds may duplicate a B-roll assignment) and to cross-check: any B-roll entry that names a visualization file must use a filename from the contract, and this skill's `_4k30.mp4` is the clip that entry expects. Do not build anything else from it.
 
 The core distinction:
@@ -106,7 +107,7 @@ Screen recordings and B-roll items of real results (a real folder, a real comple
 
 ## Apply the house style
 
-Before writing HTML, read [references/visual-system.md](references/visual-system.md). Open the relevant files in `assets/layout-library/` and adapt the closest content layout rather than inventing a new aesthetic. The eight canonical files define the foreground layouts. Use `assets/base-visualization.html` as the canonical HyperFrames shell and Scatter Drift background.
+Before writing HTML, read [references/visual-system.md](references/visual-system.md). Open the relevant files in `assets/layout-library/` and adapt the closest content layout rather than inventing a new aesthetic. The twelve canonical files define the foreground layouts; `09`–`12` are the Paper Studio patterns (numbered reveal, source receipt, before → after stat, old advice → current guidance). Use `assets/base-visualization.html` as the canonical HyperFrames shell and Scatter Drift background.
 
 The style is an editorial explainer, not a presentation template or app dashboard. Keep it simple:
 
@@ -115,7 +116,7 @@ The style is an editorial explainer, not a presentation template or app dashboar
 - large, readable text with the fewest words that preserve the idea;
 - generous negative space;
 - semantic color accents rather than decoration;
-- no stock imagery, gradients, glass effects, decorative icon clouds, extra background decoration, or tiny footnotes;
+- no stock imagery, decorative gradients (the source card's highlighter is the one allowed gradient), glass effects, decorative icon clouds, extra background decoration, or tiny footnotes;
 - no brand restyling, even when the topic concerns another product.
 
 Default to no right-side deck under the header. Let the kicker and headline frame the idea. Keep cards to a label, a short heading, and at most one short supporting line. Prefer a compact visual contrast or flow over explanatory paragraphs.
@@ -223,6 +224,7 @@ When the requirements list visual states or animation beats, map them onto the l
 
 - Move each element exactly once, apart from the single payoff emphasis and permitted one-time connector travel.
 - Do not use bouncing, spinning, typewriter text, or color cycling.
+- Allowed one-time reveals from the Paper Studio patterns: the highlighter sweep on a source quote, strike lines drawing across old advice, and placeholder rows fading in. Each plays once and counts as that element's single move.
 - Do not pulse or color the background dots. Background motion comes only from the Scatter Drift translation and its constant-speed continuation.
 - When a diagram has more than about eight animated elements, group them so the viewer perceives no more than five distinct beats.
 
@@ -324,6 +326,18 @@ Expect roughly 6 minutes per 40-second clip with 2 workers on a 2-core cloud wor
 2. Extract frames at about 2.5s, at `eai-main-duration` + 1s, and at 39.9s from at least two clips and look at them. Confirm the animation is mid-sequence early on, everything is visible and still after it settles, the dots have visibly moved between the last two frames, and nothing clips or exposes a dot-field edge.
 3. Confirm the version folder contains exactly one `.html` and one matching `_4k30.mp4` per visual, and nothing else.
 
+## Render the on-camera overlays
+
+Do this when `tella_edit_map_vN.md` (same `N` as the script) has `#### Overlays` tables, after the HTML passes validation.
+
+1. Collect every overlay row across all sections, in order, into a JSON list in scratch space: `[{"id": "OV01", "type": "topic", "content": "02 / Write a real brief / 5"}, ...]`. Copy `content` exactly; the script package already wrote it in the renderer's format (`topic`: `NN / Title / total`; `card`: `Label / item / item`; `stat`: `value / caption`, where value may be `before -> after`; `pop`: the phrase, with `*words*` to highlight).
+2. Check each row against the limits in [references/visual-system.md](references/visual-system.md#on-camera-overlays) and against the script (numbers in `stat` must appear in the script or `analysis/`; `pop` words must be spoken in the cue's beat). Fix nothing silently: report a row that breaks a rule and render it anyway only if the fix is obvious (for example, trimming a sixth word).
+3. Run `python3 scripts/render_overlays.py <spec.json> <version-folder>/overlays`. It writes one transparent 2× PNG per overlay and `overlays.json` with each overlay's Tella `point` and `dimensions` on the 1920×1080 artboard.
+4. Composite the PNGs over a mid-grey 3840×2160 frame (stacking any `stat` under a `card` that shares its time) and look at it: no clipped text, no wrapped topic title, no card taller than about half the frame.
+5. Re-run `python3 scripts/validate_package.py <version-folder>` before adding the MP4s; it also checks the `overlays/` folder.
+
+`ewai-edit-video` uploads these PNGs and places them; this skill does not touch Tella.
+
 ## Clean up
 
 Before reporting, delete everything this run made outside the version folder: the generator, `render_broll.py`, verification screenshots, extracted frames, staged copies and any `/tmp` files. Close any browser or Playwright process the run started. Sam should not have to clean up after a run.
@@ -334,4 +348,4 @@ When the user asks for the whole asset set ("there are screen recordings and B-r
 
 ## Finish
 
-Give the user the exact versioned output-folder path, the version number, which `yt_production_package_vN/` and which input files were used (including whether `screen_recording_requirements_vN.md` and `b_roll_requirements_vN.md` were present), and a short list of the visuals created. List any screen-recording or B-roll conflicts found during deconfliction and how each was resolved, or say there were none. Give each clip's main animation length (all clips are 40s) and where it belongs in the script (the requirement's section and narration coverage). List any contract mismatches and any requirement deviations made to stay within the house style, or say there were none. Confirm that earlier versions were preserved, that every number matched the analysis results (or that there was no analysis folder), and that helper files were deleted. Name any b-roll items from the production package that need a real screen recording and were therefore not produced, unless the recording pass ran, in which case include its report. Do not add extra reports or image exports unless requested.
+Give the user the exact versioned output-folder path, the version number, which `yt_production_package_vN/` and which input files were used (including whether `screen_recording_requirements_vN.md` and `b_roll_requirements_vN.md` were present), and a short list of the visuals created. List any screen-recording or B-roll conflicts found during deconfliction and how each was resolved, or say there were none. List the overlays rendered (count by type) or say the package planned none. Give each clip's main animation length (all clips are 40s) and where it belongs in the script (the requirement's section and narration coverage). List any contract mismatches and any requirement deviations made to stay within the house style, or say there were none. Confirm that earlier versions were preserved, that every number matched the analysis results (or that there was no analysis folder), and that helper files were deleted. Name any b-roll items from the production package that need a real screen recording and were therefore not produced, unless the recording pass ran, in which case include its report. Do not add extra reports or image exports unless requested.
