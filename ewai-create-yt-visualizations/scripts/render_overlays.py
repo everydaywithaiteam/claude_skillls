@@ -4,9 +4,9 @@
 Usage: render_overlays.py <overlays-spec.json> <output-dir>
 
 The spec is a JSON list built from the Tella edit map's `#### Overlays` tables:
-  [{"id": "OV01", "type": "topic", "content": "02 | Write a real brief | 5"},
-   {"id": "OV02", "type": "card",  "content": "Say what Claude can't see | Who the client is | What they care about"},
-   {"id": "OV03", "type": "stat",  "content": "1.33M -> 330K | tokens, same build"},
+  [{"id": "OV01", "type": "topic", "content": "02 / Write a real brief / 5"},
+   {"id": "OV02", "type": "card",  "content": "Say what Claude can't see / Who the client is / What they care about"},
+   {"id": "OV03", "type": "stat",  "content": "1.33M -> 330K / tokens, same build"},
    {"id": "OV04", "type": "pop",   "content": "it can't read *your head*"}]
 
 Writes <output-dir>/OVnn_<type>.png (2x, transparent) and <output-dir>/overlays.json with each
@@ -50,7 +50,7 @@ CSS = """
 
 
 def parts(content: str) -> list[str]:
-    return [p.strip() for p in content.split("|") if p.strip()]
+    return [p.strip() for p in re.split(r"\s+/\s+", content) if p.strip()]
 
 
 def esc(s: str) -> str:
@@ -60,7 +60,7 @@ def esc(s: str) -> str:
 def topic(content: str) -> str:
     p = parts(content)
     if len(p) != 3 or not p[0].isdigit() or not p[2].isdigit():
-        raise ValueError(f"topic needs 'NN | Title | total', got {content!r}")
+        raise ValueError(f"topic needs 'NN / Title / total', got {content!r}")
     n, title, total = int(p[0]), p[1], int(p[2])
     segs = "".join(
         f'<i class="{"done" if i < n else "on" if i == n else ""}"></i>' for i in range(1, total + 1)
@@ -72,7 +72,7 @@ def topic(content: str) -> str:
 def card(content: str) -> str:
     p = parts(content)
     if not 2 <= len(p) <= 4:
-        raise ValueError(f"card needs 'Label | item | item [| item]', got {content!r}")
+        raise ValueError(f"card needs 'Label / item / item [/ item]', got {content!r}")
     items = "".join(f'<div class="item"><b></b>{esc(i)}</div>' for i in p[1:])
     return f'<div class="card"><div class="label">{esc(p[0])}</div>{items}</div>'
 
@@ -80,7 +80,7 @@ def card(content: str) -> str:
 def stat(content: str) -> str:
     p = parts(content)
     if len(p) != 2:
-        raise ValueError(f"stat needs 'value | caption', got {content!r}")
+        raise ValueError(f"stat needs 'value / caption', got {content!r}")
     value = p[0]
     m = re.fullmatch(r"(.+?)\s*(?:->|→)\s*(.+)", value)
     if m:
