@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old advice versus current guidance</title>
+<style>
+:root{--ink:#20252b;--muted:#626b75;--paper:#f7f8fa;--card:#fff;--line:#cbd2d8;--blue:#2868d8;--blue-soft:#eaf1ff;--teal:#138b82;--teal-soft:#e6f6f3;--orange:#d47727;--orange-soft:#fff0df;--placeholder:#eef1f4;--highlight:#fde58a;--shadow:0 18px 48px rgba(32,37,43,.11)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;display:grid;place-items:center;padding:38px;min-height:100vh}.sheet{width:min(100%,1480px);aspect-ratio:16/9;min-height:640px;background:var(--paper);padding:34px 44px 26px;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+header{display:flex;justify-content:space-between;align-items:start;gap:28px}.kicker{margin:0 0 10px;color:var(--blue);font-size:14px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}h1{margin:0;font-size:clamp(32px,3.6vw,54px);line-height:1;letter-spacing:-.042em;max-width:900px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.label{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stage{display:grid;align-content:center;gap:20px}footer{display:flex;justify-content:space-between;align-items:center;border-top:0;padding-top:14px}.takeaway,.note{margin:0}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:34px;align-items:center}.old{background:#fff;border:1px solid #dfe4e8;border-radius:22px;padding:30px 34px;display:grid;gap:16px}.old .label{color:var(--orange)}.old s{font-size:clamp(19px,1.6vw,25px);color:#9aa3ab;text-decoration-color:var(--orange);text-decoration-thickness:3px}
+.now{background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:22px;box-shadow:var(--shadow);padding:34px 38px;display:grid;gap:14px}.now .label{color:var(--teal)}.now h2{margin:0;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.035em;line-height:1.08}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header><div><p class="kicker">Prompting in 2026</p><h1>The old rules quietly stopped working</h1></div></header>
+<section class="stage">
+  <div class="swap"><article class="old"><span class="label">Old advice</span><s>Write rules in capital letters</s><s>Tell it to think step by step</s><s>Threaten it with consequences</s></article>
+  <article class="now"><span class="label">Current guidance</span><h2>Describe the outcome and how you'll check it.</h2></article></div>
+</section>
+<footer><p class="takeaway" aria-hidden="true"></p><p class="note" aria-hidden="true"></p></footer>
+</main>
+</body>
+</html>
