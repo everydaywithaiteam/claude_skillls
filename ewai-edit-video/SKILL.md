@@ -26,7 +26,8 @@ Work through the Tella MCP tools. Do not export or publish unless asked. When Sa
 
 1. **Tella video** – a link like `tella.tv/video/<videoId>/edit`, or a name to find with `search_videos` / `list_videos` (e.g. "video 13").
 2. **Project folder** (on Sam's computer, usually `Everyday With AI/videos/video NN - <slug>/`). Use the **highest-numbered** version of each folder. The script, viz and B-roll versions can differ (e.g. script v2 with viz v1); use the newest of each that exists.
-   - `yt_production_package_vN/production_script_vN.md` – the edit plan. Every section has a `### Tella edit map` table when present (v2+).
+   - `yt_production_package_vN/tella_edit_map_vN.md` – the edit plan (written by `ewai-create-yt-script-package`): one `## Section N – Title` per script section with its edit-map table. Older packages put a `### Tella edit map` table inside each section of `production_script_vN.md` instead; use whichever exists.
+   - `yt_production_package_vN/production_script_vN.md` – the spoken script and cue map.
    - `yt_production_package_vN/visualization_requirements_vN.md` and `b_roll_requirements_vN.md` – context for each asset.
    - `yt_video_vizualizations_vN/NN_name_4k30.mp4` – rendered viz clips (made by `ewai-create-yt-visualizations`). Look each clip up across **all** viz version folders, newest first: a later folder may hold only the clips that were rebuilt. A clip found in none of them is built during the edit (step 5, "Missing visualization clips").
    - B-roll files named in the edit map. Search the whole project folder (`find . -iname '*<name>*'`), not just `b-roll/`: they also turn up in `screen_studio_recording/` and elsewhere.
