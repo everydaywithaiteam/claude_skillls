@@ -1,0 +1,30 @@
+# Visualization requirements template
+
+Create this as `visualization_requirements_vN.md` in the selected `yt_production_package_vN/` whenever the frozen production script reserves one or more direct HTML visualizations. This document is the build brief for a later visualization-creation run; it reserves no HTML files and does not create them.
+
+```markdown
+[← Back to index](../00-index.md)
+
+# Visualization Requirements vN
+
+## Design defaults
+
+- Deliverable: one self-contained HTML explainer for each listed filename
+- Playback: designed for direct display, with a 4-6 second autoplay sequence followed by a readable final hold
+- Privacy: Do not include private URLs, account details, personal email addresses, passcodes, notifications, or unrelated files
+
+## 01_<short_name>.html
+
+Related: [Script](./production_script_vN.md#section-1--exact-shared-section-title)
+
+- Script section: [Exact shared section title and the narration beat]
+- Viewer takeaway: [The one idea this visual must make clear]
+- Narration coverage: [Opening and closing words of the uninterrupted script passage]
+- Visual structure: [The comparison, diagram, process, hierarchy, or result to show]
+- Sequence: [Autoplay states in order, including the final hold]
+- Duration: [Target runtime, normally 4-6 seconds of motion plus a final hold]
+- Finish: [The stable final state]
+- Constraints: [Source-backed labels, required terminology, and any privacy or accessibility constraints]
+```
+
+Use one `## <filename>.html` section per reserved visualization, in narrative order. Do not add headings for video sections that have no visualization. The filename headings must match the visualization contract and direct visualization cues exactly. Include a `Related:` link to the owning script section. The Markdown production-script visualization cue links back to this filename heading; do not add a top-of-section `Related:` visualization link in the production script.
