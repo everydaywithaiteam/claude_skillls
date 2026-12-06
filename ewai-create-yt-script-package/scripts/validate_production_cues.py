@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Validate production-cue consistency inside an EwAI production package."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+
+CUE_RE = re.compile(
+    r"^(?P<cue>\[(?:ON CAMERA|SCREEN[ _]RECORDING:[^\]]+|VISUALIZATION:[^\]]+|B-ROLL:[^\]]+)\])(?:\((?P<link>[^)]+)\))?\s*$",
+    re.MULTILINE,
+)
+VIS_RE = re.compile(r"\b(\d{2}_[a-z0-9]+(?:_[a-z0-9]+)*\.html)\b")
+BROLL_RE = re.compile(r"\b(\d{2}_[a-z0-9]+(?:_[a-z0-9]+)*\.mp4)\b")
+VIS_COUNT_RE = re.compile(r"^###\s+Visualizations\s+\((\d+)\)", re.MULTILINE | re.I)
+BROLL_COUNT_RE = re.compile(r"^###\s+B-roll clips\s+\((\d+)\)", re.MULTILINE | re.I)
+BROLL_HEADING_RE = re.compile(
+    r"^#{2,3}\s+(\d{2}_[a-z0-9]+(?:_[a-z0-9]+)*\.mp4)\s*$", re.MULTILINE
+)
+VIS_REQUIREMENTS_HEADING_RE = re.compile(
+    r"^##\s+(\d{2}_[a-z0-9]+(?:_[a-z0-9]+)*\.html)\s*$", re.MULTILINE
+)
+SCREEN_CUE_RE = re.compile(r"\[SCREEN[ _]RECORDING: (\d{2,}): .+\]")
+CAPTURE_HEADING_RE = re.compile(r"^### recording-(\d{2,})[ \t]*$", re.MULTILINE)
+SECTION_RE = re.compile(r"^##\s+(Section\s+\d+\s+–\s+.+?)\s*$", re.MULTILINE)
+TELLA_MAP_HEADING_RE = re.compile(r"^###\s+Tella edit map\s*$", re.MULTILINE)
+WORD_RE = re.compile(r"\b[\w’'-]+\b")
+MIN_INSERT_COVERAGE_WORDS = 18
+
+
+def ordered_unique(pattern: re.Pattern[str], text: str) -> list[str]:
+    return list(dict.fromkeys(pattern.findall(text)))
+
+
+def cues(text: str) -> list[str]:
+    return [match.group("cue") for match in CUE_RE.finditer(text)]
+
+
+def elgato_cue(cue: str) -> str:
+    recording = SCREEN_CUE_RE.fullmatch(cue)
+    if recording:
+        return f"[SCREEN RECORDING: {recording[1]}]"
+    for kind, pattern in (("VISUALIZATION", VIS_RE), ("B-ROLL", BROLL_RE)):
+        if cue.startswith(f"[{kind}:") and (asset := pattern.search(cue)):
+            return f"[{kind}: {asset[1]}]"
+    return cue
+
+
+def section_labels(text: str, offsets: list[int]) -> list[str]:
+    sections = list(SECTION_RE.finditer(text))
+    return [
+        next((section[1] for section in reversed(sections) if section.start() < offset), "")
+        for offset in offsets
+    ]
+
+
+def validate_recordings(script_path: Path, script: str, errors: list[str]) -> None:
+    recordings = [
+        match for match in CUE_RE.finditer(script)
+        if cue_coverage(match["cue"]) == "Screen recording"
+    ]
+    if not recordings:
+        return
+
+    notes_path = script_path.with_name(script_path.name.replace("production_script_", "recording_notes_", 1))
+    if not notes_path.is_file():
+        errors.append(f"missing same-version recording notes: {notes_path.name}")
+        return
+    notes = read(notes_path)
+    headings = list(CAPTURE_HEADING_RE.finditer(notes))
+    identifiers = [f"{index:02d}" for index in range(1, len(recordings) + 1)]
+    if [heading[1] for heading in headings] != identifiers:
+        errors.append("recording notes must contain one literal recording-XX heading per cue in order")
+    if section_labels(notes, [heading.start() for heading in headings]) != section_labels(
+        script, [cue.start() for cue in recordings]
+    ):
+        errors.append("recording notes capture headings must be under their owning script sections")
+    for identifier, match in zip(identifiers, recordings):
+        cue = SCREEN_CUE_RE.fullmatch(match["cue"])
+        if not cue or cue[1] != identifier:
+            errors.append(f"expected numbered screen recording cue {identifier}: {match['cue']}")
+        if match["link"] != f"./{notes_path.name}#recording-{identifier}":
+            errors.append(f"screen recording {identifier} must link to its literal same-version capture heading")
+
+
+def one_file(package: Path, pattern: str, label: str, errors: list[str]) -> Path | None:
+    matches = sorted(package.glob(pattern))
+    if len(matches) != 1:
+        errors.append(f"expected exactly one {label}; found {len(matches)}")
+        return None
+    return matches[0]
+
+
+def read(path: Path | None) -> str:
+    return path.read_text(encoding="utf-8") if path else ""
+
+
+def insert_coverage(text: str) -> list[tuple[str, int]]:
+    """Return each direct insert cue and the spoken-word count before the next cue."""
+    matches = list(CUE_RE.finditer(text))
+    coverage: list[tuple[str, int]] = []
+    for index, match in enumerate(matches):
+        cue = match.group("cue")
+        if not (cue.startswith("[VISUALIZATION:") or cue.startswith("[B-ROLL:")):
+            continue
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        block = text[match.end() : end]
+        spoken_lines: list[str] = []
+        for line in block.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                break
+            if stripped and not stripped.startswith("-"):
+                spoken_lines.append(line)
+        coverage.append((cue, len(WORD_RE.findall(" ".join(spoken_lines)))))
+    return coverage
+
+
+def coverage_exception_names(script: str) -> set[str]:
+    names: set[str] = set()
+    for line in script.splitlines():
+        if "Coverage exception:" not in line:
+            continue
+        names.update(VIS_RE.findall(line))
+        names.update(BROLL_RE.findall(line))
+    return names
+
+
+def cue_coverage(cue: str) -> str:
+    if cue.startswith("[ON CAMERA]"):
+        return "On camera"
+    if cue.startswith(("[SCREEN RECORDING:", "[SCREEN_RECORDING:")):
+        return "Screen recording"
+    if cue.startswith("[VISUALIZATION:"):
+        return "Visualization"
+    if cue.startswith("[B-ROLL:"):
+        return "B-roll"
+    return ""
+
+
+def tella_map_rows(section_body: str) -> list[list[str]]:
+    """Return cells from the first contiguous Markdown table in the section."""
+    rows: list[list[str]] = []
+    table_started = False
+    for line in section_body.splitlines():
+        if not line.strip():
+            if table_started:
+                break
+            continue
+        if not line.lstrip().startswith("|"):
+            if table_started:
+                break
+            continue
+        table_started = True
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells and cells[0].lower() == "beat":
+            continue
+        if cells and set(cells[0]) <= {"-", ":"}:
+            continue
+        rows.append(cells)
+    return rows
+
+
+def validate_tella_maps(script: str, errors: list[str], map_path: Path) -> None:
+    map_text = read(map_path) if map_path.is_file() else script
+    standalone = map_path.is_file()
+    if standalone and TELLA_MAP_HEADING_RE.search(script):
+        errors.append("standalone Tella edit map is duplicated in the production script")
+    sections = list(SECTION_RE.finditer(script))
+    map_sections = list(SECTION_RE.finditer(map_text))
+    if [section[1] for section in map_sections] != [section[1] for section in sections]:
+        errors.append("Tella edit map section headings/order must match the production script")
+        return
+    for index, section in enumerate(sections):
+        end = sections[index + 1].start() if index + 1 < len(sections) else len(script)
+        body = script[section.end() : end]
+        map_start = map_sections[index].end()
+        map_end = map_sections[index + 1].start() if index + 1 < len(map_sections) else len(map_text)
+        map_body = map_text[map_start:map_end]
+        if not standalone:
+            heading = TELLA_MAP_HEADING_RE.search(map_body)
+            map_body = map_body[heading.end():] if heading else ""
+        rows = tella_map_rows(map_body)
+        label = section.group(1)
+        if not rows:
+            errors.append(f"{label} is missing a Tella edit map")
+            continue
+
+        expected = [cue_coverage(match.group("cue")) for match in CUE_RE.finditer(body)]
+        actual = []
+        for row in rows:
+            cell = row[1] if len(row) > 1 else ""
+            actual.append(
+                next(
+                    (
+                        coverage
+                        for coverage in ("On camera", "Screen recording", "Visualization", "B-roll")
+                        if cell == coverage
+                        or cell.startswith(coverage + " ")
+                        or cell.startswith(coverage + ":")
+                    ),
+                    cell,
+                )
+            )
+        if actual != expected:
+            errors.append(f"{label} Tella edit-map coverage order does not match production cues")
+        for row_number, row in enumerate(rows, start=1):
+            if len(row) != 5 or any(not cell for cell in row):
+                errors.append(f"{label} Tella edit-map row {row_number} must contain five non-empty cells")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("package", type=Path, help="Path to yt_production_package_vN")
+    parser.add_argument(
+        "--outline",
+        type=Path,
+        help="Optional controlling project outline whose direct visualization cues must match the production script",
+    )
+    args = parser.parse_args()
+    package = args.package.resolve()
+    errors: list[str] = []
+
+    if not package.is_dir():
+        print(f"ERROR: package directory does not exist: {package}")
+        return 1
+
+    script_path = one_file(package, "production_script_v*.md", "production script", errors)
+    elgato_path = one_file(package, "*elgato*_v*.txt", "Elgato script", errors)
+    script = read(script_path)
+    elgato = read(elgato_path)
+
+    script_cues = cues(script)
+    elgato_cues = cues(elgato)
+    for cue in script_cues:
+        if cue.startswith("[VISUALIZATION:") and (
+            cue != elgato_cue(cue) or not VIS_RE.search(cue)
+        ):
+            errors.append(f"visualization cue must use only its reserved filename: {cue}")
+    if not script_cues:
+        errors.append("production script contains no recognized production cues")
+    if [elgato_cue(cue) for cue in script_cues] != elgato_cues:
+        errors.append("Elgato cues must match the ordered production transitions using only recording numbers and filenames")
+    if any(match["link"] for match in CUE_RE.finditer(elgato)):
+        errors.append("Elgato cues must be plain text")
+    if script_path:
+        validate_recordings(script_path, script, errors)
+
+    if script_path:
+        map_path = script_path.with_name(script_path.name.replace("production_script_", "tella_edit_map_", 1))
+        validate_tella_maps(script, errors, map_path)
+
+    if args.outline:
+        outline_path = args.outline.resolve()
+        if not outline_path.is_file():
+            errors.append(f"controlling outline does not exist: {outline_path}")
+        else:
+            outline_cues = [
+                cue for cue in cues(read(outline_path))
+                if cue.startswith("[VISUALIZATION:")
+            ]
+            script_visual_cues = [
+                cue for cue in script_cues if cue.startswith("[VISUALIZATION:")
+            ]
+            if outline_cues != script_visual_cues:
+                errors.append(
+                    "controlling outline visualization cue sequence does not exactly match production script"
+                )
+
+    script_visuals = ordered_unique(VIS_RE, script)
+    script_broll = ordered_unique(BROLL_RE, script)
+
+    vis_count_match = VIS_COUNT_RE.search(script)
+    broll_count_match = BROLL_COUNT_RE.search(script)
+    if not vis_count_match:
+        errors.append("production script is missing '### Visualizations (N)'")
+    elif int(vis_count_match.group(1)) != len(script_visuals):
+        errors.append(
+            f"visualization contract says {vis_count_match.group(1)} but names {len(script_visuals)} unique HTML file(s)"
+        )
+    if not broll_count_match:
+        errors.append("production script is missing '### B-roll clips (N)'")
+    elif int(broll_count_match.group(1)) != len(script_broll):
+        errors.append(
+            f"B-roll contract says {broll_count_match.group(1)} but names {len(script_broll)} unique MP4 file(s)"
+        )
+
+    broll_requirements = sorted(package.glob("b_roll_requirements_v*.md"))
+    if script_broll:
+        if len(broll_requirements) != 1:
+            errors.append(
+                f"expected exactly one B-roll requirements file; found {len(broll_requirements)}"
+            )
+        else:
+            requirement_names = BROLL_HEADING_RE.findall(read(broll_requirements[0]))
+            if requirement_names != script_broll:
+                errors.append("B-roll requirements headings/order do not match production script")
+
+        linked_broll = [
+            (match.group("cue"), match.group("link"))
+            for match in CUE_RE.finditer(script)
+            if match.group("cue").startswith("[B-ROLL:")
+        ]
+        if any(link is None or not link.startswith("./b_roll_requirements_v") for _, link in linked_broll):
+            errors.append("every Markdown B-roll cue must link to its B-roll requirements section")
+    elif broll_requirements:
+        errors.append("B-roll requirements file exists although the production script reserves no B-roll")
+
+    visualization_requirements = sorted(package.glob("visualization_requirements_v*.md"))
+    if script_visuals:
+        if len(visualization_requirements) != 1:
+            errors.append(
+                f"expected exactly one visualization requirements file; found {len(visualization_requirements)}"
+            )
+        else:
+            requirement_names = VIS_REQUIREMENTS_HEADING_RE.findall(
+                read(visualization_requirements[0])
+            )
+            if requirement_names != script_visuals:
+                errors.append(
+                    "visualization requirements headings/order do not match production script"
+                )
+
+        linked_visualizations = [
+            (match.group("cue"), match.group("link"))
+            for match in CUE_RE.finditer(script)
+            if match.group("cue").startswith("[VISUALIZATION:")
+        ]
+        if any(
+            link is None or not link.startswith("./visualization_requirements_v")
+            for _, link in linked_visualizations
+        ):
+            errors.append(
+                "every Markdown direct visualization cue must link to its visualization requirements section"
+            )
+    elif visualization_requirements:
+        errors.append(
+            "visualization requirements file exists although the production script reserves no visualization"
+        )
+
+    insert_moments = sum(
+        1
+        for cue in script_cues
+        if cue.startswith("[VISUALIZATION:") or cue.startswith("[B-ROLL:")
+    )
+    coverage_exceptions = coverage_exception_names(script)
+    for cue, word_count in insert_coverage(script):
+        filename_match = VIS_RE.search(cue) or BROLL_RE.search(cue)
+        filename = filename_match.group(1) if filename_match else ""
+        if word_count < MIN_INSERT_COVERAGE_WORDS and filename not in coverage_exceptions:
+            errors.append(
+                f"{cue} has only {word_count} spoken word(s) before the next production cue; "
+                f"move it earlier, provide at least {MIN_INSERT_COVERAGE_WORDS} words of relevant narration, "
+                "or add a filename-specific 'Coverage exception:' to the production asset contract"
+            )
+
+    for error in errors:
+        print(f"ERROR: {error}")
+    if errors:
+        print(f"FAIL: {len(errors)} error(s)")
+        return 1
+
+    print(
+        "PASS: cue sequences match; "
+        f"{len(script_visuals)} visualization(s), {len(script_broll)} B-roll clip(s), "
+        f"{insert_moments} insert moment(s)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
