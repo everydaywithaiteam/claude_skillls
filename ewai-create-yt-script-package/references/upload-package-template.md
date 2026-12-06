@@ -6,6 +6,8 @@ Use this structure for the saved Markdown package. Replace every bracketed field
 
 Create `production_script_vN.md` through the Script Voice reference (`references/script-voice.md`). This is both the spoken script and the binding production map. Do not create separate `outline_vN.md`, `production_outline_vN.md`, or `package_manifest_vN.md` files.
 
+For long-form videos, put the `### Story spine` block from `references/story-structure-playbook.md` below the title and the Tella edit map link, above the first `## Section`.
+
 Every spoken or demonstrated beat must begin with one primary cue:
 
 `[ON CAMERA]`

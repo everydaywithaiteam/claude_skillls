@@ -62,6 +62,8 @@ On every invocation of this package skill, load and use [EwAI - Script Voice](re
 - Generate the Elgato spoken copy from that voice-matched production script. Do not draft a separate generic teleprompter version.
 - Use the same voice workflow for hooks, transitions, explanations, calls to action, description, and pinned comment. Apply it to titles and thumbnail headlines where natural without weakening clarity or search intent.
 
+Also read [references/story-structure-playbook.md](references/story-structure-playbook.md) before drafting a long-form script. The voice reference decides how each line sounds; the playbook decides how the video is built: the hook (proof, problem, promise, count), a numbered spine with spoken signposts, one anchor analogy, the per-item micro-structure ending in a bridge to the next item, one open loop with its payoff, sourced receipts, one voiced viewer objection, an honest fine-print beat, and the calls to action. Apply only the patterns the source supports, and record the result in the `### Story spine` block at the top of the production script. For Shorts, use only the hook and receipt patterns.
+
 Use the durable spoken qualities from that skill, not its email formatting. Do not draft a generic script first and merely imitate Sam's tone afterward. If the voice skill or its required guide cannot be read, stop before generating the production script and tell the user; never silently substitute another voice workflow.
 
 ### 2. Gather and inspect inputs
@@ -157,7 +159,7 @@ Freeze this annotated script before producing downstream files. Its spoken wordi
 
 ### 4. Choose the video hook
 
-Select the clearest truthful hook from the source material. For technical build logs, favor one of these angles:
+Select the clearest truthful hook from the source material and build the first ~20 seconds per section 1 of the story-structure playbook: open on proof or the sharpest true problem, frame the problem as a pattern the viewer recognises, state a concrete outcome promise, and say the item count when the body is a list. Check after drafting that every promise in the hook is paid off in the body. For technical build logs, favor one of these angles:
 
 1. Problem → solution: a real obstacle the build had to overcome, such as a broken API or a failed approach that led to a better solution.
 2. Measurable payoff: time, size, accuracy, cost, or steps saved.
@@ -238,7 +240,7 @@ Use [references/upload-package-template.md](references/upload-package-template.m
 - a linked `automated_capture_vN.md` whenever the script requires primary screen recordings or recorded/rendered B-roll, including B-roll-only packages;
 - a separate `b_roll_requirements_vN.md` whenever the script contains one or more `[B-ROLL: ...]` cues;
 - `upload_metadata_vN.md`, built from the upload template headings exactly (`ewai-publish-video` parses them), containing:
-- one recommended title and three alternatives;
+- one recommended title and three alternatives, drawn from the title patterns in section 12 of the story-structure playbook (number + outcome, experiment, time-boxed promise, plain how-to with the result), hook in the first 40 characters, no all-caps or claims the video doesn't prove;
 - a description whose first two lines communicate the hook, followed by the video summary, key topics, source/code links, and any necessary disclosure;
 - chapters beginning at `00:00`, based on outline timings and adjusted for the actual edit when known;
 - search tags, three or fewer hashtags, and a natural pinned comment;
@@ -371,6 +373,7 @@ Validate the frozen production map across files before delivery:
 
 - the Script Voice reference (`references/script-voice.md`) and its required voice guide were read before any spoken script text was drafted or revised;
 - `production_script_vN.md` was generated or revised through that voice workflow, every narrative beat has one primary production cue, and the Elgato script was derived from it rather than drafted independently;
+- for long-form videos, the production script has a `### Story spine` block above the first section; every hook promise, the open loop and the objection are paid off where the spine says; each numbered item is signposted aloud and, except the last, ends with a bridge to the next problem; every quoted source is word-for-word and paired with a source cue; no title or line uses hype the footage doesn't support;
 - the standalone Tella edit map has every production-script section in order, with one row per cue, exact spoken start/end anchors, and the explicit next cut or handoff;
 - the Elgato script preserves the ordered cue types and matching recording numbers or asset filenames, with descriptions omitted;
 - every Markdown screen-recording cue links to its exact capture entry, with an actionable Open destination or verified native-app/terminal instructions, preparation, visible actions, end state, and explicit missing inputs; recording notes retain the script’s section headings, and index recording links use the literal capture IDs;
