@@ -136,7 +136,7 @@ Rules:
 
 ## Workflow
 
-Create a task list: record missing screen and B-roll footage (if any) → build missing viz clips (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, zooms, UI sounds, badge, blurs → verify & report.
+Create a task list: record missing screen and B-roll footage (if any) → build missing viz clips (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, overlays, zooms, UI sounds, badge, blurs → verify & report.
 
 ### 1. Inventory
 
@@ -272,6 +272,38 @@ If the build fails or the visual needs a decision the script and visualization b
 
 After placing everything, `delete_clip` any standalone viz and B-roll clips inside the edited video. Leave separate B-roll recordings (their own Tella videos) alone, and mention Sam can delete them.
 
+### 5b. On-camera overlays (Paper Studio)
+
+When `tella_edit_map_vN.md` has `#### Overlays` tables, place those overlays on the on-camera beats. They are the approved Paper Studio graphics (topic pill with progress, side card, stat, pop phrase), rendered by `ewai-create-yt-visualizations` to transparent PNGs. No tables, no overlays: skip this step.
+
+**Find the PNGs.** Look for `overlays/overlays.json` in the `yt_video_vizualizations_vN/` folders, newest first, and use the first one whose ids and contents match the edit map. If none matches (or the folder has none), run `ewai-create-yt-visualizations` with `args: "<project folder>; render the on-camera overlays only"`. Don't render overlay PNGs in this skill.
+
+**Upload.** For each PNG, `create_source` (`kind: image`, the PNG's pixel size, which is 2× its artboard size), PUT the bytes the same way as video assets (`Content-Type: image/png`), and keep the `sourceId`.
+
+**Time.** Resolve each row's start anchor and hold-through to ms on the post-cleanup timeline, like beat anchors (step 3). Then:
+
+- clamp it inside its on-camera beat: an overlay never runs into a screen, B-roll or visualization beat;
+- `topic`: start ~200 ms after the anchor, at most 8 s;
+- `card` and `stat`: 4–10 s; extend to the hold-through words only within that range;
+- `pop`: start on the first highlighted word, 2–3 s;
+- never more than two at once (the topic plus one). If a card, stat and pop overlap, shorten the earlier one so it ends 200 ms before the next starts.
+
+**Place** (`add_media_overlay` in one `apply_video_edits` batch, `depth: front`, `name` = the overlay id). Use `point` and `dimensions` from `overlays.json`, with two adjustments:
+
+- **Stat under a card.** When a `stat` overlaps a `card` in time, stack it: `yPct = card.yPct + (card.height − 80 + 24) / 1080 × 100`.
+- **Keep Sam's face clear.** `get_camera_faces` (or a 960px `get_clip_frame`) at the overlay's midpoint. If the face box's centre is right of 55% of the frame, mirror the right-column `card`/`stat` to the left: `xPct = 0.833`. If any overlay would still cover the face, drop it and say so in the report.
+
+**Animate** with `animation` (not `transition`), always the same per type:
+
+| Type | Intro | Outro |
+|---|---|---|
+| `topic` | `{preset: blur_slide_up, durationMs: 500}` | `{preset: fade, durationMs: 300}` |
+| `card` | `{preset: slide_left, durationMs: 450}` (enters from the right) | `{preset: fade, durationMs: 300}` |
+| `stat` | `{preset: grow, scale: 0.92, durationMs: 450}` | `{preset: fade, durationMs: 300}` |
+| `pop` | `{preset: slide_up, durationMs: 350}` | `{preset: fade, durationMs: 250}` |
+
+If the card was mirrored to the left, use `slide_right` for it. The round badge (step 8) stays on as usual; the overlays don't touch its corner.
+
 ### 6. Zooms: always zoom into the relevant section of the screen
 
 Whenever the screen is shown (terminal, Finder or folder, browser, settings, README, YouTube player, B-roll), zoom in on **the part Sam is talking about**, not the whole desktop. 4K screen text is unreadable at full frame. Add zooms for every `Screen recording` and B-roll beat (batch them).
@@ -370,6 +402,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
 - At every on-camera → screen seam, check the last ~400ms of the on-camera shot (50ms storyboard tiles) for Sam turning away or reaching. Trim if needed (step 2.4).
 - Spot-check one beat of each type:
   - on camera: punch-in, badge present bottom-right;
+  - each overlay: a frame ~600 ms after its start (fully in, not over Sam's face, nothing clipped) and that no more than two are up at once;
   - screen / B-roll: portrait face cam lower right with face centered, no logo, zoom framed on the relevant region;
   - viz: round badge only;
   - each viz animation→hold seam (if the hold workaround was used);
@@ -388,6 +421,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
 - Screen recordings and B-roll Claude made: which beats, what each shows, results Claude built to record (and what was created in Sam's accounts), retakes, and any beat not recorded and why (a result only Sam can produce, sign-in, macOS permission, not a screen capture).
 - Cleanup: the `--session end` summary (what was closed and deleted). Nothing Claude opened is left open.
 - UI sounds: how many per recorded beat, any accents (`success`, `ui-reveal`), and that they were placed by timestamp, not heard.
+- Overlays placed, out of the edit-map total, by type; any dropped or mirrored to keep the face clear, and any clamped because its anchors ran past the on-camera beat.
 - Zoom count, blurs added, and anything blocked plus the one action that unblocks it.
 - Problems found and fixed on Claude's own (see "Fix it yourself"), one line each.
 - Things to check by eye: cuts, any stumbles that couldn't be cut cleanly.
