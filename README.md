@@ -7,10 +7,13 @@ Personal Claude Code skills for the Everyday With AI channel.
 | `ewai-create-yt-script-package` | Step 1: outline/transcript → Sam-voiced production script + full package (`yt_production_package_vN/`) |
 | `ewai-create-yt-visualizations` | HyperFrames-ready HTML visualizations + 4K b-roll clips |
 | `ewai-edit-video` | Edit recordings in Tella, record missing screen/B-roll beats, export |
+| `ewai-create-shorts` | Shorts package + Elgato prompter file in `yt_shorts/`, from a long-form package or standalone (a book, a creator's video, something Sam did) |
 
 `ewai-publish-video` lives in the `yt_uploader` repo, next to the code it drives.
 
 Production order: `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`.
+
+Shorts: `/ewai-create-shorts` → record in OBS → `/ewai-edit-video` → `/ewai-publish-video`.
 
 ## How it's wired
 
