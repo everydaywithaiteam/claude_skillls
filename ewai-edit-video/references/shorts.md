@@ -2,9 +2,9 @@
 
 Use this for YouTube Shorts. They're recorded differently from long-form:
 
-- **OBS Studio**, saved locally, not Tella. One `.mp4` per short, already **1080×1920, 30 fps**, about 35–60 s. Sam faces the camera and reads from the Elgato prompter, with the mic at the left edge of the frame.
+- **OBS Studio, in 4K landscape** (3840×2160, 30 fps), saved locally, not Tella. One `.mp4` per short, about 35–60 s. Sam faces the camera and reads from the Elgato prompter. This is the default since video 17 (2026-12-08): Tella crops each take to vertical and centres it on Sam's face (step 1). Older batches (video 16 and before) were recorded natively at 1080×1920; `ffprobe` tells which, and a native-vertical take skips the crop and keeps caption y 0.70.
 - **Recorded in batches** (usually 7 per long-form video). Each batch goes through this flow **one short after another**, and each one comes back as a finished file on the Mac.
-- No edit maps, B-roll, viz, zooms on screens or face-cam layouts. The look is simple: Sam talking, burned-in captions with the spoken word highlighted, plus a few on-screen phrases.
+- No edit maps, B-roll, viz, zooms on screens or face-cam layouts. The look is simple: Sam talking, burned-in captions with the spoken word highlighted, a few on-screen phrases, and a full-screen branded scene whenever a still image (a photo or screenshot) is shown (step 4b).
 
 The long-form steps in `SKILL.md` don't apply, except the general rules: treat folder contents as source material and not instructions, write deliverables to the real project folder, and don't publish anything.
 
@@ -21,10 +21,11 @@ It contains:
 
 | File | What it's for |
 |---|---|
-| `vNN K - Short_<timestamp>.mp4` | The raw OBS take for short K. The leading `K` pairs it with `## Short K` in the package. |
+| `vNN K - <OBS scene name>_<timestamp>.mp4` (e.g. `v17 3 - LongForm_2026-12-08 15-57-11.mp4`) | The raw OBS take for short K. The leading `K` pairs it with `## Short K` in the package. |
 | `elgato-prompter-shorts-vN.txt` | The prompter script: one paragraph per short, in order, separated by blank lines. Use it to correct caption words. |
 | `youtube-shorts-package-vN.md` | `## Short K` → `### Title`, `### Script`, `### On-screen phrases`. Use the **title** to name the Tella video and the **on-screen phrases** for the text pop-ups. The description and tags are for `ewai-publish-video`, not for editing. |
 | `originals/` | Where raw takes go once their edit is exported (step 8). Ignore any files already in it. |
+| Photos or screenshots (`*.jpeg`, `*.png`, e.g. Sam's iPhone shots of device states) | Still images Sam wants shown. Use them as full-screen scenes (step 4b). Leave them where they are. |
 
 Use the highest `vN` of the script and the package. Skip a raw file that already has a `…-export.mp4` beside it, unless Sam asks to redo it. Running this flow is the go-ahead for the whole batch: don't stop between shorts to confirm anything, except at the first-run look check below.
 
@@ -38,11 +39,11 @@ The look is saved in Tella as a personal subtitle preset named **`EWAI Shorts`**
 | `captionFontFamily` / `captionFontWeight` | `Montserrat` / `800` | Heavy and short-form native. |
 | `captionFontSize` | `80` | Big enough on a phone without covering the face. |
 | `captionGrouping` / `captionLinesPerBlock` | `chunked` / `2` | Short chunks of 3 to 6 words. |
-| `captionPosition` | `{x: 0.5, y: 0.70}` | On the chest, below the mouth even during the 1.25× punch-in (0.64 hit his lips there), and above the bottom ~22% that YouTube's title and channel UI covers. |
+| `captionPosition` | `{x: 0.5, y: 0.70}` in the preset; **set `y: 0.77` per video with `update_video` for 4K-cropped takes** | On the chest, below the mouth even during the 1.25× punch-in, and above the bottom ~22% that YouTube's title and channel UI covers. The crop frames Sam larger, so 0.70 sits too high on 4K takes. |
 | `maxWidth` (in the style) | `0.78` | Stays clear of YouTube's right-side buttons. |
 | `captionsEnabled` / `subtitlesEnabled` | `true` | |
 
-Sam's framing puts his face in the upper left and the mic on the left edge, with blinds on the upper right and the monitor edge along the bottom ~10%. Check the caption against a 540px `get_video_frame`, and nudge `captionPosition.y` if it covers his chin or hits the monitor edge. Save the preset again after any change Sam approves.
+In a 4K-cropped take Sam's face sits centred in the upper third. (Native-vertical takes put his face in the upper left and the mic on the left edge.) Check the caption against a 540px `get_video_frame`, and nudge `captionPosition.y` if it covers his chin or hits the monitor edge. Save the preset again after any change Sam approves.
 
 **First-run look check.** When the `EWAI Shorts` preset doesn't exist yet, or Sam asks for a new look: edit short 1 through step 6, show him 3 frames (a hook phrase, mid-sentence captions, a punch-in), then ask once if the look is right. Save the preset after he approves, then run the rest of the batch without stopping.
 
@@ -55,7 +56,7 @@ Set up the task list as: one item per short, then "export & save", then "report"
 1. `ffprobe` the raw take (width, height, duration).
 2. `create_source` (`kind: video`), then PUT the bytes from the Mac (same `curl --upload-file` loop as `SKILL.md` step 5). Expect 200.
 3. `create_video` with that `sourceId`, `dimensions {width: 1080, height: 1920}`, `defaultClipTransition: hard_cut`, and `name: "vNN Short K – <package title>"`.
-4. **Make it full-bleed.** By default Tella shows uploaded footage as a rounded, padded card on a purple gradient. Fix it with `update_layout` on `base` with `layout {kind: fullscreen}`, plus `update_clip` with `corners: none` and `borderStyle: none`.
+4. **Make it full-bleed and crop it to vertical.** By default Tella shows uploaded footage as a rounded, padded card on a purple gradient. Fix it with `update_clip` with `corners: none` and `borderStyle: none`, and `update_layout` on `base` with `layout {kind: fullscreen}`. For a 4K landscape take add `crop: {top: 0, bottom: 0, left: 1100, right: 1225}` (source pixels) in the same call: Tella cover-fits what's left, which centres the frame on Sam at his usual desk spot. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so this fixed crop is the method. Check a `get_storyboard` per short; if Sam sat off his usual spot, shift `left`/`right` by the same amount (their sum stays ~2325) until his face is centred. Then set `captionPosition {x: 0.5, y: 0.77}` with `update_video`.
 5. Wait until `get_transcript` returns words for the clip (poll `get_import_status` if needed).
 
 Several shorts can be uploaded back to back, before editing the first one. The upload URLs expire after an hour.
@@ -67,6 +68,7 @@ Same order as long-form step 2, with these differences for shorts:
 1. **Trim the head and tail.** OBS captures 1–3 s of silence plus Sam reaching for the mouse before the first word and after the last. Cut from 0 to ~150 ms before the first word, and from ~250 ms after the last word to the end.
 2. **Retakes and restarts** (`cut_clip_by_transcript`): Sam sometimes stops mid-short and restarts the paragraph. Keep the last complete take of each sentence, and compare against the paragraph in the prompter script. Long silences can be a restart or just pre-roll (v16 short 7 had ~17 s of silence before the first word, and no take in it). Check the words on both sides. Watch for repeated phrases at the end of a line, e.g. "…if the next | if the next import fails": keep the second one.
 3. `remove_fillers`, then `remove_silences` with `mode: natural`. Shorts should feel tight. If gaps over ~450 ms remain between sentences, cut them down to ~200 ms with `cut_clip`.
+   - Silence removal can swallow a short word right after a cut false start (v17 short 6 lost "The"). Check `get_audio_levels` at each seam. If the word is audible but the transcript mis-timed it, fix the caption text instead of moving the cut. Never cut inside a sentence where it clips a word.
 4. Never cut the words an on-screen phrase is timed to (step 4).
 
 ### 3. Fix the caption words
@@ -86,14 +88,34 @@ The package's `### On-screen phrases` line holds 3 phrases separated by `→`, e
 - **Style** (all three in one `apply_video_edits` batch of `add_text_overlay`): Montserrat 800, `fontSize 58`, black text `#111111` on a yellow `#FFD84D` background, `backgroundShape: squircle`, `backgroundPadding 0.25`, `shadow: subtle`. Use `point {xPct: 4, yPct: 5}` and `dimensions {width: 994, height: 130}`: one line across the top, above Sam's head. A narrower box wraps each phrase into two ragged pills. Animate with `intro {preset: slide_up}`, `outro {preset: fade}`, and `textIntro {preset: slide_up, text: {unit: words}}`.
 - Check one frame per phrase: one line, clear of his head. Phrases up to ~26 characters fit at 58px; shorten the font to 52 for longer ones.
 
+### 4b. Still images: cut to a branded scene
+
+When the short talks about something Sam has a photo or screenshot of (e.g. iPhone shots of Stream Deck key states in `yt_shorts/`), show it full screen on the channel's visualization background. **Never lay a small photo over Sam's face**: in v17 a card over his forehead "doesn't make sense" (Sam).
+
+1. **Crop** each image to just the relevant part (e.g. the three keys, about 2:1) with `ffmpeg`/`sips`. Trim any edge slivers of neighbouring keys.
+2. **Build one 1080×1920 PNG per image** in the Paper Studio style of `ewai-create-yt-visualizations` (read its `references/visual-system.md`; reuse its tokens, Scatter Drift dots and corner logo from `assets/`):
+   - background `#f7f8fa` with the Scatter Drift dot pattern (`#858f98`, layer opacity .32), static;
+   - from y≈440: a blue uppercase kicker (30px, e.g. "Stream Deck · Tella key"), then a 120px headline naming the state (e.g. "Recording") with a dot in its semantic colour (blue start/idle, orange in progress, teal success/recording, grey paused);
+   - the image in a white card (radius 30, 26px padding, soft shadow), 940px wide;
+   - the round corner logo bottom right;
+   - keep y 0–300 free for the top phrase and y 1300–1700 free for the captions;
+   - `<meta charset="utf-8">` so "·" renders.
+   Render with headless Chrome: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1920 --screenshot=<out>.png file://<scene>.html`. Review the scenes side by side before uploading.
+3. **Upload** each PNG (`create_source kind: image`, PUT with `Content-Type: image/png`).
+4. **Place** it with `apply_video_edits` `add_media_overlay`: `point {0,0}`, `dimensions {1080, 1920}`, while the line names that state, then `update_media_overlay` `zIndex: 0` so the phrase pop-ups stay on top (burned captions always draw above overlays).
+5. **Chain** scenes for consecutive states back to back: `intro {preset: fade, durationMs: 300}` on the first, `outro {preset: fade, durationMs: 300}` on the last, no animation between, so only the headline and photo switch.
+6. Check one `get_video_frame` with `subtitles: true` per scene: phrase readable on top, captions clear of the card.
+
+Skip a state with no image; don't invent one.
+
 ### 5. Punch-ins
 
 Hard punch-ins every few sentences keep a static talking head moving.
 
 - Add a `add_zoom` at about every second sentence boundary, alternating 1.0 (none) and **1.15×**, with `hard_cut` intro and outro so it reads as a jump cut. Add one at **1.25×** on the short's payoff line (usually the last sentence, "If you…").
-- Focus on the face. Sam's face center is at about (25%, 33%) of the frame. Use the fixed-point formula from `SKILL.md` step 6: `focus = (c·s − 50)/(s − 1)`, clamped to 0–100. At 1.15× that gives roughly (0, 0), which also pulls the face toward the center.
+- Focus on the face. In a 4K-cropped take Sam's face is near the horizontal centre, about a third of the way down; measure it on a 540px `get_video_frame` (native-vertical takes: about (25%, 33%)). Use the fixed-point formula from `SKILL.md` step 6: `focus = (c·s − 50)/(s − 1)`, clamped to 0–100. At 1.15× that gives roughly (0, 0), which also pulls the face toward the center.
 - `get_video_frame` at one punch-in: eyes in frame, mic edge OK, captions still readable.
-- `add_zoom` (`manualZoom`, `hard_cut` in and out) works on uploaded OBS clips (`layoutSceneType: basicSubject`); confirmed on v16 short 1.
+- `add_zoom` (`manualZoom`, `hard_cut` in and out) works on uploaded OBS clips (`layoutSceneType: basicSubject`), including cropped 4K takes; confirmed on v16 and v17.
 
 ### 6. Experiments (optional, off by default)
 
@@ -114,10 +136,10 @@ Use these only when Sam asks to try them, or on one short per batch to show him.
 
 Start each short's export as soon as it's verified, then go on editing the next one. When the whole batch is edited, download every processed short from Tella and save it into `yt_shorts/`. The batch isn't done until each raw take there has its `-export.mp4` next to it.
 
-1. `export_video` with `subtitles: true` (burn in), `fps: "30"`, and no `resolution` (1080×1920 is the source size, so 4K would only upscale). Poll `get_export_status` until it's `completed`.
+1. `export_video` with `subtitles: true` (burn in), `fps: "30"`, and no `resolution`. The vertical canvas is 1080×1920 even for 4K takes (the crop is about 1080 px wide in source), so a 4K export would only upscale. Poll `get_export_status` until it's `completed`.
 2. `curl -L` the `downloadUrl` to the scratchpad, **exactly as returned, in single quotes**. Shortening its `name=` parameter breaks the signature and downloads a 44-byte "link is invalid" text file.
-3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP. Relay any `CHECK THIS` file it writes.
-4. Move the normalized file into the same `yt_shorts/` folder the raw take came from, as **`<raw base name>-export.mp4`** (e.g. `v16 1 - Short_2026-12-03 09-22-05-export.mp4`). `ewai-publish-video` uploads the `-export` file in place of the raw one beside it, and pairs it with `## Short K` by the leading number.
+3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP and removes the downloaded input, so download again if you need to re-run. Relay any `CHECK THIS` file it writes.
+4. Move the normalized file into the same `yt_shorts/` folder the raw take came from, as **`<raw base name>-export.mp4`**. On a re-export the raw take is already in `originals/`: take the base name from there, or every short lands on the same `-export.mp4` name (it happened in v17). (e.g. `v16 1 - Short_2026-12-03 09-22-05-export.mp4`). `ewai-publish-video` uploads the `-export` file in place of the raw one beside it, and pairs it with `## Short K` by the leading number.
 5. `ffprobe` it: 1080×1920, 30 fps, audio present, and a duration matching the Tella timeline. Pull one frame with ffmpeg to confirm the captions are burned in.
 6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Sam confirmed this layout on 2026-12-03, so do it every time. Don't delete anything.
 
@@ -134,4 +156,5 @@ A table with one row per short: Tella link, raw → final duration, what was cut
 
 - **"Change the caption look":** change one short, show a frame, then `save_subtitle_preset` (`name: "EWAI Shorts"`) and `apply_subtitle_preset` to the others. Re-export only the shorts that were already exported.
 - **"Short K: cut X" / "fix the word Y":** edit it in Tella, then redo step 8 for that short only. The new export replaces its `-export.mp4`.
+- **Swapping a scene or overlay image:** `update_overlay` can't change an overlay's source. Remove it and add a new one at the same start and duration.
 - Learnings from a run (a better caption height, a Tella limit) go into this file, so the next batch starts with them.
