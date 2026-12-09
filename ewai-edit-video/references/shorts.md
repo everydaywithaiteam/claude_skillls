@@ -135,3 +135,10 @@ A table with one row per short: Tella link, raw → final duration, what was cut
 - **"Change the caption look":** change one short, show a frame, then `save_subtitle_preset` (`name: "EWAI Shorts"`) and `apply_subtitle_preset` to the others. Re-export only the shorts that were already exported.
 - **"Short K: cut X" / "fix the word Y":** edit it in Tella, then redo step 8 for that short only. The new export replaces its `-export.mp4`.
 - Learnings from a run (a better caption height, a Tella limit) go into this file, so the next batch starts with them.
+
+## Learnings (video 17, 2026-12-08)
+
+- **4K landscape takes (not native vertical):** `create_video` at 1080×1920, then `update_layout` base `{kind: "fullscreen"}` with `crop: {top: 0, bottom: 0, left: 1100, right: 1225}`. Cover still center-crops the remaining box, so the result is centred on Sam's face at his usual desk spot. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) doesn't work on uploaded files. Check a storyboard per short, and shift left/right if he sat elsewhere.
+- **Caption height for 4K-cropped takes:** `captionPosition {x: 0.5, y: 0.77}`, set per video with `update_video`. The saved preset stays at 0.70 for native-vertical OBS takes.
+- **Phone photos of the device (e.g. Stream Deck key states):** crop each to just the relevant keys (~2:1), upload as an image source, and show it as an overlay at `point {xPct: 14.8, yPct: 13}`, `760×379`, under the top phrase and above the eyes, while the line names that state. Chain state cards back to back: slide_up in on the first, fade out on the last.
+- **Silence removal can eat a short word** after a cut false start. Check `get_audio_levels` at the seam. If the word is audible but mis-timed, fix the caption instead of the cut.
