@@ -53,7 +53,7 @@ Use the Script Voice reference (`references/script-voice.md`) as the mandatory s
 
 Link the label to its requirements heading in the Markdown production script. Put the purpose in the asset contract and requirements brief.
 
-For a prerecorded B-roll insert, use this exact form in both the production and teleprompter scripts:
+For a prerecorded B-roll insert, use this exact form in the production script (the teleprompter gets `[B-roll 1]`):
 
 `[B-ROLL: 01_<short_name>.mp4]`
 
@@ -63,7 +63,7 @@ Read each visualization and B-roll block aloud. The words between its cue and th
 
 ## Elgato teleprompter script
 
-Derive the plain-text Elgato script from the voice-matched production script created through the Script Voice reference (`references/script-voice.md`). Do not rewrite it independently. Preserve the ordered transitions. Use recording numbers only in screen cues, exact filenames only in visualization and B-roll cues, and omit links and descriptions. Keep uninterrupted spoken passages compact, with one empty line before and after each genuine recording transition.
+Derive the plain-text Elgato script from the voice-matched production script created through the Script Voice reference (`references/script-voice.md`). Do not rewrite it independently. Preserve the ordered transitions as speakable labels Sam reads aloud with Voice Sync: `[On camera]`, `[Screen recording 1]`, `[Visualization 1]`, `[B-roll 1]`. Numbers without leading zeros; no filenames, all-caps cues, links or descriptions. Keep uninterrupted spoken passages compact, with one empty line before and after each genuine recording transition.
 
 ## Visualization file contract
 

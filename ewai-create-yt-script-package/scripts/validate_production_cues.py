@@ -35,6 +35,11 @@ ANY_OVERLAY_RE = re.compile(r"^\[OVERLAY:.*$", re.MULTILINE)
 OVERLAYS_HEADING_RE = re.compile(r"^####\s+Overlays\s*$", re.MULTILINE)
 FIELD_SPLIT_RE = re.compile(r"\s+/\s+")
 MIN_INSERT_COVERAGE_WORDS = 18
+ELGATO_CUE_RE = re.compile(
+    r"^(\[(?:On camera|Screen recording [1-9]\d*|Visualization [1-9]\d*|B-roll [1-9]\d*)\])\s*$",
+    re.MULTILINE,
+)
+ELGATO_UNSPEAKABLE_RE = re.compile(r"\.(?:html|mp4)\b|^\[(?:ON CAMERA|SCREEN[ _]RECORDING|VISUALIZATION|B-ROLL)\b", re.MULTILINE)
 
 
 def ordered_unique(pattern: re.Pattern[str], text: str) -> list[str]:
@@ -46,13 +51,20 @@ def cues(text: str) -> list[str]:
 
 
 def elgato_cue(cue: str) -> str:
+    """Speakable prompter label for a production cue: no filenames, no leading zeros."""
+    if cue == "[ON CAMERA]":
+        return "[On camera]"
     recording = SCREEN_CUE_RE.fullmatch(cue)
     if recording:
-        return f"[SCREEN RECORDING: {recording[1]}]"
-    for kind, pattern in (("VISUALIZATION", VIS_RE), ("B-ROLL", BROLL_RE)):
+        return f"[Screen recording {int(recording[1])}]"
+    for kind, label, pattern in (("VISUALIZATION", "Visualization", VIS_RE), ("B-ROLL", "B-roll", BROLL_RE)):
         if cue.startswith(f"[{kind}:") and (asset := pattern.search(cue)):
-            return f"[{kind}: {asset[1]}]"
+            return f"[{label} {int(asset[1][:2])}]"
     return cue
+
+
+def elgato_cues_of(text: str) -> list[str]:
+    return ELGATO_CUE_RE.findall(text)
 
 
 def section_labels(text: str, offsets: list[int]) -> list[str]:
@@ -342,18 +354,23 @@ def main() -> int:
     elgato = read(elgato_path)
 
     script_cues = cues(script)
-    elgato_cues = cues(elgato)
+    elgato_cues = elgato_cues_of(elgato)
     for cue in script_cues:
-        if cue.startswith("[VISUALIZATION:") and (
-            cue != elgato_cue(cue) or not VIS_RE.search(cue)
+        if cue.startswith("[VISUALIZATION:") and not re.fullmatch(
+            r"\[VISUALIZATION: \d{2}_[a-z0-9]+(?:_[a-z0-9]+)*\.html\]", cue
         ):
             errors.append(f"visualization cue must use only its reserved filename: {cue}")
     if not script_cues:
         errors.append("production script contains no recognized production cues")
     if [elgato_cue(cue) for cue in script_cues] != elgato_cues:
-        errors.append("Elgato cues must match the ordered production transitions using only recording numbers and filenames")
-    if any(match["link"] for match in CUE_RE.finditer(elgato)):
-        errors.append("Elgato cues must be plain text")
+        errors.append(
+            "Elgato cues must match the ordered production transitions as speakable labels: "
+            "[On camera], [Screen recording N], [Visualization N], [B-roll N]"
+        )
+    for match in ELGATO_UNSPEAKABLE_RE.finditer(elgato):
+        start = elgato.rfind("\n", 0, match.start()) + 1
+        line = elgato[start:].split("\n", 1)[0].strip()
+        errors.append(f"Elgato script must not contain filenames or uppercase production cues: {line}")
     if script_path:
         validate_recordings(script_path, script, errors)
 

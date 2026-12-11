@@ -158,6 +158,7 @@ Create a task list: record missing screen and B-roll footage (if any) → build 
    - **Stray material from other videos** (e.g. an old intro recorded into the same take): cut it whole.
    - **Notes to himself** while recording screen demos: "Section 6.", "Section 6C.", "What's the next one?", "Where's the audio?", "I'm gonna go back to my thing here and show", "What is this screen recording?". Cut them whole.
    - Stray repeated words left as their own sentence (e.g. "Protection.").
+   - **Spoken prompter labels.** The Elgato script has a label before each beat, and Sam reads it aloud: "On camera.", "Screen recording 3.", "Visualization 2.", "B-roll 1." (the transcript may write "B roll", "Be roll", "screen recording three"). They are slates: before cutting, note the first word after each label, which is that beat's start anchor; use it to confirm the anchor map in step 3. Then cut each label whole, keeping the words after it.
    - Make sure every start anchor survives the cut. Never cut the words an anchor points to.
 2. `remove_fillers` on each talking-head clip.
 3. `remove_silences` with `mode: natural` (pauses > 800ms) on each talking-head clip. This drops most unnarrated screen demos, which is intended: Sam narrates the parts that matter.
