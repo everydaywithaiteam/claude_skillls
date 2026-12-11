@@ -196,8 +196,8 @@ For each required visualization:
 - Reserve its final filename in narrative order using `01_<short_name>.html`, `02_<short_name>.html`, and so on. Use lowercase ASCII words joined by underscores, matching the naming convention of `ewai-create-yt-visualizations`.
 - Do not create an empty or placeholder HTML file. At this stage, the filename is a binding reservation for the later visualization run.
 - In the Markdown production script, link a direct visualization cue to its owning visualization-brief section: `[VISUALIZATION: 01_<short_name>.html](./visualization_requirements_vN.md#01shortnamehtml)`. Place it immediately before the first spoken line of the sustained explanation it covers. The narration block after the cue must be long enough for the visualization's autoplay and final hold; do not reserve the cue for a one-sentence recap at the end of the section.
-- When the HTML file will first be recorded as B-roll, put only the `.mp4` B-roll cue in the production and teleprompter scripts. Connect that B-roll filename to the exact source HTML filename in the separate B-roll requirements document.
-- Use the exact filename-only label `[VISUALIZATION: 01_<short_name>.html]` in the production script, controlling outline, and Elgato script. Keep descriptions in the visualization file contract and requirements brief. Add the Markdown link in the production script only.
+- When the HTML file will first be recorded as B-roll, put only the `.mp4` B-roll cue in the production script (and its `[B-roll N]` label in the teleprompter script). Connect that B-roll filename to the exact source HTML filename in the separate B-roll requirements document.
+- Use the exact filename-only label `[VISUALIZATION: 01_<short_name>.html]` in the production script and controlling outline. The Elgato script gets the speakable label `[Visualization 1]` instead (see "Format Elgato teleprompter scripts"). Keep descriptions in the visualization file contract and requirements brief. Add the Markdown link in the production script only.
 - Never use a bare all-caps cue such as `[SHOW ARCHITECTURE DIAGRAM]`. Every required HTML visualization cue must name its `.html` file.
 
 When one or more direct HTML visualizations are reserved, read [references/visualization-requirements-template.md](references/visualization-requirements-template.md) and create `visualization_requirements_vN.md` in the selected production-package folder. Use one filename-heading section per visualization in narrative order. This is the build brief for the later visualization run: state the viewer takeaway, narration coverage, visual structure, autoplay sequence, duration, final hold, and source-backed constraints. Link each brief to its owning script section. Do not add headings for sections that have no visualization. When no HTML visualization is required, do not create an empty visualization-requirements file.
@@ -226,7 +226,7 @@ For each required clip:
 - Reserve its final filename in narrative order using `01_<short_name>.mp4`, `02_<short_name>.mp4`, and so on. Use lowercase ASCII words joined by underscores, with no gaps in numbering.
 - In the Markdown production script, link the cue to its owning B-roll-requirements section: `[B-ROLL: 01_<short_name>.mp4](./b_roll_requirements_vN.md#section-n--exact-shared-section-title)`. Put it immediately before the first spoken line the clip covers. The uninterrupted narration before the next production cue must match the clip's target duration in `b_roll_requirements_vN.md`; move the cue earlier or shorten the clip when it does not.
 - Do not add a description, duration, source path, or editor note to the cue label. The Markdown link target is the sole permitted addition.
-- In the plain-text Elgato script, use the same cue label without a link: `[B-ROLL: 01_<short_name>.mp4]`.
+- In the plain-text Elgato script, use the speakable label `[B-roll 1]` (the number from the filename, no leading zero), never the filename.
 - `ewai-edit-video` records the final clip into `yt_screen_recordings_vN/`. At this stage, do not create empty or placeholder `.mp4` files.
 
 Unless the user specifies another delivery format, require every B-roll clip to be recorded as 4K UHD MP4 at `3840x2160`, 30 fps.
@@ -248,7 +248,7 @@ Use [references/upload-package-template.md](references/upload-package-template.m
 
 - an annotated `production_script_vN.md` generated or revised through the Script Voice reference (`references/script-voice.md`), containing the frozen cues, production asset contract, and visualization file contract when needed;
 - a standalone `tella_edit_map_vN.md` containing all editing tables and links back to the matching script sections;
-- a plain-text `elgato_teleprompter_vN.txt` derived from that voice-matched production script, with the same ordered transitions and concise callouts;
+- a plain-text `elgato_teleprompter_vN.txt` derived from that voice-matched production script, with the same ordered transitions as short speakable labels;
 - a separate `visualization_requirements_vN.md` whenever the script contains one or more direct `[VISUALIZATION: ...]` cues;
 - a separate `recording_notes_vN.md` whenever the script contains screen recordings, with source links and capture instructions for each cue;
 - a linked `automated_capture_vN.md` whenever the script requires primary screen recordings or recorded/rendered B-roll, including B-roll-only packages;
@@ -266,7 +266,7 @@ Do not invent results, timings, links, guest names, product features, or perform
 
 Use `production_script_vN.md` as the binding cue authority for downstream files, while keeping any controlling project outline synchronized for planning:
 
-- Preserve all transitions in the same order in the plain-text Elgato script. Use `[ON CAMERA]`, `[SCREEN RECORDING: 01]`, `[VISUALIZATION: 01_example.html]`, and `[B-ROLL: 01_example.mp4]`. Keep the matching recording number or asset filename and omit descriptions and links.
+- Preserve all transitions in the same order in the plain-text Elgato script, as the speakable labels `[On camera]`, `[Screen recording 1]`, `[Visualization 1]` and `[B-roll 1]`. Omit filenames, descriptions and links.
 - Use the standalone Tella edit map for post-cleanup timeline placement. When cues or spoken anchors change, regenerate the affected rows from the production script.
 - Copy every direct visualization cue and the visualization file contract into the controlling project outline when one exists. Do not require on-camera, screen-recording, or B-roll cues in that outline unless they are already part of its planning format.
 - Copy the visualization list and count into `visualization_requirements_vN.md`, with one filename-heading brief per reserved visualization.
@@ -282,20 +282,29 @@ When the package includes a plain-text Elgato teleprompter script, format it by 
 - Keep every uninterrupted spoken passage compact. Put consecutive spoken sentences on consecutive lines with no empty lines between them.
 - Use one empty line before and after a production cue only when it marks a real transition in what is being recorded or shown, such as moving between on-camera delivery, a screen recording, an HTML visualization, B-roll, or another demo/action segment. Keep the cue on its own line.
 - Do not insert empty lines for rhetorical pauses, paragraph breaks, or emphasis within the same recording setup.
-- Preserve cue types, recording numbers, and exact asset filenames.
+- **Write every cue as a short label Sam can read aloud.** Sam records with Elgato Prompter's Voice Sync, which scrolls only as he speaks, so he reads every line on the prompter, cue lines included. He says the label out loud as a slate, and `ewai-edit-video` uses it to find the beat and then cuts it. So:
+  - map `[ON CAMERA]` → `[On camera]`, `[SCREEN RECORDING: 01: …]` → `[Screen recording 1]`, `[VISUALIZATION: 03_runs_vs_edits.html]` → `[Visualization 3]`, `[B-ROLL: 02_cover_redesign.mp4]` → `[B-roll 2]`;
+  - take the number from the recording number or the filename's `NN_` prefix and drop the leading zero (Sam would say "zero one" otherwise);
+  - sentence case, never all caps; no filenames, extensions, underscores, links, colons or descriptions;
+  - keep every transition, in order, exactly one label per production cue.
+- `[OVERLAY: …]` lines and anything else that isn't spoken stay out of the prompter.
 
 Use this spacing pattern:
 
 ```text
-[ON CAMERA]
+[On camera]
 
 First spoken sentence.
 Second spoken sentence.
 
-[SCREEN RECORDING: 01]
+[Screen recording 1]
 
 Next spoken sentence.
 Another spoken sentence.
+
+[Visualization 1]
+
+Sentence the visualization covers.
 ```
 
 ### 8. Build the cross-linked video package
@@ -371,7 +380,7 @@ Build the `f` value from the index file's full path relative to `Everyday With A
 
 Save all deliverables in the selected `yt_production_package_vN/` folder. Keep unselected package folders unchanged. Validate that every finished thumbnail is 1280×720, its text is legible, its main subject is not hidden, and no passcodes, private URLs, email addresses, or private identities appear. Confirm that no filename containing `_base` remains in the selected production-package folder after all final thumbnails pass inspection. Report the production-package version, finished thumbnail paths and recommendation, and final title choice. When screen or B-roll capture is planned, also link the automation handoff and report approval or test blockers that affect the footage.
 
-Run `python3 scripts/validate_production_cues.py <selected-production-package> --outline <controlling-project-outline>` from the skill folder when a controlling outline exists; omit `--outline` otherwise. Fix every error before delivery. This check validates literal recording headings and their owning sections, on-camera overlay lines and their `#### Overlays` tables, compares the ordered production cues with the shortened Elgato callouts, verifies visualization and B-roll filename contracts, checks B-roll requirement headings, and confirms that direct visualization cues match the controlling outline when supplied.
+Run `python3 scripts/validate_production_cues.py <selected-production-package> --outline <controlling-project-outline>` from the skill folder when a controlling outline exists; omit `--outline` otherwise. Fix every error before delivery. This check validates literal recording headings and their owning sections, on-camera overlay lines and their `#### Overlays` tables, compares the ordered production cues with the speakable Elgato labels, verifies visualization and B-roll filename contracts, checks B-roll requirement headings, and confirms that direct visualization cues match the controlling outline when supplied.
 
 Run `python3 scripts/validate_package_links.py <video-project> --generated-dir <selected-production-package>` from the skill folder after every production deliverable is in place. Add `--generated-dir <selected-visualization-folder>` only when that completed visualization folder already exists and is in scope. Use `--content-root <path-to-Everyday-With-AI>` only when the script cannot infer that root from an ancestor named `Everyday With AI`. Fix every reported unindexed deliverable, local-file, heading, back-link, section-heading, visual-pair, viewer-link, URL-mapping, raw-space, absolute-path, or wikilink error before delivery. The validator ignores planned visualization filenames that are not links, checks the local file behind every live visualization URL, and verifies the exact encoded viewer URL for `00-index.md`; it does not require an already deployed Cloudflare page. It scopes checks to the current generated directories and files linked from the index, leaving unselected package versions unchanged.
 
@@ -390,7 +399,7 @@ Validate the frozen production map across files before delivery:
 - for long-form videos, the production script has a `### Story spine` block above the first section; every hook promise, the open loop and the objection are paid off where the spine says; each numbered item is signposted aloud and, except the last, ends with a bridge to the next problem; every quoted source is word-for-word and paired with a source cue; no title or line uses hype the footage doesn't support;
 - the standalone Tella edit map has every production-script section in order, with one row per cue, exact spoken start/end anchors, and the explicit next cut or handoff;
 - every `[OVERLAY: …]` line sits inside an on-camera beat, uses a valid type and stays within its word limits, is missing from the Elgato script, and appears with the same id, type and content in its section's `#### Overlays` table; list videos have one `topic` overlay per numbered item;
-- the Elgato script preserves the ordered cue types and matching recording numbers or asset filenames, with descriptions omitted;
+- the Elgato script preserves every transition in order as a speakable label (`[On camera]`, `[Screen recording N]`, `[Visualization N]`, `[B-roll N]`), with no filenames, all-caps cues, links or descriptions;
 - every Markdown screen-recording cue links to its exact capture entry, with an actionable Open destination or verified native-app/terminal instructions, preparation, visible actions, end state, and explicit missing inputs; recording notes retain the script’s section headings, and index recording links use the literal capture IDs;
 - the counts and filenames in the visualization contract, visualization-requirements file, and B-roll requirements file match the production asset contract in the script;
 - no downstream file contains a visualization or B-roll filename absent from the production script;
@@ -404,7 +413,7 @@ When visualizations are reserved, also validate that:
 
 - the visualization count matches `Visualizations (N)` in the production asset contract;
 - every direct inline visualization cue uses exactly `[VISUALIZATION: 01_<short_name>.html]` as its label;
-- every Markdown direct-visualization cue links to its owning section in `visualization_requirements_vN.md`; the Elgato cue contains only the filename, and the outline retains the production label without the Markdown link;
+- every Markdown direct-visualization cue links to its owning section in `visualization_requirements_vN.md`; the Elgato cue is `[Visualization N]`, and the outline retains the production label without the Markdown link;
 - exactly one `visualization_requirements_vN.md` exists, every filename heading matches one reserved visualization in narrative order, and each brief contains a script section, takeaway, narration coverage, visual structure, sequence, duration, finish, and constraints;
 - every reserved filename appears exactly once in the visualization file contract and is used either by a direct inline cue or as the source of one B-roll requirement;
 - when a controlling project outline exists, its ordered direct visualization cues exactly match the production script;
@@ -416,8 +425,8 @@ When B-roll is reserved, also validate that:
 
 - the B-roll count matches `B-roll clips (N)` in the production asset contract;
 - every script cue uses the exact `[B-ROLL: 01_<short_name>.mp4]` form and contains only the filename;
-- every Markdown B-roll cue links to its owning section in `b_roll_requirements_vN.md`; the matching Elgato cue uses the same label without a Markdown link;
-- every unique B-roll filename appears exactly once in `b_roll_requirements_vN.md` and at least once in both the production and teleprompter scripts;
+- every Markdown B-roll cue links to its owning section in `b_roll_requirements_vN.md`; the matching Elgato cue is `[B-roll N]`;
+- every unique B-roll filename appears exactly once in `b_roll_requirements_vN.md` and at least once in the production script, with its `[B-roll N]` label in the teleprompter script;
 - numbering follows narrative order without gaps;
 - every requirement names a source, visible recording action, target duration, and finished end state;
 - every visualization-based clip names an exact reserved `.html` source file;
