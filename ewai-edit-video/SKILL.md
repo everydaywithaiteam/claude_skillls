@@ -25,6 +25,10 @@ Work through the Tella MCP tools. Do not export or publish unless asked. When Sa
 ## Inputs
 
 1. **Tella video** – a link like `tella.tv/video/<videoId>/edit`, or a name to find with `search_videos` / `list_videos` (e.g. "video 13").
+   If Sam recorded the long-form in OBS instead, the takes are local files. Upload them in one command, which makes a 1920×1080 Tella video with one clip per take in the order given, waits for the transcripts and prints the edit link:
+   ```bash
+   python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py longform "<take1.mp4>" ["<take2.mp4>" …] --name "Video NN – <title>"
+   ```
 2. **Project folder** (on Sam's computer, usually `Everyday With AI/videos/video NN - <slug>/`). Use the **highest-numbered** version of each folder. The script, viz and B-roll versions can differ (e.g. script v2 with viz v1); use the newest of each that exists.
    - `yt_production_package_vN/tella_edit_map_vN.md` – the edit plan (written by `ewai-create-yt-script-package`): one `## Section N – Title` per script section with its edit-map table. Older packages put a `### Tella edit map` table inside each section of `production_script_vN.md` instead; use whichever exists.
    - `yt_production_package_vN/production_script_vN.md` – the spoken script and cue map.
@@ -210,14 +214,13 @@ Per talking-head clip: `update_clip` with `keepCameraFaceCentered: true`. Otherw
 
 ### 5. Visualizations & B-roll
 
-**Uploading project-folder assets** (viz clips, B-roll mp4s):
+**Uploading project-folder assets** (viz clips, B-roll mp4s, overlay and scene PNGs): use the script, not `create_source` and a hand-written curl loop. It probes each file, creates the source, PUTs the bytes from the Mac, waits until Tella has processed them and records each `sourceId` in a `tella_sources.json` beside the files. Re-running it skips files already uploaded.
 
-Files live on Sam's Mac. Run the commands below with `Bash` when this session runs on the Mac (Claude desktop / Claude Code), or with `device_bash` from a cloud session.
+```bash
+python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py assets "<file or folder>" ["<file or folder>" …]
+```
 
-1. `ffprobe` each file for width, height and duration.
-2. `create_source` (`kind: video`, those values) once per file.
-3. PUT the bytes **straight from Sam's Mac**. Write the upload URLs to a temp file with a quoted heredoc (they contain `%` and `&`), then loop: `curl -sS -o /dev/null -w '%{http_code}' -X PUT -H 'Content-Type: video/mp4' --upload-file "$f" "$u"`. Expect 200. No staging into the cloud container is needed. URLs expire after an hour, so upload right after creating them.
-4. If the Mac can't reach `tella-prod-tella-raw.s3.us-east-2.amazonaws.com`, stage the files and PUT from the container instead; that needs the host on the session's network allowlist (claude.ai Settings → Capabilities).
+Pass only the files the edit needs (whole folders are fine). Read the `sourceId`s from its output or `tella_sources.json`, then place them with the MCP tools. Use `--dry-run` to check what it would upload. If it says there's no API key, ask Sam to create one at https://www.tella.com/settings/api-keys and store it with `security add-generic-password -s tella-api-key -a ewai -w '<key>'`; until then, fall back to `create_source` + `curl --upload-file` PUT (expect 200).
 
 Media uploaded in Tella's own editor has no `sourceId` and can't be placed through the API.
 
@@ -261,7 +264,7 @@ If the build fails or the visual needs a decision the script and visualization b
 **Swapping a re-recorded clip into a beat that's already placed** (the beat is already split into layout sections):
 - Don't rebuild the layouts. `update_layout` every section in the beat range with `media {type: video, sourceId: <new>, startTimeMs: section start − beat start, muted: true}`. The new clip then plays straight through across the existing hard cuts, with identical frames on both sides of each cut.
 - Remove the beat's old zooms and sounds. Add new per-segment zooms (step 6) and new sounds from the new events file (step 7).
-- Upload with `create_source` + PUT as usual.
+- Upload with `tella_upload.py assets` as usual.
 
 1. **See what each clip shows, and when.** Start from `yt_screen_recordings_vN/index.md` (beat → clip); clip file numbers are script section numbers, not the recording numbers in the notes, so use the index rather than guessing from names. Make a contact sheet per file on the Mac: `ffmpeg -i <file> -vf "fps=1/2,scale=640:-1,tile=4x4" -frames:v 1 sheet.jpg`, then read it. Map each file to its section (`NN`) and to the stretch of narration it fits. Some sections have two screen beats, and the clip may only fit one of them (e.g. a Studio clip fits "Here is the result in Studio…", not the upload report before it).
 2. **Pick the in-point from the narration**, not 0. Line the clip's key moment up with the sentence that names it: Visibility → Private under "I still decide when it goes public", the visibility dialog under "make the video public". Check that the opening frame fits the first words too. A page switch (e.g. a Languages page under "I check the title") is wrong. Find exact switch times with a 10 fps sheet over a 1–2 s window. Keep `in-point + beat length ≤ clip length` so it doesn't loop. If it can't fit, say how much longer the clip would need to be.
@@ -279,7 +282,7 @@ When `tella_edit_map_vN.md` has `#### Overlays` tables, place those overlays on 
 
 **Find the PNGs.** Look for `overlays/overlays.json` in the `yt_video_vizualizations_vN/` folders, newest first, and use the first one whose ids and contents match the edit map. If none matches (or the folder has none), run `ewai-create-yt-visualizations` with `args: "<project folder>; render the on-camera overlays only"`. Don't render overlay PNGs in this skill.
 
-**Upload.** For each PNG, `create_source` (`kind: image`, the PNG's pixel size, which is 2× its artboard size), PUT the bytes the same way as video assets (`Content-Type: image/png`), and keep the `sourceId`.
+**Upload.** Run `tella_upload.py assets` on the PNGs (it reads each PNG's pixel size, which is 2× its artboard size) and keep the `sourceId`s.
 
 **Time.** Resolve each row's start anchor and hold-through to ms on the post-cleanup timeline, like beat anchors (step 3). Then:
 
