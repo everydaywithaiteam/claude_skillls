@@ -19,7 +19,8 @@ Usage:
   tella_upload.py check
       Confirm the API key works.
 
-Files already in a manifest are skipped (same name and size) unless --redo.
+Files already in a manifest are skipped (same name and size) unless --redo. A long-form re-run
+with an extra take adds it to the same Tella video.
 API key: $TELLA_API_KEY, else TELLA_API_KEY=<key> in ~/.config/tella/.env, else the macOS
 Keychain item `tella-api-key` (create the key at https://www.tella.com/settings/api-keys).
 Exit codes: 0 ok, 1 an upload or API call failed, 2 bad arguments or setup.
@@ -113,6 +114,13 @@ class Tella:
 
 # ---------- files ----------
 
+def has_audio(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a",
+                          "-show_entries", "stream=index", "-of", "csv=p=0", path],
+                         capture_output=True, text=True)
+    return bool(out.stdout.strip())
+
+
 def probe(path):
     """width, height, duration (s) for a video; width, height for an image."""
     out = subprocess.run(
@@ -144,6 +152,7 @@ def upload_source(t, path, dry):
     else:
         body = {"kind": "video", "width": w, "height": h, "duration": round(dur, 3)}
         info["duration"] = round(dur, 2)
+        info["audio"] = has_audio(path)
         if size > PART_LIMIT:
             body["byteSize"] = size
     if dry:
@@ -246,6 +255,9 @@ def package_titles(folder):
     pkgs = sorted((f for f in os.listdir(folder) if re.match(r"youtube-shorts-package-v\d+\.md$", f)),
                   key=lambda f: int(re.search(r"v(\d+)", f).group(1)))
     if not pkgs:
+        parent = os.path.dirname(folder)
+        if os.path.basename(folder) == "originals" and parent != folder:
+            return package_titles(parent)
         return {}
     text = open(os.path.join(folder, pkgs[-1]), encoding="utf-8").read()
     titles = {}
@@ -325,9 +337,16 @@ def cmd_longform(t, a):
     man_path = os.path.join(os.path.dirname(files[0]), "tella_uploads.json")
     man = load_manifest(man_path)
     vid = None
+    if not a.redo:
+        prior = [man[os.path.basename(p)] for p in files if already(man, p) and man[os.path.basename(p)].get("videoId")]
+        if prior:
+            vid = prior[0]["videoId"]
     done = []
     for i, path in enumerate(files):
         f = os.path.basename(path)
+        if not a.redo and already(man, path):
+            print("skip  take %d  %s  video=%s (already uploaded)" % (i + 1, f, man[f].get("videoId")))
+            continue
         sid, info = upload_source(t, path, a.dry_run)
         if a.dry_run:
             print("dry   take %d  %s  %dx%d %.0fs" % (i + 1, f, info["width"], info["height"], info.get("duration", 0)))
@@ -397,7 +416,10 @@ def finish(t, done, man, man_path, no_wait, transcript):
         st = wait_ready(t, e["sourceId"])
         e["status"] = st
         if transcript and st == "ready" and e.get("videoId"):
-            e["transcript"] = wait_transcript(t, e["videoId"], e["clipId"])
+            if e.get("audio") is False:
+                e["transcript"] = "no audio"
+            else:
+                e["transcript"] = wait_transcript(t, e["videoId"], e["clipId"])
         failed |= st != "ready"
         man[f] = e
         print("%-5s %s%s" % (st, f, "" if not transcript else "  transcript=%s" % e.get("transcript")))
@@ -411,6 +433,7 @@ def finish(t, done, man, man_path, no_wait, transcript):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     s = sub.add_parser("shorts")
@@ -425,7 +448,7 @@ def main():
     for p in (s, l, x):
         p.add_argument("--no-wait", action="store_true", help="don't wait for Tella to finish processing")
         p.add_argument("--dry-run", action="store_true", help="probe files and show the plan; upload nothing")
-    for p in (s, x):
+    for p in (s, l, x):
         p.add_argument("--redo", action="store_true", help="upload again even if already in the manifest")
     a = ap.parse_args()
     if not a.cmd:

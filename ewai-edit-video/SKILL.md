@@ -29,6 +29,7 @@ Work through the Tella MCP tools. Do not export or publish unless asked. When Sa
    ```bash
    python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py longform "<take1.mp4>" ["<take2.mp4>" …] --name "Video NN – <title>"
    ```
+   It writes the `videoId` and each take's `clipId` to `tella_uploads.json` beside the first take; read that instead of searching Tella. Re-running with the same takes uploads nothing. Adding a new take to the list appends it to the same video, and `--redo` starts a fresh video. Then continue from the Tella video as usual.
 2. **Project folder** (on Sam's computer, usually `Everyday With AI/videos/video NN - <slug>/`). Use the **highest-numbered** version of each folder. The script, viz and B-roll versions can differ (e.g. script v2 with viz v1); use the newest of each that exists.
    - `yt_production_package_vN/tella_edit_map_vN.md` – the edit plan (written by `ewai-create-yt-script-package`): one `## Section N – Title` per script section with its edit-map table. Older packages put a `### Tella edit map` table inside each section of `production_script_vN.md` instead; use whichever exists.
    - `yt_production_package_vN/production_script_vN.md` – the spoken script and cue map.
