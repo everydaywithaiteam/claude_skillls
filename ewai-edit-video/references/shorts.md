@@ -53,13 +53,24 @@ Set up the task list as: one item per short, then "export & save", then "report"
 
 ### 1. Upload and create the video
 
-1. `ffprobe` the raw take (width, height, duration).
-2. `create_source` (`kind: video`), then PUT the bytes from the Mac (same `curl --upload-file` loop as `SKILL.md` step 5). Expect 200.
-3. `create_video` with that `sourceId`, `dimensions {width: 1080, height: 1920}`, `defaultClipTransition: hard_cut`, and `name: "vNN Short K – <package title>"`.
-4. **Make it full-bleed and crop it to vertical.** By default Tella shows uploaded footage as a rounded, padded card on a purple gradient. Fix it with `update_clip` with `corners: none` and `borderStyle: none`, and `update_layout` on `base` with `layout {kind: fullscreen}`. For a 4K landscape take add `crop: {top: 0, bottom: 0, left: 1100, right: 1225}` (source pixels) in the same call: Tella cover-fits what's left, which centres the frame on Sam at his usual desk spot. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so this fixed crop is the method. Check a `get_storyboard` per short; if Sam sat off his usual spot, shift `left`/`right` by the same amount (their sum stays ~2325) until his face is centred. Then set `captionPosition {x: 0.5, y: 0.77}` with `update_video`.
-5. Wait until `get_transcript` returns words for the clip (poll `get_import_status` if needed).
+Run the upload script once for the whole batch. It does all the setup through Tella's REST API, so none of it costs tool calls:
 
-Several shorts can be uploaded back to back, before editing the first one. The upload URLs expire after an hour.
+```bash
+python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py shorts "<…/yt_shorts>"
+```
+
+For each raw take (`vNN K - *.mp4`, skipping any with a `-export.mp4` or already in the manifest) it:
+- uploads the file and creates the video `vNN Short K – <package title>` at 1080×1920 with hard cuts;
+- makes the clip full-bleed (`corners: none`, `borderStyle: none`, base layout `fullscreen`);
+- crops a 4K landscape take to vertical with `{top: 0, bottom: 0, left: 1100, right: 1225}`, which centres Sam at his usual desk spot (a native-vertical take gets no crop);
+- sets `captionPosition` to y 0.77 for cropped takes, 0.70 for native-vertical;
+- waits until each source is ready and has a transcript.
+
+It prints one line per short with its `videoId`, `clipId` and edit link, and writes all of them to `yt_shorts/tella_uploads.json`. Read that file rather than calling `list_videos`. Options: `--only 2,5` for some shorts, `--redo` to upload again, `--dry-run` to see the plan.
+
+Then check one `get_storyboard` per short. If Sam sat off his usual spot, shift `left`/`right` by the same amount with `update_layout` on `base` (their sum stays ~2325) until his face is centred. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so the fixed crop is the method.
+
+If the script says there's no API key, check that `~/.config/tella/.env` still holds `TELLA_API_KEY=<key>` (Sam creates keys at https://www.tella.com/settings/api-keys; never print the file). Until then, do the same steps by hand: `create_source`, PUT with `curl --upload-file`, `create_video` (sourceId, 1080×1920, `hard_cut`, name), `update_clip` (corners and border none), `update_layout` on `base` (fullscreen + crop), `update_video` (`captionPosition`), then wait for `get_transcript`.
 
 ### 2. Cleanup
 
@@ -101,7 +112,7 @@ When the short talks about something Sam has a photo or screenshot of (e.g. iPho
    - keep y 0–300 free for the top phrase and y 1300–1700 free for the captions;
    - `<meta charset="utf-8">` so "·" renders.
    Render with headless Chrome: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1920 --screenshot=<out>.png file://<scene>.html`. Review the scenes side by side before uploading.
-3. **Upload** each PNG (`create_source kind: image`, PUT with `Content-Type: image/png`).
+3. **Upload** the PNGs with `tella_upload.py assets <scene folder or files>` and take the `sourceId`s from its output.
 4. **Place** it with `apply_video_edits` `add_media_overlay`: `point {0,0}`, `dimensions {1080, 1920}`, while the line names that state, then `update_media_overlay` `zIndex: 0` so the phrase pop-ups stay on top (burned captions always draw above overlays).
 5. **Chain** scenes for consecutive states back to back: `intro {preset: fade, durationMs: 300}` on the first, `outro {preset: fade, durationMs: 300}` on the last, no animation between, so only the headline and photo switch.
 6. Check one `get_video_frame` with `subtitles: true` per scene: phrase readable on top, captions clear of the card.
