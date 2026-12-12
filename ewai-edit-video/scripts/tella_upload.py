@@ -20,9 +20,8 @@ Usage:
       Confirm the API key works.
 
 Files already in a manifest are skipped (same name and size) unless --redo.
-API key: $TELLA_API_KEY, else the macOS Keychain item
-  security add-generic-password -s tella-api-key -a ewai -w '<key>'
-(create the key at https://www.tella.com/settings/api-keys).
+API key: $TELLA_API_KEY, else TELLA_API_KEY=<key> in ~/.config/tella/.env, else the macOS
+Keychain item `tella-api-key` (create the key at https://www.tella.com/settings/api-keys).
 Exit codes: 0 ok, 1 an upload or API call failed, 2 bad arguments or setup.
 """
 import argparse
@@ -57,6 +56,17 @@ def api_key():
     key = os.environ.get("TELLA_API_KEY", "").strip()
     if key:
         return key
+    env = os.path.expanduser("~/.config/tella/.env")
+    if os.path.isfile(env):
+        with open(env) as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("export "):
+                    line = line[7:].strip()
+                if line.startswith("TELLA_API_KEY="):
+                    key = line.split("=", 1)[1].strip().strip("'\"")
+                    if key:
+                        return key
     try:
         key = subprocess.run(
             ["security", "find-generic-password", "-s", "tella-api-key", "-w"],
@@ -64,8 +74,8 @@ def api_key():
     except (subprocess.CalledProcessError, FileNotFoundError):
         key = ""
     if not key:
-        die("no Tella API key. Create one at https://www.tella.com/settings/api-keys, then run:\n"
-            "  security add-generic-password -s tella-api-key -a ewai -w '<key>'")
+        die("no Tella API key. Create one at https://www.tella.com/settings/api-keys and put\n"
+            "  TELLA_API_KEY=<key>  in ~/.config/tella/.env")
     return key
 
 

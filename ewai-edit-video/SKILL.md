@@ -220,7 +220,7 @@ Per talking-head clip: `update_clip` with `keepCameraFaceCentered: true`. Otherw
 python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py assets "<file or folder>" ["<file or folder>" …]
 ```
 
-Pass only the files the edit needs (whole folders are fine). Read the `sourceId`s from its output or `tella_sources.json`, then place them with the MCP tools. Use `--dry-run` to check what it would upload. If it says there's no API key, ask Sam to create one at https://www.tella.com/settings/api-keys and store it with `security add-generic-password -s tella-api-key -a ewai -w '<key>'`; until then, fall back to `create_source` + `curl --upload-file` PUT (expect 200).
+Pass only the files the edit needs (whole folders are fine). Read the `sourceId`s from its output or `tella_sources.json`, then place them with the MCP tools. Use `--dry-run` to check what it would upload. If it says there's no API key, check that `~/.config/tella/.env` still holds `TELLA_API_KEY=<key>` (Sam creates keys at https://www.tella.com/settings/api-keys; never print the file); until then, fall back to `create_source` + `curl --upload-file` PUT (expect 200).
 
 Media uploaded in Tella's own editor has no `sourceId` and can't be placed through the API.
 

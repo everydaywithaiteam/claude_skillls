@@ -70,7 +70,7 @@ It prints one line per short with its `videoId`, `clipId` and edit link, and wri
 
 Then check one `get_storyboard` per short. If Sam sat off his usual spot, shift `left`/`right` by the same amount with `update_layout` on `base` (their sum stays ~2325) until his face is centred. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so the fixed crop is the method.
 
-If the script says there's no API key, ask Sam to create one at https://www.tella.com/settings/api-keys and store it with `security add-generic-password -s tella-api-key -a ewai -w '<key>'`. Until then, do the same steps by hand: `create_source`, PUT with `curl --upload-file`, `create_video` (sourceId, 1080×1920, `hard_cut`, name), `update_clip` (corners and border none), `update_layout` on `base` (fullscreen + crop), `update_video` (`captionPosition`), then wait for `get_transcript`.
+If the script says there's no API key, check that `~/.config/tella/.env` still holds `TELLA_API_KEY=<key>` (Sam creates keys at https://www.tella.com/settings/api-keys; never print the file). Until then, do the same steps by hand: `create_source`, PUT with `curl --upload-file`, `create_video` (sourceId, 1080×1920, `hard_cut`, name), `update_clip` (corners and border none), `update_layout` on `base` (fullscreen + crop), `update_video` (`captionPosition`), then wait for `get_transcript`.
 
 ### 2. Cleanup
 
