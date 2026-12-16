@@ -27,7 +27,7 @@ It contains:
 | `originals/` | Where raw takes go once their edit is exported (step 8). Ignore any files already in it. |
 | Photos or screenshots (`*.jpeg`, `*.png`, e.g. Sam's iPhone shots of device states) | Still images Sam wants shown. Use them as full-screen scenes (step 4b). Leave them where they are. |
 
-Use the highest `vN` of the script and the package. Skip a raw file that already has a `…-export.mp4` beside it, unless Sam asks to redo it. Running this flow is the go-ahead for the whole batch: don't stop between shorts to confirm anything, except at the first-run look check below.
+Sam sometimes saves the takes elsewhere (v18: `fcp_export/shorts/`) or mislabels one (v18 had two `v18 1 -` files, the second being Short 2). Transcribe the first seconds of each take (`mlx_whisper`), match it to its `## Short K`, rename it if needed, and move the takes into `yt_shorts/`. Use the highest `vN` of the script and the package. Skip a raw file that already has a `…-export.mp4` beside it, unless Sam asks to redo it. Running this flow is the go-ahead for the whole batch: don't stop between shorts to confirm anything, except at the first-run look check below.
 
 ## The look (house style)
 
@@ -149,7 +149,7 @@ Start each short's export as soon as it's verified, then go on editing the next 
 
 1. `export_video` with `subtitles: true` (burn in), `fps: "30"`, and no `resolution`. The vertical canvas is 1080×1920 even for 4K takes (the crop is about 1080 px wide in source), so a 4K export would only upscale. Poll `get_export_status` until it's `completed`.
 2. `curl -L` the `downloadUrl` to the scratchpad, **exactly as returned, in single quotes**. Shortening its `name=` parameter breaks the signature and downloads a 44-byte "link is invalid" text file.
-3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP and removes the downloaded input, so download again if you need to re-run. Relay any `CHECK THIS` file it writes.
+3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP and removes the downloaded input, so download again if you need to re-run. Relay any `CHECK THIS` file it writes. It exits non-zero when it lands just under −14 LUFS ("Landed 0.8 LU under target … Nothing to do") but still writes the file, so don't chain the move step on its exit code (v18).
 4. Move the normalized file into the same `yt_shorts/` folder the raw take came from, as **`<raw base name>-export.mp4`**. On a re-export the raw take is already in `originals/`: take the base name from there, or every short lands on the same `-export.mp4` name (it happened in v17). (e.g. `v16 1 - Short_2026-12-03 09-22-05-export.mp4`). `ewai-publish-video` uploads the `-export` file in place of the raw one beside it, and pairs it with `## Short K` by the leading number.
 5. `ffprobe` it: 1080×1920, 30 fps, audio present, and a duration matching the Tella timeline. Pull one frame with ffmpeg to confirm the captions are burned in.
 6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Sam confirmed this layout on 2026-12-03, so do it every time. Don't delete anything.
