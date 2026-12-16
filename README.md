@@ -4,6 +4,7 @@ Personal Claude Code skills for the Everyday With AI channel.
 
 | Skill | Purpose |
 |---|---|
+| `ewai-research-video-topic` | Step 0: research coverage, pick a testable angle and hook, write/refine the controlling `video-plan.md` outline |
 | `ewai-create-yt-script-package` | Step 1: outline/transcript → Sam-voiced production script + full package (`yt_production_package_vN/`) |
 | `ewai-create-yt-visualizations` | HyperFrames-ready HTML visualizations + 4K b-roll clips |
 | `ewai-edit-video` | Edit recordings in Tella, record missing screen/B-roll beats, export |
@@ -11,7 +12,7 @@ Personal Claude Code skills for the Everyday With AI channel.
 
 `ewai-publish-video` lives in the `yt_uploader` repo, next to the code it drives.
 
-Production order: `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`.
+Production order: `/ewai-research-video-topic` → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`.
 
 Shorts: `/ewai-create-shorts` → record in OBS → `/ewai-edit-video` → `/ewai-publish-video`.
 
