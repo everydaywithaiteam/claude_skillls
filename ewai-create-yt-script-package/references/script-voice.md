@@ -58,7 +58,7 @@ Avoid stiff prose, marketing language, motivational slogans, repetitive summarie
 
 For standalone long-form Everyday with AI videos, establish both the viewer problem and Sam’s identity within the first two short paragraphs. Choose the order that serves the hook:
 
-- When the topic has an immediate, relatable problem or surprising result, lead with it, then introduce: “I’m Sam Kamela, and this is Everyday with AI: practical ways to use AI and automation to make the annoying parts of work a little less annoying.”
+- When the topic has an immediate, relatable problem or surprising result, lead with it, then introduce: “I’m Sam Kamela. This is Everyday with AI: making the annoying parts of work a little less annoying.”
 - When Sam’s point of view or a quick orientation is the more natural opening, the same introduction may come first.
 
 Do not make this formulaic. The introduction should feel woven into the opening rather than inserted before the video starts. Use the full channel phrase at most once per long-form video.
