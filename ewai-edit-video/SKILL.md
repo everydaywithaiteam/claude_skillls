@@ -366,6 +366,10 @@ Claude's recordings are silent, so a click that opens a dialog or a command type
 
 Sound effects sit on the clip timeline, like layouts. A later cut **inside** a recorded beat shifts the footage but not the sounds. After such a cut, `remove_sound_effect` that beat's sounds and regenerate them from the new layout start, duration and in-point. Cuts elsewhere move everything together; nothing to redo.
 
+### 7b. Background music
+
+Set one looping music bed after cuts are final: Tella's **Chill House Screenbeat** (`presetId: chill-house-screenbeat`) at volume **0.10**, unless Sam asks for another. The approved alternatives, Sam's YouTube Audio Library tracks with their Tella source IDs, and the steps are in [references/music.md](references/music.md).
+
 ### 8. Branding: one round logo, used consistently
 
 The brand mark is the round Everyday With AI badge that `ewai-create-yt-visualizations` puts in the viz clips: 72px circle, white background, `right:20px; bottom:10px` on a 1920×1080 frame.
