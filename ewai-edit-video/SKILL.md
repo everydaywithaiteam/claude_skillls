@@ -368,7 +368,7 @@ Sound effects sit on the clip timeline, like layouts. A later cut **inside** a r
 
 ### 7b. Background music
 
-Set one looping music bed after cuts are final: Tella's **Chill House Screenbeat** (`presetId: chill-house-screenbeat`) at volume **0.10**, unless Sam asks for another. The approved alternatives, Sam's YouTube Audio Library tracks with their Tella source IDs, and the steps are in [references/music.md](references/music.md).
+Set one looping music bed after cuts are final: Tella's **Chill House Screenbeat** (`presetId: chill-house-screenbeat`) at volume **0.10**, unless Sam asks for another. Sam's YouTube Audio Library tracks are approved for long-form too, each at its own "Long-form volume", because the tracks differ in loudness. The tiered track list, source IDs and steps are in [references/music.md](references/music.md).
 
 ### 8. Branding: one round logo, used consistently
 
