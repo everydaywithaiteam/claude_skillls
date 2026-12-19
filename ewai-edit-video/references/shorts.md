@@ -128,6 +128,10 @@ Hard punch-ins every few sentences keep a static talking head moving.
 - `get_video_frame` at one punch-in: eyes in frame, mic edge OK, captions still readable.
 - `add_zoom` (`manualZoom`, `hard_cut` in and out) works on uploaded OBS clips (`layoutSceneType: basicSubject`), including cropped 4K takes; confirmed on v16 and v17.
 
+### 5b. Background music
+
+Use Sam's YouTube Audio Library tracks, not Tella's built-in ones. The default is **Beat Your Competition**; rotate through the tier 1 tracks so back-to-back Shorts don't share one. Use each track's own "Short volume" from [music.md](music.md), because the tracks differ in loudness. Never use Feels. The source IDs and steps are in music.md too.
+
 ### 6. Experiments (optional, off by default)
 
 Use these only when Sam asks to try them, or on one short per batch to show him. Say which short got which.
