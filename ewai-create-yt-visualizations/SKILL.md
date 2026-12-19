@@ -136,7 +136,7 @@ Each requirements entry names a `Layout:` from `ewai-create-yt-script-package/re
 
 The patterns that suit a split are the simple ones: `11-stat-before-after`, a two- or three-item card set, a single quote. Dense patterns (flows of four steps, two-panel comparisons, recaps, source receipts) belong in `viz-full` or `viz-bubble`. If a brief puts a dense concept in a split, simplify it to the one fact the narration needs, and report the change.
 
-Check the rendered frame for its layout before delivering: for a split, that the text still reads at 58% size; for `split-half`, nothing outside the centre column (Tella's crop was measured at x 480–1440 on 2026-12-19).
+**A visual is never shown cut off.** Sam rejected a test where a full-frame visual was dropped into the 50/50 layout and lost its edges. Every visual must fit, whole, inside the area its layout shows. `scripts/check_layout_bounds.py` enforces it (step 3 of **Verify the HTML**): it jumps each file to its final frame and fails any text, card or graphic outside the visible area, which for `split-half` is x 528–1392 (Tella's crop at x 480–1440, measured on 2026-12-19, less 48px padding). Also look at the frame yourself: for a split, the text must still read at 58% size.
 
 ## Use the Scatter Drift direction
 
@@ -248,11 +248,12 @@ When the requirements list visual states or animation beats, map them onto the l
 
 1. From the skill folder, run `python3 scripts/apply_brand_mark.py <versioned-output-directory>`. This embeds the approved logo into every HTML file without adding image files to the output folder.
 2. Run `python3 scripts/validate_package.py <versioned-output-directory>` and fix every error and density warning. Run it while the folder still holds only HTML; the validator rejects non-HTML files, so it must pass before the MP4s are added.
-3. When HyperFrames is available, lint and check each file in an isolated temporary folder as `index.html`. Fix every lint, runtime, layout, motion, and contrast warning.
-4. Screenshot each file at `1920 × 1080` with Playwright, once mid-animation (about 2.2s) and once just after the main animation settles (`eai-main-duration` + 0.5s). Look at them: fix wrapped headings that leave an orphan word, cards with large empty bottoms, clipped text, or overflow. Keep these screenshots in scratch space only.
-5. Check the files in narrative order and remove any visual that repeats another without adding explanatory value. When a binding contract exists, do not remove a contracted visual; flag the overlap instead.
-6. Check each file against its requirements entry: the layout fits (see **Fit the layout**), the message lands, the states appear in the stated order, `eai-main-duration` matches the target, `data-duration="40"`, and every privacy or content constraint holds. Re-check against the pre-build validation: no recreated UI, terminal, Finder view, command output, or invented values, and terminology matches the adjacent screen recordings.
-7. Screenshot one frame at about 39.9s and confirm the dot field still covers the whole canvas with no exposed edge, and the foreground matches the final frame of the main animation.
+3. Run `python3 -E scripts/check_layout_bounds.py <versioned-output-directory>` (Playwright) and fix every error by moving or shrinking the content into its layout's visible area, never by accepting a crop. Rerun until it passes.
+4. When HyperFrames is available, lint and check each file in an isolated temporary folder as `index.html`. Fix every lint, runtime, layout, motion, and contrast warning.
+5. Screenshot each file at `1920 × 1080` with Playwright, once mid-animation (about 2.2s) and once just after the main animation settles (`eai-main-duration` + 0.5s). Look at them: fix wrapped headings that leave an orphan word, cards with large empty bottoms, clipped text, or overflow. Keep these screenshots in scratch space only.
+6. Check the files in narrative order and remove any visual that repeats another without adding explanatory value. When a binding contract exists, do not remove a contracted visual; flag the overlap instead.
+7. Check each file against its requirements entry: the layout fits (see **Fit the layout**), the message lands, the states appear in the stated order, `eai-main-duration` matches the target, `data-duration="40"`, and every privacy or content constraint holds. Re-check against the pre-build validation: no recreated UI, terminal, Finder view, command output, or invented values, and terminology matches the adjacent screen recordings.
+8. Screenshot one frame at about 39.9s and confirm the dot field still covers the whole canvas with no exposed edge, and the foreground matches the final frame of the main animation.
 
 ## Render the MP4 b-roll
 

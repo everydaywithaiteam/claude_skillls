@@ -63,6 +63,8 @@ Overlays (topic, card, stat, pop) go on `camera` shots only. A split or bubble l
 
 ### Visualizations (`ewai-create-yt-visualizations`)
 
+**A visual is never shown cut off.** Whatever the layout, the whole visual must be visible. A visual goes into a cropping layout (`split-half`) only when it was built for it and passed `check_layout_bounds.py`; otherwise the beat uses a layout that shows the whole canvas.
+
 Every visualization stays a 1920×1080 file rendered at 4K. What changes is how big it is shown and what part of it is visible:
 
 | Layout | How it is shown | Content area and density |

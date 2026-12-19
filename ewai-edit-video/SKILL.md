@@ -250,7 +250,7 @@ If the build fails or the visual needs a decision the script and visualization b
 
 - `viz-full`: the full-frame overlay below.
 - `viz-bubble`, `split-right`, `split-left`, `split-half`: on a `basicSubject` clip, the recipes in the Tella table of `shot-layouts.md`. On a `combi` clip: `viz-bubble` is `add_layout` `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}`, `cameraStyle: portrait`, `media {type: video, sourceId: <viz>, muted: true}`; splits are `{kind: side-by-side, style: regular | even, position: right | left}` with the same `media`.
-- `split-half` crops the visual to its centre column (x 480–1440), which is how `ewai-create-yt-visualizations` builds `split-half` visuals. A visual whose text runs past the crop was built for another layout: use `split-right` for that beat and say so in the report.
+- **Never show a visual cut off.** `split-half` crops the visual to its centre column (x 480–1440). Put a visual there only when its `.html` declares `<meta name="eai-layout" content="split-half">` (it was built and bounds-checked for that crop). Any other visual in a `split-half` beat goes in `split-right` instead, so it shows whole; say so in the report. After placing a `split-half`, check a 960px frame: no word, card or graphic may touch the crop edge. If one does, rebuild the visual with `ewai-create-yt-visualizations` for `split-half` or switch the beat to `split-right`.
 
 Viz clips are 40 s, so a layout's media never runs out. The legacy hold-the-last-frame workaround below only applies to full-frame overlays.
 
