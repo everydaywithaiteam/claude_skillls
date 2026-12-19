@@ -121,7 +121,7 @@ The style is an editorial explainer, not a presentation template or app dashboar
 
 Default to no right-side deck under the header. Let the kicker and headline frame the idea. Keep cards to a label, a short heading, and at most one short supporting line. Prefer a compact visual contrast or flow over explanatory paragraphs.
 
-Use the production source's wording where it is concise and accurate; when the requirements state the viewer message, make the headline or closing line carry that message. Rewrite only to improve scanability without changing the meaning. Do not add unsupported claims.
+Write on-screen words for the same viewer as the script (`ewai-create-yt-script-package/references/spoken-voice-guide.md`): plain words, no acronym without its plain meaning, and the same job titles and anchor the script uses for each tool (if the script calls a mod "the doorman", the visual does too). Use the production source's wording where it is concise and accurate; when the requirements state the viewer message, make the headline or closing line carry that message. Rewrite only to improve scanability without changing the meaning. Do not add unsupported claims.
 
 ## Fit the layout
 
