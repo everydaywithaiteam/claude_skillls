@@ -70,14 +70,14 @@ For build and automation videos, center every Short on what Sam built. Follow th
 Use this sequence naturally.
 
 1. Open with the concrete problem or useful outcome. Identify what Sam built within the first two sentences. Use first-person ownership such as “I built a tool because…” or “I used Claude Code to build…” only when the source supports it.
-2. Explain what the tool is and where it fits. Name its input and the action the user takes, such as exporting a video and running one command.
+2. Say the problem in the viewer's words first, then what the tool is (a job title helps: "a doorman for your prompts") and where it fits. Name its input and the action the user takes, such as exporting a video and running one command.
 3. Describe two or three simple processing steps and the useful output. Make the benefit understandable without a demonstration.
 4. Add one relevant differentiator, safeguard, or limitation. Connect it to the build instead of turning it into an isolated technical lesson.
 5. When published source code is confirmed, include a brief spoken GitHub mention near the end and the exact supplied repository URL in every Short’s description. Invite viewers to inspect or adapt it. Do not read URLs aloud, invent link placement, or promise universal compatibility, free licensing, easy installation, or results that the source does not establish.
 
 Vary the opening or practical benefit while repeating the context each viewer needs. Useful angles include the original problem, building with AI, fitting into an existing workflow, preserving originals, and flagging results for review.
 
-Use Sam’s practical first-person language, contractions, ordinary verbs, and short connected sentences. Prefer “I export the video, run one command, and it checks the audio.” Explain technical terms before relying on them, or omit them when the practical result is enough. Usually aim for about 100–115 spoken words when compatible with the requested duration and Sam’s delivery.
+Use Sam’s practical first-person language, contractions, ordinary verbs, and short connected sentences. Prefer “I export the video, run one command, and it checks the audio.” Explain technical terms before relying on them, or omit them when the practical result is enough. Use one everyday comparison or one "Say you're a [job]…" example from the spoken voice guide; a Short has room for one, not both. Usually aim for about 100–115 spoken words when compatible with the requested duration and Sam’s delivery.
 
 Avoid excerpts that begin midway through an explanation, unexplained commands or meter values, abstract lessons about defaults, and warnings that only make sense after watching the main video. Introduce the tool before saying “my workflow” or “the script”; explain a target or processing pass before referring to it. Keep caveats brief and relevant. Do not invent that Sam built something when the source describes another creator’s work; retain the attribution rules below.
 
