@@ -43,6 +43,16 @@ REQUIRED_SNIPPETS = (
 )
 
 
+# (warn above, fail above) visible words per layout, from shot-layouts.md in the script-package skill.
+LAYOUT_WORD_LIMITS = {
+    "viz-full": (125, 170),
+    "viz-bubble": (125, 170),
+    "split-right": (60, 90),
+    "split-left": (60, 90),
+    "split-half": (40, 60),
+}
+
+
 def visible_word_count(html: str) -> int:
     without_code = re.sub(r"<(style|script)\b[^>]*>.*?</\1>", " ", html, flags=re.I | re.S)
     without_tags = re.sub(r"<[^>]+>", " ", without_code)
@@ -175,13 +185,22 @@ def main() -> int:
             if placeholder in html:
                 errors.append(f"{path.name}: unresolved template placeholder {placeholder!r}")
 
+        layout_match = re.search(r'<meta\s+name="eai-layout"\s+content="([^"]+)"', html, flags=re.I)
+        layout = layout_match.group(1).strip().lower() if layout_match else "viz-full"
+        if layout not in LAYOUT_WORD_LIMITS:
+            errors.append(
+                f"{path.name}: unknown eai-layout {layout!r}; use one of {', '.join(LAYOUT_WORD_LIMITS)}"
+            )
+            layout = "viz-full"
+        warn_at, fail_at = LAYOUT_WORD_LIMITS[layout]
+
         words = visible_word_count(html)
         if re.search(r'class="dek"', html, flags=re.I):
             warnings.append(f"{path.name}: includes header deck copy; remove unless essential")
-        if words > 170:
-            errors.append(f"{path.name}: {words} visible words; too dense for the house style")
-        elif words > 125:
-            warnings.append(f"{path.name}: {words} visible words; simplify if possible")
+        if words > fail_at:
+            errors.append(f"{path.name}: {words} visible words; too dense for a {layout} visual")
+        elif words > warn_at:
+            warnings.append(f"{path.name}: {words} visible words; simplify if possible for a {layout} visual")
 
     expected = list(range(1, len(indexes) + 1))
     if indexes and indexes != expected:
