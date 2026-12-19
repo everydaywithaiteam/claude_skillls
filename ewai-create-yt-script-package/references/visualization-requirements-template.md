@@ -28,6 +28,6 @@ Related: [Script](./production_script_vN.md#section-1--exact-shared-section-titl
 - Constraints: [Source-backed labels, required terminology, and any privacy or accessibility constraints]
 ```
 
-The `Layout` line tells `ewai-create-yt-visualizations` where content may go: a split visual is shown at about 60% size and holds less, a `split-half` visual uses only the centre column, and a `viz-bubble` visual keeps the bottom-right corner clear for Sam's bubble.
+The `Layout` line tells `ewai-create-yt-visualizations` where content may go: a split visual is shown whole at about 58% size and holds less, a `split-half` visual must fit entirely inside the centre column (x 528–1392) because Tella crops the rest, and a `viz-bubble` visual is shown whole at 75% size. A visual is never shown cut off.
 
 Use one `## <filename>.html` section per reserved visualization, in narrative order. Do not add headings for video sections that have no visualization. The filename headings must match the visualization contract and direct visualization cues exactly. Include a `Related:` link to the owning script section. The Markdown production-script visualization cue links back to this filename heading; do not add a top-of-section `Related:` visualization link in the production script.
