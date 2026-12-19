@@ -12,7 +12,7 @@ Turn a raw Tella recording (talking head + screen recording) into a clean, semi-
 - place visualization and B-roll clips;
 - **record any screen-recording or B-roll beat that has no footage**, as real 4K footage captured by Claude, and place it in Tella;
 - **add UI sounds** (clicks, key presses, typing) where Claude's recordings click or type, so the silent captures feel real;
-- **zoom into the relevant part of the screen whenever a screen is shown**;
+- **zoom into the relevant part of the screen whenever a screen is shown full-frame or in a layout** (screens in an overlay can't be zoomed; see step 6);
 - keep branding consistent and blur private info.
 
 Work through the Tella MCP tools. Do not export or publish unless asked. When Sam asks for the export, hand off to `ewai-publish-video` with step 12: 4K master, cleaned `.srt` and `chapters.md` in `fcp_export/`.
@@ -330,7 +330,7 @@ If the card was mirrored to the left, use `slide_right` for it. The round badge 
 
 ### 6. Zooms: always zoom into the relevant section of the screen
 
-Whenever the screen is shown (terminal, Finder or folder, browser, settings, README, YouTube player, B-roll), zoom in on **the part Sam is talking about**, not the whole desktop. 4K screen text is unreadable at full frame. Add zooms for every `Screen recording` and B-roll beat (batch them).
+Whenever the screen is shown (terminal, Finder or folder, browser, settings, README, YouTube player, B-roll), zoom in on **the part Sam is talking about**, not the whole desktop. 4K screen text is unreadable at full frame. Add zooms for every `Screen recording` and B-roll beat (batch them). Zooms apply to layouts, not overlays: on Sam's OBS clips a `screen-bubble` or screen split puts the screen in an overlay, which can't be zoomed. If such a screen isn't readable at its size, switch the beat to `screen-full` and zoom it, and say so in the report.
 
 1. **Decide what's relevant from the narration.** Read the beat's transcript together with the coverage description. "Look for Content loudness in the Volume / Normalized line" → the Stats for nerds panel, not the whole player. "The output has normalized_audio in the name" → the terminal's result lines. "In the video folder" → the Finder window or the folder listing. For two windows side by side being compared, frame the pair.
 2. **Locate it.** `get_storyboard` over the beat (clip-scoped), then a 960px `get_clip_frame` at a representative moment. Measure the region's box in the frame in %. In the base camera-bubble layout the screen has a ~5% border, so convert to footage %: `footage = (frame − 5) / 0.9` on each axis.
