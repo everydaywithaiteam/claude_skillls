@@ -20,7 +20,7 @@ Run the bundled validator by absolute path: `python3 -I ~/.claude/skills/ewai-cr
 
 Before drafting:
 
-1. Read [EwAI - Script Voice](../ewai-create-yt-script-package/references/script-voice.md) (`~/.claude/skills/ewai-create-yt-script-package/references/script-voice.md`) and the voice guide it requires, `voice-and-conversation-guide.md` in the same folder. Apply that voice to every spoken script, title and description. These are shared with the long-form skill on purpose: don't copy them here.
+1. Read [EwAI - Script Voice](../ewai-create-yt-script-package/references/script-voice.md) (`~/.claude/skills/ewai-create-yt-script-package/references/script-voice.md`) and the spoken voice guide it requires, `spoken-voice-guide.md` with its examples in `spoken-voice-examples.md`, in the same folder. Apply that voice to every spoken script, title and description. These are shared with the long-form skill on purpose: don't copy them here.
 2. From [story-structure-playbook.md](../ewai-create-yt-script-package/references/story-structure-playbook.md) in the same folder, use only the hook and receipt patterns. A Short has no numbered spine, open loop or bridges.
 3. In package mode, also read [references/upstream-package.md](references/upstream-package.md) for the package's files.
 
