@@ -130,13 +130,13 @@ Each requirements entry names a `Layout:` from `ewai-create-yt-script-package/re
 | Layout | Content area | Density |
 | --- | --- | --- |
 | `viz-full` | The whole canvas | House limits (fewer than 125 visible words) |
-| `viz-bubble` | Keep the bottom-right corner, x ≥ 1360 and y ≥ 560, empty of content: Sam's portrait bubble covers it | House limits |
-| `split-right`, `split-left` | The whole canvas, but Tella shows it at about 60% size next to Sam | At most 3 main elements and about 60 visible words. Headline 6 words or fewer; card titles 28px or larger, body copy 22px or larger |
+| `viz-bubble` | The whole canvas: Tella shows it at 75% size beside a small card of Sam | House limits |
+| `split-right`, `split-left` | The whole canvas, but Tella shows it at about 58% size next to Sam | At most 3 main elements and about 60 visible words. Headline 6 words or fewer; card titles 28px or larger, body copy 22px or larger |
 | `split-half` | Only the centre column, x 480–1440, with at least 48px of padding inside it. Tella crops the rest (the corner logo included), so leave the outer canvas as plain background | One vertical stack (a short list, one number, a short prompt), about 40 visible words, headline 5 words or fewer, set at 64px so it fits the column in two or three lines |
 
 The patterns that suit a split are the simple ones: `11-stat-before-after`, a two- or three-item card set, a single quote. Dense patterns (flows of four steps, two-panel comparisons, recaps, source receipts) belong in `viz-full` or `viz-bubble`. If a brief puts a dense concept in a split, simplify it to the one fact the narration needs, and report the change.
 
-Check the rendered frame for its layout before delivering: for `viz-bubble`, nothing meaningful in the bottom-right corner; for `split-half`, nothing outside the centre column.
+Check the rendered frame for its layout before delivering: for a split, that the text still reads at 58% size; for `split-half`, nothing outside the centre column (Tella's crop was measured at x 480–1440 on 2026-12-19).
 
 ## Use the Scatter Drift direction
 

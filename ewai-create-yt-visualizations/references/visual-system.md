@@ -114,8 +114,8 @@ The canonical files intentionally do not contain the binary logo data. Run `scri
 A visualization can fill the frame or share it with Sam's camera (`ewai-create-yt-script-package/references/shot-layouts.md`). The canvas, tokens and shell stay identical; only the content area changes:
 
 - `viz-full`: the whole canvas, as described above.
-- `viz-bubble`: Sam's portrait bubble covers the bottom-right corner (x ≥ 1360, y ≥ 560). Keep content out of it.
-- `split-right` / `split-left`: shown at about 60% size beside Sam. Three main elements at most, about 60 visible words, bigger card type.
+- `viz-bubble`: shown whole at 75% size beside a small card of Sam. Same density as `viz-full`.
+- `split-right` / `split-left`: shown at about 58% size beside Sam. Three main elements at most, about 60 visible words, bigger card type.
 - `split-half`: cropped to the centre column (x 480–1440). One vertical stack, about 40 visible words, a 64px headline.
 
 ## Paper Studio patterns
