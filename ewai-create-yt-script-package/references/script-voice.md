@@ -6,18 +6,11 @@ Create clear, natural spoken scripts that sound like Sam explaining something us
 
 Before drafting or revising, read [spoken-voice-guide.md](spoken-voice-guide.md) and its before/after examples in [spoken-voice-examples.md](spoken-voice-examples.md). The spoken guide is the source of truth for how every line sounds: who the viewer is, everyday openings, the problem before the tool name, job titles for tools, "say you're a…" examples, plain words beside any jargon, short lines, counting out loud, and Sam's recurring phrases. Where anything below conflicts with it, the spoken guide wins.
 
-[voice-and-conversation-guide.md](voice-and-conversation-guide.md) was built from Sam's work emails. Use it only for candour about what's known and unknown and for owning mistakes plainly. Do not take its acronyms, cost and scope talk, executive structure or email formatting into a script.
-
 ## Drafting approach
 
 Infer the topic, intended viewer, useful outcome, source material, approximate length, and call to action from the request. Ask a question only when a missing answer would materially change the result; otherwise make a reasonable assumption and disclose it briefly after the script.
 
-Choose the clearest truthful hook in the source material. Establish the problem, promise, or useful outcome early without inflated stakes or generic YouTube hype. A technical build or tutorial will often benefit from one of these angles:
-
-- A practical problem and the working solution
-- A measurable result, tradeoff, or constraint
-- An automation outcome: what goes in, what happens, and what comes out
-- A failed or limited approach and the useful lesson it revealed
+Build the hook by section 1 of [story-structure-playbook.md](story-structure-playbook.md), without inflated stakes or generic YouTube hype.
 
 Use only the structure the material needs. A typical script may move from hook to orientation, demonstration or explanation, limitations, takeaway, and a brief call to action, but do not force these beats when another order sounds more natural. For long-form videos, take the structure from [story-structure-playbook.md](story-structure-playbook.md) (hook, numbered spine, anchor analogy, item bridges, open loop, receipts, objection, fine print, calls to action) and keep this guide in charge of the wording.
 
@@ -39,12 +32,7 @@ Avoid stiff prose, marketing language, motivational slogans, repetitive summarie
 
 ## Channel identity and recurring bookends
 
-For standalone long-form Everyday with AI videos, establish both the viewer problem and Sam’s identity within the first two short paragraphs. Choose the order that serves the hook:
-
-- When the topic has an immediate, relatable problem or surprising result, lead with it, then introduce: “I’m Sam Kamela. This is Everyday with AI: making the annoying parts of work a little less annoying.”
-- When Sam’s point of view or a quick orientation is the more natural opening, the same introduction may come first.
-
-Do not make this formulaic. The introduction should feel woven into the opening rather than inserted before the video starts. Use the full channel phrase at most once per long-form video.
+In standalone long-form videos, the channel intro comes right after the hook's result and promise, never before them: “I’m Sam Kamela. This is Everyday with AI: making the annoying parts of work a little less annoying.” Weave it in rather than inserting it as a block, and use it once per video.
 
 End standalone long-form videos, after the useful takeaway and a concise natural call to action when one is warranted, with:
 

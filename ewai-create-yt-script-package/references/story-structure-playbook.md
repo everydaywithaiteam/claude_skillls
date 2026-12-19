@@ -34,7 +34,7 @@ Prefer a numbered body when the material is a set of steps, levels, tools, setti
 
 - **Signpost every item out loud** with its number and name: "Level two: writing a good order." "Setting number four, and this is the one almost nobody checks." The edit uses these lines for chapters, and each one gets a `[OVERLAY: OVnn topic — NN / Title / total]` line (see SKILL.md, "Plan on-camera overlays").
 - **Order by escalation.** Easiest/most common first, most powerful or surprising last. Say so when it helps ("each level builds on the last").
-- **Keep items balanced.** Roughly 60–120 seconds each for a 6–12 minute video. An item that needs more is probably two items.
+- **Keep items balanced.** Items of similar weight get similar time. An item that runs much longer than the others is probably two items.
 - Experiments and comparisons are numbered spines too ("I built the same app at all six effort levels"): one sentence of setup, then each item's result on screen, verdict at the end. Do not give the setup, the scoring rules or the fairness controls their own section.
 
 ## 3. One anchor analogy, carried the whole way
@@ -44,7 +44,7 @@ Pick **one** everyday analogy in the first minute and map each numbered item ont
 - It must clarify, not decorate. If it needs explaining, drop it.
 - Introduce it once, then reuse its vocabulary as section names or signposts.
 - One anchor per video. Small one-line comparisons ("like re-reading the whole book instead of the next page") are fine on top.
-- A strong default for tool videos: give each tool a job title ("the doorman", "the transcriber") and treat the tools as a team. Keep the same job title every time the tool comes back.
+- For a video about several tools, the anchor can be a team: each tool gets a job title ("the doorman", "the transcriber") that stays the same every time it comes back. That is the video's one comparison device, not an extra one (spoken voice guide, rule 3).
 - Record the anchor and its mapping in the story spine (below) so the visualizations can reuse the same picture.
 
 ## 4. The item micro-structure
@@ -52,10 +52,10 @@ Pick **one** everyday analogy in the first minute and map each numbered item ont
 Inside each numbered item, use this order unless the material reads better another way:
 
 1. **Name it** (the spoken signpost).
-2. **The familiar pain**: one or two sentences the viewer has lived, often led by Sam's recurring "Here's the annoying part." "You ask a simple question and it takes two minutes to answer." Say the problem before naming the tool that fixes it.
-3. **What's actually going on**, in plain English, ideally through the anchor analogy. Then one "Say you're a [job]…" example built around a job that isn't Sam's, so the viewer sees it's theirs too.
+2. **The familiar pain**: one or two sentences the viewer has lived: "You ask a simple question and it takes two minutes to answer." Say the problem before naming the tool that fixes it.
+3. **What's actually going on**, in plain English, ideally through the anchor analogy. If it's still abstract, add one "Say you're a [job]…" example with a job that isn't Sam's.
 4. **What to do**: the exact click path, setting or prompt, spoken verbatim when it's short. Long prompts go to the companion page, not the teleprompter.
-5. **Result**: the finished thing, a number, a before/after, or the visible change on screen. Show what it produced, not the steps Sam took to check it. Turn it to the viewer when it helps: "So what does that mean for you?"
+5. **Result**: the finished thing, a number, a before/after, or the visible change on screen. Show what it produced, not the steps Sam took to check it. Turn it to the viewer when it helps: what this means for their work.
 6. **Bridge**: end on the problem the *next* item solves. "That fixes the effort. But even on low you might be paying for the wrong model." This bridge is the main retention device; every item except the last gets one.
 
 ## 5. Open loops and payoffs
@@ -68,7 +68,7 @@ Inside each numbered item, use this order unless the material reads better anoth
 
 Sam's credibility comes from specifics, delivered fast. Plan one to three "receipt" moments per video, each a few seconds long:
 
-- **Quote the primary source** when a claim comes from docs, a talk, a changelog or a named person: "Anthropic's own docs say…, and I'm quoting here…". Pair each spoken quote with a source cue (B-roll of the real page, or a source card once the overlay system is approved) and keep the quote word-for-word. Spoken quotes stay under 12 words; for anything longer, put the quote on screen and say the gist.
+- **Quote the primary source** when a claim comes from docs, a talk, a changelog or a named person: "Anthropic's own docs say…, and I'm quoting here…". Pair each spoken quote with a source cue (B-roll of the real page, or a source-receipt visualization) and keep the quote word-for-word. Spoken quotes stay under 12 words; for anything longer, put the quote on screen and say the gist.
 - **Show the cost/time/size**: tokens, dollars, minutes, before → after, as one number on screen. Exact numbers from the source only; mark estimates as estimates. A number from Sam's own test is shown as the result, without walking through the runs behind it.
 - **Myth vs current guidance**: "A lot of tutorials still say X. The current guidance is Y." Only when Y is sourced. This is a strong visual beat (strike through the old rule).
 
@@ -82,7 +82,7 @@ When covering a launch, tool or technique, include a short, honest **"what the a
 
 ## 9. Light, specific humor
 
-One or two small self-aware asides per video, tied to the moment (a misheard word, an over-engineered result, the cost of an experiment). Keep them to one sentence and never at the viewer's expense. The voice guide's "process detective" rules still apply.
+One or two small self-aware asides per video, tied to the moment (a misheard word, an over-engineered result, the cost of an experiment). Keep them to one sentence and never at the viewer's expense. 
 
 ## 10. Calls to action
 
@@ -92,11 +92,11 @@ One or two small self-aware asides per video, tied to the moment (a misheard wor
 - **Next-video handoff with a reason**: name the specific next video and why it follows ("if you want to build the skills we just talked about, this one walks through all three ways"). Mark it `[END SCREEN: <video title or placeholder>]` in the production script notes, not as a production cue.
 - Then Sam's standard sign-off from `script-voice.md`.
 
-## 11. Pacing targets
+## 11. Pacing
 
-- Write for roughly 150–165 spoken words per minute. Aim for 6–12 minutes: about 1,200–1,900 spoken words, counting only what Sam says. Over that, cut whole beats (test details, build logs, second examples) rather than squeezing sentences.
+- Sam speaks about 150–165 words a minute; use that to estimate runtime. There's no length cap: the video is as long as the material needs, and beats that don't earn their place get cut.
 - Keep spoken sentences short; one idea per sentence in the hook.
-- Plan a visual change (cut, overlay, insert, screen beat) at least every 8–12 seconds of on-camera talk. The production cues plus the edit map carry this; flag long `[ON CAMERA]` stretches (over ~120 words) in the Tella edit map notes as candidates for an overlay or insert.
+- Shot length and layout changes follow [shot-layouts.md](shot-layouts.md): shots of 8 seconds or more, 15–20 on average, and no on-camera stretch past about 40 seconds without a split, bubble or overlay.
 
 ## 12. Title and thumbnail patterns that fit the channel
 

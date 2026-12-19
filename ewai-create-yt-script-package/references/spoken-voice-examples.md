@@ -30,7 +30,7 @@ Use these as a model for how the rules sound together. Don't copy their lines in
 >
 > For a long time I figured that was on me. Lazy prompt, lazy result. Then the person who runs Claude Code at Anthropic said the opposite: just talk to Claude like a coworker. Fair enough. But a coworker would have asked me *which* thumbnail.
 
-**What changed:** the result stays first. An everyday comparison (rule 1) comes before any name, and Boris becomes "the person who runs Claude Code" until the viewer cares who he is (his name goes on screen with his post). "You've probably had this happen" pulls the viewer in (rule 6). The list of four changes is cut to the two that land. "Lazy prompt, lazy result" stays as a recurring phrase (rule 10).
+**What changed:** the result stays first. An everyday comparison (rule 1) comes before any name, and Boris becomes "the person who runs Claude Code" until the viewer cares who he is (his name goes on screen with his post). "You've probably had this happen" pulls the viewer in (rule 5). The list of four changes is cut to the two that land. "Lazy prompt, lazy result" stays: it's Sam's own line.
 
 ---
 
@@ -46,7 +46,7 @@ Use these as a model for how the rules sound together. Don't copy their lines in
 
 > [On camera]
 >
-> Here's the annoying part. Claude Code is built to keep going without stopping to ask. So when my prompt is vague, it guesses. What I wanted was someone standing between me and Claude. Like an assistant who reads your email before you hit send and says, "wait, which thumbnail?"
+> Claude Code is built to keep going without stopping to ask. So when my prompt is vague, it guesses. What I wanted was someone standing between me and Claude. Like an assistant who reads your email before you hit send and says, "wait, which thumbnail?"
 >
 > [Visualization 2]
 >
@@ -54,11 +54,11 @@ Use these as a model for how the rules sound together. Don't copy their lines in
 >
 > Say you're a bookkeeper and you type "clean up this spreadsheet." The doorman stops you and asks: which sheet, and what does clean mean, the formatting or the numbers?
 
-**What changed:** the problem comes before the tool name (rule 2), opening with "Here's the annoying part" (rule 10). The mod gets a job title, "the doorman", which comes back every time the mod is mentioned later in the video (rule 3). "Runs a tool, the screen gets drawn" is dropped: true, but not needed to follow the video. A "say you're a…" example shows it's not just for YouTubers (rule 4).
+**What changed:** the problem comes before the tool name (rule 2). The mod gets a job title, "the doorman", which is the video's one comparison and comes back every time the mod is mentioned (rule 3). "Runs a tool, the screen gets drawn" is dropped: true, but not needed to follow the video. A "say you're a…" example shows it's not just for YouTubers (rule 3).
 
 ---
 
-## 3. A test result
+## 3. A result that came from a test
 
 ### As recorded
 
@@ -70,18 +70,16 @@ Use these as a model for how the rules sound together. Don't copy their lines in
 
 ### Rewritten
 
+> [Visualization 4]
+>
+> I sent three of my real lazy prompts with the doorman off. One out of three came back right the first time.
+>
 > [Screen recording 6]
 >
-> Number one: just send it. Doorman off.
->
-> "Make the thumbnail script better." It fixed the thing I wanted, then redesigned all three thumbnails anyway. One correction.
->
-> "Fix the captions file." It fixed every place the captions heard "Claude" wrong. Good. Then it rewrote a hundred and thirty captions I never asked it to touch. Another correction.
->
-> "Do the upload package." Nailed it. Titles, description, chapters, tags, all there.
+> Here's the one that went wrong. "Make the thumbnail script better." I wanted one fix. It redesigned all three thumbnails.
 >
 > [On camera]
 >
-> So: one out of three right the first time, two corrections, about four minutes. And notice the pattern. When Claude guessed, it never did too little. It did too much. So what does that mean for you? If you're sending short prompts, the risk isn't that Claude ignores you. It's that it gets creative.
+> And that's the pattern. When Claude guessed, it never did too little. It did too much. If you send short prompts, the risk isn't that Claude ignores you. It's that it gets creative.
 
-**What changed:** the count is said out loud (rule 8). "SRT" becomes "captions file" and the font-tag detail is cut (rule 5). Each result is one short line (rule 7). The takeaway moves on camera and is turned toward the viewer with "So what does that mean for you?" (rules 6 and 10).
+**What changed:** the run-by-run readout is gone. One sentence says how the result was produced, the number goes on screen, and one example shows what "wrong" looked like (playbook: show the result, never the test). "SRT" and the font-tag detail disappear with the readout (rule 4). The takeaway is turned toward the viewer (rule 5).

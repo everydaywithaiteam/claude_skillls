@@ -10,7 +10,7 @@ Create this as `visualization_requirements_vN.md` in the selected `yt_production
 ## Design defaults
 
 - Deliverable: one self-contained HTML explainer for each listed filename
-- Playback: designed for direct display, with a 4-6 second autoplay sequence followed by a readable final hold
+- Playback: autoplay; each part appears as Sam names it, then the finished frame holds
 - Privacy: Do not include private URLs, account details, personal email addresses, passcodes, notifications, or unrelated files
 
 ## 01_<short_name>.html
@@ -22,8 +22,8 @@ Related: [Script](./production_script_vN.md#section-1--exact-shared-section-titl
 - Viewer takeaway: [The one idea this visual must make clear]
 - Narration coverage: [Opening and closing words of the uninterrupted script passage]
 - Visual structure: [The comparison, diagram, process, hierarchy, or result to show]
-- Sequence: [Autoplay states in order, including the final hold]
-- Duration: [Target runtime, normally 4-6 seconds of motion plus a final hold]
+- Sequence: [Autoplay states in order, each with the spoken words it appears on, then the final hold]
+- Duration: [Seconds from the first state to the last, matched to the narration that names them (about 2.3 words a second); the last state should land a few seconds before the shot ends]
 - Finish: [The stable final state]
 - Constraints: [Source-backed labels, required terminology, and any privacy or accessibility constraints]
 ```

@@ -190,11 +190,11 @@ def pacing_warnings(script: str, layouts: list[str]) -> list[str]:
         if first == second:
             warnings.append(f"{label(j)} repeats the previous visualization's layout {second}; vary it unless they're a series")
     total = sum(block[1] for block in blocks)
-    extra = set(layouts) - {"camera", "screen-bubble"}
+    extra = set(layouts) - {"camera", "screen-bubble", "screen-full"}
     if total >= LONG_VIDEO_WORDS and len(extra) < 3:
         warnings.append(
-            f"a ~{total / 2.3 / 60:.0f}-minute script uses only {len(extra)} layout(s) besides camera and "
-            "screen-bubble; use at least three"
+            f"a ~{total / 2.3 / 60:.0f}-minute script uses only {len(extra)} layout(s) besides camera, "
+            "screen-full and screen-bubble; use at least three"
         )
     return warnings
 
@@ -432,10 +432,8 @@ QUOTE_RE = re.compile(r"[\"“]([^\"”]+)[\"”]")
 
 
 def spoken_voice_warnings(lines: list[str], total: int) -> list[str]:
-    """Checks from references/spoken-voice-guide.md: length, long lines, long quotes, acronyms."""
+    """Checks from references/spoken-voice-guide.md: long lines, long quotes, acronyms."""
     warnings: list[str] = []
-    if total > 1900:
-        warnings.append(f"length: {total} spoken words; aim for 1,200-1,900 (6-12 minutes). Cut whole beats, not sentences")
     sentences = [s for line in lines for s in re.split(r"(?<=[.!?])\s+", line) if s]
     long = [s for s in sentences if len(s.split()) > 22]
     if long:

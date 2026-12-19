@@ -30,8 +30,8 @@ Each layout has a name the edit map uses. Sam sits on the right by default, as i
 | Layout | What the viewer sees | Use it for | Coverage it can carry |
 | --- | --- | --- | --- |
 | `camera` | Sam full frame | Hook delivery, opinions, stories, section turns, the call to action | On camera |
-| `screen-bubble` | The screen large on the left (75% wide), Sam in a framed card bottom right | Default for every screen recording and B-roll | Screen recording, B-roll |
-| `screen-full` | The screen fills the frame, no Sam | Dense screens where the bubble would hide what matters (wide spreadsheets, terminal output in the bottom right) | Screen recording, B-roll |
+| `screen-bubble` | The screen large on the left (75% wide), Sam in a framed card bottom right | A screen whose text reads at 75% size without a zoom, from a clip that starts at the right moment (Claude's own recordings do), when Sam's face adds something | Screen recording, B-roll |
+| `screen-full` | The screen fills the frame, no Sam | Default for screen recordings: anything with small text that needs a zoom, any clip that has to start mid-recording, and dense screens the card would cover | Screen recording, B-roll |
 | `viz-full` | The visualization fills the frame, no Sam | Dense visuals the narration walks through: flows of 3+ steps, two-panel comparisons, recaps, source receipts, numbered reveals | Visualization |
 | `viz-bubble` | The visualization large on the left (75% wide), Sam in a framed card bottom right | A medium visual Sam keeps talking over for more than about 20 seconds, or one he gives a personal take on | Visualization |
 | `split-right` | Visual framed on the left (about 58% wide), Sam in a tall framed card on the right | A simple fact next to Sam while he talks to camera: one stat, a before → after number, 2–3 short items, one quote. Also a small finished result (a file, a chat answer) Sam reacts to | Visualization, Screen recording, B-roll |
@@ -42,20 +42,20 @@ Overlays (topic, card, stat, pop) go on `camera` shots only. A split or bubble l
 
 ### Picking a layout
 
-1. Start from the coverage. On camera is `camera`. Screen recording and B-roll are `screen-bubble` unless the bubble would cover the content (`screen-full`) or the clip is a small result Sam reacts to (`split-right`).
+1. Start from the coverage. On camera is `camera`. Screen recording and B-roll are `screen-full`. Use `screen-bubble` instead only when the text reads at 75% with no zoom and the clip starts at the right moment (on Sam's OBS clips the screen sits in an overlay, which can't be zoomed or started mid-clip; see the Tella table). Use `split-right` for a small result Sam reacts to.
 2. For a visualization, ask how much it holds and who carries the beat:
    - Sam's opinion or reaction carries it and the visual is one fact → `split-right` (or `split-half` if the visual is tall and narrow).
    - The visual carries it and Sam explains its parts → `viz-full`.
    - The visual carries it but Sam talks over it for a long stretch → `viz-bubble`.
 3. Then check variety:
-   - A video of 8 minutes or more uses at least three layouts besides `camera` and `screen-bubble`.
+   - A video of 8 minutes or more uses at least three layouts besides `camera`, `screen-full` and `screen-bubble`.
    - Two visualizations in a row don't share a layout, unless they're a series (one numbered reveal per item keeps one layout, so the series reads as a set).
    - Keep Sam on the same side across a section. `split-left` is a once-a-section change, not an alternation.
 
 ### A typical shape
 
-- **Cold open:** `camera` hook, then the result on screen (`screen-bubble`, `viz-full` or a split). One flash under 8 seconds is allowed here.
-- **Each item of the body:** `camera` with its topic overlay → demo in `screen-bubble` → result in a split or `viz-full` → `camera` for the takeaway. Leave out steps the item doesn't need, and don't run every item in the same order.
+- **Cold open:** the result on screen (`screen-full`, `viz-full` or a split), then the `camera` hook. One flash under 8 seconds is allowed here.
+- **Each item of the body:** `camera` with its topic overlay → demo in `screen-full` (or `screen-bubble`) → result in a split or `viz-full` → `camera` for the takeaway. Leave out steps the item doesn't need, and don't run every item in the same order.
 - **Recap:** `viz-full`.
 - **Call to action:** `camera`.
 

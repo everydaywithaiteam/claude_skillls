@@ -64,7 +64,7 @@ On every invocation of this package skill, load and use [EwAI - Script Voice](re
 
 Also read [references/story-structure-playbook.md](references/story-structure-playbook.md) before drafting a long-form script. The voice reference decides how each line sounds; the playbook decides how the video is built: the hook (proof, problem, promise, count), a numbered spine with spoken signposts, one anchor analogy, the per-item micro-structure ending in a bridge to the next item, one open loop with its payoff, sourced receipts, one voiced viewer objection, an honest fine-print beat, and the calls to action. Apply only the patterns the source supports, and record the result in the `### Story spine` block at the top of the production script. For Shorts, use only the hook and receipt patterns.
 
-Use the durable spoken qualities from that skill, not its email formatting. Do not draft a generic script first and merely imitate Sam's tone afterward. If the voice skill or its required guide cannot be read, stop before generating the production script and tell the user; never silently substitute another voice workflow.
+Do not draft a generic script first and merely imitate Sam's tone afterward. If the voice skill or its required guide cannot be read, stop before generating the production script and tell the user; never silently substitute another voice workflow.
 
 ### 2. Gather and inspect inputs
 
@@ -129,7 +129,7 @@ Read [references/shot-layouts.md](references/shot-layouts.md) before placing cue
 - A shot is one layout on screen. Hold each one for at least 8 seconds (about 18 spoken words), usually 12–30 seconds, averaging 15–20 seconds. Sam finds faster cutting tiring to watch.
 - No camera → visual → camera ping-pong for a single sentence. Merge beats that would each run under 8 seconds, or move the cue so the visual covers a whole explanation.
 - Break an on-camera stretch longer than about 40 seconds (90 words) with a split or `viz-bubble` at the next point worth showing, or with an overlay.
-- Vary the framing. Simple facts go next to Sam (`split-right`, or `split-half` for tall, narrow content), dense explainers go full frame (`viz-full`), and long talk over a visual keeps Sam in a bubble (`viz-bubble`). A video of 8 minutes or more uses at least three layouts besides `camera` and `screen-bubble`.
+- Vary the framing. Simple facts go next to Sam (`split-right`, or `split-half` for tall, narrow content), dense explainers go full frame (`viz-full`), and long talk over a visual keeps Sam in a bubble (`viz-bubble`). Screen recordings default to `screen-full`. A video of 8 minutes or more uses at least three layouts besides `camera`, `screen-full` and `screen-bubble`.
 
 #### Tella edit coverage map
 
@@ -160,7 +160,7 @@ Treat every direct visualization and B-roll cue as the **start of an on-screen c
 Match the narration block to the planned asset duration:
 
 - At a typical delivery pace, allow roughly 18-30 spoken words for an 8-12 second insert. Use more when the visual needs time to develop or the presenter speaks slowly.
-- A direct HTML visualization with a 4-6 second autoplay sequence should normally receive at least 8 seconds of relevant narration, including the final hold.
+- A direct HTML visualization reveals its parts as Sam names them, so its brief gives the narration it covers and the animation is timed across it. Give it at least 8 seconds of relevant narration.
 - Begin the insert while the concept is being introduced or explained, not after the explanation is already complete.
 - End or cut away from the insert at the next production cue. Do not rely on silence, padding, or a frozen final frame to cover a narration shortfall.
 - If the available narration is shorter than the planned asset, move the cue earlier, shorten the asset, expand the source-backed explanation, or remove the insert. Do not add filler just to satisfy a duration target.
@@ -182,21 +182,15 @@ Freeze this annotated script before producing downstream files. Its spoken wordi
 
 ### 4. Choose the video hook
 
-Select the clearest truthful hook from the source material and build the first ~20 seconds per section 1 of the story-structure playbook: open on the result or the sharpest true problem, frame the problem as a pattern the viewer recognises, state a concrete outcome promise, and say the item count when the body is a list. Follow the playbook's first-ten-seconds rules: the result or the viewer's problem on screen first (a quote or announcement is not a result), a first sentence under 15 words, and nothing before the hook. Check after drafting that every promise in the hook is paid off in the body. Place the single subscribe ask about 35–45% of the way in, right after the first payoff, and keep every full prompt off screen behind one resource mention (playbook section 10). For technical build logs, favor one of these angles:
+Build the opening by section 1 of the story-structure playbook: the result or the viewer's problem on screen first, a first sentence under 15 words, nothing before the hook, then the promise and the count. Check after drafting that every promise in the hook is paid off in the body. Place the single subscribe ask about 35–45% of the way in, right after the first payoff, and keep every full prompt off screen behind one resource mention (playbook section 10).
 
-1. Problem → solution: a real obstacle the build had to overcome, such as a broken API or a failed approach that led to a better solution.
-2. Measurable payoff: time, size, accuracy, cost, or steps saved.
-3. Automation outcome: a link or input goes in and the unattended pipeline handles the rest.
+For a software capability, motivate one task with a real example and show the result: the before, the change, and the same surface afterward. Use a success title only when the footage supports it. Spend runtime on the capability in use and the result, not on generation waits, data analysis, test procedures or product tours.
 
-If the main story is a software capability, use the data or example to motivate one task and show the result. Keep what was built and what it does for the viewer central. For crowded topics, prefer a specific outcome viewers can see, such as changing an app after installing it: show the before, make the change, and show the same surface afterward. Use a success title only when the footage supports it.
-
-Follow the requested runtime. When extending a software demo toward roughly 12 minutes, budget for both spoken copy and real on-screen actions. Spend that time showing the capability in use, a meaningful before-and-after comparison, or a visible result that pays off the hook. Trim generation waits and avoid padding with data analysis, test procedures or tangential product tours.
-
-Keep all testing and verification off camera. The audience wants the result and what to do with it, not how Sam checked Claude's work. Do the checks during preflight: bad-input, error-message, recovery and regression checks, re-runs, comparisons of Claude's output against a source, and any scored test. On camera, show only the outcome. For example, rehearse importing a malformed snapshot privately and film the valid import and the channel switch.
+Keep all testing and verification off camera. The audience wants the result and what to do with it, not how Sam checked Claude's work. Do the checks during preflight (bad-input and recovery checks, re-runs, comparisons against a source, any scored test) and film only the outcome.
 
 - Do not write sections, beats or screen recordings whose job is to set up a test, explain fairness controls or a scoring rubric, read out individual runs, re-run something, or check Claude's output for errors. When a result came from a test, say how it was produced in one sentence at most and show the result (a scorecard visualization or one stat is fine).
 - Do not add "I double-checked…", "let's verify…", "to be fair…" or "this is only N runs, not a study" lines. Put the method and its caveats in the description or on the companion page when they matter.
-- Show a failure or recovery only when it teaches the viewer a concrete fix they will need. State that takeaway before reserving the shot, then show the shortest sequence that delivers it. Omit staged failures used only to prove error handling or fill time.
+- Show a failure or recovery only when it teaches the viewer a concrete fix they will need, and show the shortest sequence that delivers it.
 
 Create three thumbnail concepts around different hooks. Recommend one primary option and identify the strongest A/B alternative.
 
@@ -223,16 +217,9 @@ Treat the reserved names as stable handoff identifiers. Renumber or rename them 
 
 B-roll is a prerecorded visual inserted over narration. Use it when a short browser or app action, file result, or recorded HTML visualization communicates the point more clearly than the talking head or primary screen recording. Reserve filenames only from the frozen production script. Do not turn every screen-recording segment into B-roll; reserve only the smallest useful set of clips and keep the overall edit focused.
 
-Treat the B-roll requirements document as a stable handoff for a later recording workflow such as Hyperframes or Claude Code. It must be complete enough to create each clip without reopening the production script to infer missing capture details.
+The B-roll requirements document is the handoff for `ewai-edit-video`'s recording pass. It must be complete enough to record each clip without reopening the production script.
 
-#### Browser substitutes for unavailable device footage
-
-When the user says that a phone, camera, or other device cannot be recorded, do not require that unavailable footage or change the video's underlying promise. Assess whether a short browser capture can communicate the same result, access flow, or deployed outcome.
-
-- Use a named browser B-roll clip for a short, self-contained insert that will sit over narration; keep a continuous browser demonstration as a primary screen recording.
-- Treat the browser as the capture method, not a replacement for the product claim. For example, a browser walkthrough can stand in for unavailable phone footage while the narration accurately preserves that the private site works on any device.
-- For an identity or email-code flow, capture only the safe visible state needed to make the point: a protected sign-in page, a code-sent confirmation, or an already-authorized test session. Never show an email address, one-time code, passcode, private URL, account details, notifications, or unrelated tabs.
-- When making this substitution in an existing package, update the production script before its Elgato script, B-roll requirements, production asset contract, controlling-outline recording notes, and `00-index.md`. The new browser clip must be counted as B-roll and removed from the primary-screen-recording list.
+When a phone or other device can't be recorded, a short browser capture can stand in for it, as long as the narration keeps the claim accurate ("this private site works on any device"). Count it as B-roll, show only safe states (never an email address, one-time code, private URL or notification), and update the script first, then every file that depends on it.
 
 For each required clip:
 
@@ -249,7 +236,7 @@ When one or more B-roll clips are planned, read [references/b-roll-requirements-
 Use one section per unique B-roll filename and keep the field labels from the template stable. This document is the handoff for later recording automation, so it must state what to record, the source, the target duration, and the finished end state without relying on the script for missing details.
 
 - For browser, app, or file B-roll, describe the exact visible action. Start from a prepared, settled screen; omit login, setup, loading, and dead time unless the narration specifically discusses them.
-- For visualization B-roll, name the exact reserved `.html` source file. Record from a fresh load through its 4-6 second autoplay sequence, then hold the finished frame for about one second.
+- For visualization B-roll, name the exact reserved `.html` source file. Record from a fresh load through its autoplay sequence, then hold the finished frame for about one second.
 - Prefer 5-12 second clips. Use a longer duration only when the narrated passage requires a continuous action, and state that target explicitly.
 - Keep recording directions practical. Do not add shot lists, transitions, camera moves, or alternate takes unless the controlling source requires them.
 
@@ -391,76 +378,22 @@ Build the `f` value from the index file's full path relative to `Everyday With A
 
 ### 9. Save and validate
 
-Save all deliverables in the selected `yt_production_package_vN/` folder. Keep unselected package folders unchanged. Validate that every finished thumbnail is 1280×720, its text is legible, its main subject is not hidden, and no passcodes, private URLs, email addresses, or private identities appear. Confirm that no filename containing `_base` remains in the selected production-package folder after all final thumbnails pass inspection. Report the production-package version, finished thumbnail paths and recommendation, and final title choice. When screen or B-roll capture is planned, also link the automation handoff and report approval or test blockers that affect the footage.
+Save all deliverables in the selected `yt_production_package_vN/` folder and leave other versions unchanged. Check every finished thumbnail at 1280×720: legible text, main subject visible, no passcodes, private URLs, email addresses or private identities, and no `_base` file left behind. Report the package version, thumbnail paths and recommendation, the final title, and, when capture is planned, the automation handoff and any blockers.
 
-Run `python3 scripts/validate_production_cues.py <selected-production-package> --outline <controlling-project-outline>` from the skill folder when a controlling outline exists; omit `--outline` otherwise. Fix every error before delivery. This check validates literal recording headings and their owning sections, on-camera overlay lines and their `#### Overlays` tables, compares the ordered production cues with the speakable Elgato labels, verifies visualization and B-roll filename contracts, checks B-roll requirement headings, and confirms that direct visualization cues match the controlling outline when supplied.
+Run both checkers from the skill folder and fix every error:
 
-Run `python3 scripts/validate_package_links.py <video-project> --generated-dir <selected-production-package>` from the skill folder after every production deliverable is in place. Add `--generated-dir <selected-visualization-folder>` only when that completed visualization folder already exists and is in scope. Use `--content-root <path-to-Everyday-With-AI>` only when the script cannot infer that root from an ancestor named `Everyday With AI`. Fix every reported unindexed deliverable, local-file, heading, back-link, section-heading, visual-pair, viewer-link, URL-mapping, raw-space, absolute-path, or wikilink error before delivery. The validator ignores planned visualization filenames that are not links, checks the local file behind every live visualization URL, and verifies the exact encoded viewer URL for `00-index.md`; it does not require an already deployed Cloudflare page. It scopes checks to the current generated directories and files linked from the index, leaving unselected package versions unchanged.
+- `python3 scripts/validate_production_cues.py <selected-production-package> [--outline <controlling-project-outline>]` checks the cue order against the Elgato labels, recording headings, the visualization and B-roll filename contracts and requirement headings, overlay lines and their tables, edit-map rows and layouts, and the outline's visualization cues. It also warns on pacing (short shots, ping-pong, long camera stretches, layout variety), long sentences and quotes, acronyms, the first sentence, opening filler, the subscribe ask, and the title. Fix each warning or say in the handoff why it stays.
+- `python3 scripts/validate_package_links.py <video-project> --generated-dir <selected-production-package>` checks the index, back-links, section headings and anchors, visual link pairs, the viewer link, URL mapping and path formatting. Add `--generated-dir <selected-visualization-folder>` when that folder exists and is in scope, and `--content-root <path>` only when the root can't be inferred. Report `Broken links: none` when it passes; a correctly labeled planned visualization is not a broken link.
 
-Report link validation explicitly as `Broken links: none` when the validator passes. If an actual broken link cannot be fixed, list each broken source and destination in the final response and state that the package is incomplete. A correctly labeled planned visualization is not a broken link and does not make the production package incomplete.
+Then check by reading what the scripts can't:
 
-Verify that a standard iteration selected v1 and that a new version was selected only by explicit request. Verify that every required primary screen recording and recorded/rendered B-roll clip is in the automation handoff with an export name, capture route, visible checkpoint and accurate test status. If recording was requested, verify the exported clips and report any blocked shots.
+- the voice files were read before drafting, and every spoken line passes the spoken voice guide's read-aloud check;
+- the `### Story spine` block is filled in, and every hook promise, the open loop and the objection are paid off where it says; each numbered item is signposted aloud and, except the last, bridges to the next problem; quotes are word-for-word with a source cue; nothing claims more than the footage shows;
+- no testing or verification slipped into the filmed beats (setup, fairness or scoring talk, run-by-run readouts, re-runs, output checks, method caveats); cut it or reduce it to one sentence before the result;
+- every visualization and B-roll cue starts a coverage window with enough narration for the asset (at least 18 spoken words, or a `Coverage exception:`), and each B-roll block fits its target duration;
+- each layout suits its content (`references/shot-layouts.md`), screen recordings default to `screen-full`, and the video has five to eight visualizations when the source supports them;
+- every primary screen recording and recorded B-roll clip is in the automation handoff with an export name, capture route, visible checkpoint and accurate test status;
+- the stable sibling folders exist, no empty visualization folder was pre-created, and nothing existing was overwritten; `index.html`, `viewer.html`, `build_index.py` and `files.json` were not touched;
+- the Elgato script has no empty lines inside a spoken passage and exactly one empty line around each transition label.
 
-Also validate that the two stable sibling folders and the selected production-package folder exist in the video-project root, no `fcp_export_normalized_audio/` folder was created by this skill, no empty visualization-version folder was pre-created, and no pre-existing contents were overwritten during initialization.
-
-Review the production script, Elgato script, recording notes, automated capture handoff, and Tella edit map for testing or verification that slipped into the filmed sequence: test setup, fairness or scoring explanations, run-by-run readouts, re-runs, output checks, and method caveats. Cut them or reduce them to one sentence before a result, and keep the checks themselves in preflight. Verify that each filmed failure or recovery teaches a concrete fix the viewer will need.
-
-Validate the frozen production map across files before delivery:
-
-- the Script Voice reference (`references/script-voice.md`), the spoken voice guide (`references/spoken-voice-guide.md`) and its examples were read before any spoken script text was drafted or revised, and every spoken line passes the guide's read-aloud check. `validate_production_cues.py` warns on spoken length over 1,900 words, sentences over 22 words, spoken quotes over 12 words and spoken acronyms: fix each or say in the handoff why it stays;
-- `production_script_vN.md` was generated or revised through that voice workflow, every narrative beat has one primary production cue, and the Elgato script was derived from it rather than drafted independently;
-- for long-form videos, the production script has a `### Story spine` block above the first section; every hook promise, the open loop and the objection are paid off where the spine says; each numbered item is signposted aloud and, except the last, ends with a bridge to the next problem; every quoted source is word-for-word and paired with a source cue; no title or line uses hype the footage doesn't support; the first shot shows a result or the viewer's problem and the first sentence is under 15 words; there is exactly one subscribe ask, about 35–45% in. `validate_production_cues.py` warns on the first sentence, opening filler, the subscribe ask's count and position, and a title over 60 characters or with all-caps words: fix each warning or say in the handoff why it stays;
-- the standalone Tella edit map has every production-script section in order, with one row per cue, a layout, exact spoken start/end anchors, and the explicit next cut or handoff;
-- every `[OVERLAY: …]` line sits inside an on-camera beat, uses a valid type and stays within its word limits, is missing from the Elgato script, and appears with the same id, type and content in its section's `#### Overlays` table; list videos have one `topic` overlay per numbered item;
-- the Elgato script preserves every transition in order as a speakable label (`[On camera]`, `[Screen recording N]`, `[Visualization N]`, `[B-roll N]`), with no filenames, all-caps cues, links or descriptions;
-- every Markdown screen-recording cue links to its exact capture entry, with an actionable Open destination or verified native-app/terminal instructions, preparation, visible actions, end state, and explicit missing inputs; recording notes retain the script’s section headings, and index recording links use the literal capture IDs;
-- the counts and filenames in the visualization contract, visualization-requirements file, and B-roll requirements file match the production asset contract in the script;
-- no downstream file contains a visualization or B-roll filename absent from the production script;
-- no asset named in the production script is missing from its required downstream files;
-- a video up to roughly 12 minutes normally has five to eight direct visualizations when the source supports that many useful concepts, with fewer only when additional visuals would be redundant;
-- every edit-map row has a layout that fits its coverage, and the pacing follows `references/shot-layouts.md`: no beat under about 18 spoken words except one cold-open flash, no camera → visual → camera ping-pong for a single sentence, no on-camera beat over about 90 words without a split, bubble or overlay, two visualizations in a row don't share a layout unless they're a series, and a video of 8 minutes or more uses at least three layouts besides `camera` and `screen-bubble`. Resolve every pacing warning from `validate_production_cues.py` or say in the report why it stays;
-- every visualization and B-roll cue begins a narration coverage window rather than landing at the end of a completed explanation;
-- each insert has at least 18 relevant spoken words before the next production cue, unless the production asset contract contains a filename-specific, source-backed `Coverage exception:` for the intentionally shorter treatment;
-- each B-roll narration block fits the target duration in `b_roll_requirements_vN.md`, and each direct visualization has enough narration for its animation plus final hold.
-
-When visualizations are reserved, also validate that:
-
-- the visualization count matches `Visualizations (N)` in the production asset contract;
-- every direct inline visualization cue uses exactly `[VISUALIZATION: 01_<short_name>.html]` as its label;
-- every Markdown direct-visualization cue links to its owning section in `visualization_requirements_vN.md`; the Elgato cue is `[Visualization N]`, and the outline retains the production label without the Markdown link;
-- exactly one `visualization_requirements_vN.md` exists, every filename heading matches one reserved visualization in narrative order, and each brief contains a script section, takeaway, narration coverage, visual structure, sequence, duration, finish, and constraints;
-- every reserved filename appears exactly once in the visualization file contract and is used either by a direct inline cue or as the source of one B-roll requirement;
-- when a controlling project outline exists, its ordered direct visualization cues exactly match the production script;
-- numbering follows narrative order without gaps;
-- no alternate, descriptive-only, or all-caps visualization cue can be mistaken for the file to show;
-- the filenames conform to the visualization skill's naming rules so that its later run can create them unchanged.
-
-When B-roll is reserved, also validate that:
-
-- the B-roll count matches `B-roll clips (N)` in the production asset contract;
-- every script cue uses the exact `[B-ROLL: 01_<short_name>.mp4]` form and contains only the filename;
-- every Markdown B-roll cue links to its owning section in `b_roll_requirements_vN.md`; the matching Elgato cue is `[B-roll N]`;
-- every unique B-roll filename appears exactly once in `b_roll_requirements_vN.md` and at least once in the production script, with its `[B-roll N]` label in the teleprompter script;
-- numbering follows narrative order without gaps;
-- every requirement names a source, visible recording action, target duration, and finished end state;
-- every visualization-based clip names an exact reserved `.html` source file;
-- no generic cue such as `[SHOW B-ROLL]` or `[SCREEN RECORDING HERE]` can be mistaken for a required clip.
-
-Validate the cross-linked package across files before delivery:
-
-- `<video-project>/00-index.md` exists and links to every generated deliverable;
-- the video project is below `Everyday With AI/videos/`, and the index contains exactly one `Live:` line whose `f` parameter is the fully encoded root-relative path to its own `00-index.md`;
-- every generated Markdown file except the index begins with a working `← Back to index` link;
-- the production script and B-roll requirements use identical `## Section N – Title` headings in the same order;
-- every B-roll-requirements section heading is followed by a `Related:` line whose local script target exists; every production-script visualization and B-roll cue link resolves;
-- every screen-recording cue uses the literal `#recording-XX` heading of its same-numbered capture under the owning section in the same-version notes. Check that the fragment matches both the heading text Obsidian resolves and the web viewer’s generated ID.
-- every index section row links to the matching existing heading or numbered capture in each applicable Markdown file;
-- every HTML visualization reference includes adjacent `Open file` and `Open live` links;
-- every live visualization URL uses `https://videos-c06.pages.dev`, exactly mirrors the local file's `videos/...` path from the `Everyday With AI/` root, excludes the root folder name, and encodes spaces as `%20`;
-- no local link uses a wikilink, an absolute filesystem path, a `file://` URL, or an unencoded space;
-- `index.html`, `viewer.html`, `build_index.py`, and `files.json` were not created or edited;
-- the link validator reports no broken files or heading anchors.
-
-When an Elgato teleprompter script is included, also validate that spoken lines within each uninterrupted recording setup have no empty lines between them, transition cues are separated by exactly one empty line on each side, and there are no runs of multiple empty lines.
-
-When image generation is used, report how the raster bases were generated and include the concise prompt set or summarize the visual spec. Keep the final response focused on the ready-to-use files.
+When image generation is used, report how the raster bases were made. Keep the final response focused on the ready-to-use files.
