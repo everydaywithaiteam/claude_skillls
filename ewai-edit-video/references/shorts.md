@@ -130,7 +130,7 @@ Hard punch-ins every few sentences keep a static talking head moving.
 
 ### 5b. Background music
 
-Use a track from Sam's YouTube Audio Library set at volume **0.14**. He rejected Tella's built-in tracks for Shorts. No default has been picked yet, so ask him which track to use until one is recorded in [music.md](music.md). The source IDs and steps are there too.
+Use a track from Sam's YouTube Audio Library set at its level-matched volume from music.md (about 0.14 for a −14 LUFS track). He rejected Tella's built-in tracks for Shorts. No default has been picked yet, so ask him which track to use until one is recorded in [music.md](music.md). The source IDs and steps are there too.
 
 ### 6. Experiments (optional, off by default)
 
