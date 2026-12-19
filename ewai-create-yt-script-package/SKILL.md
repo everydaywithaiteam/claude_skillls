@@ -268,7 +268,7 @@ Use [references/upload-package-template.md](references/upload-package-template.m
 - a separate `b_roll_requirements_vN.md` whenever the script contains one or more `[B-ROLL: ...]` cues;
 - `upload_metadata_vN.md`, built from the upload template headings exactly (`ewai-publish-video` parses them), containing:
 - one recommended title and three alternatives, drawn from the title patterns in section 12 of the story-structure playbook (number + outcome, experiment, time-boxed promise, plain how-to with the result, new feature explained) and worded by its rules: the viewer's search words rather than Sam's own names for things, one specific number or result, 60 characters or fewer with the hook in the first 40, no all-caps or claims the video doesn't prove. The recommended title's promise must be spoken in the first 30 seconds;
-- a description whose first two lines communicate the hook, followed by the video summary, key topics, source/code links, and any necessary disclosure;
+- a description whose first two lines communicate the hook in the viewer's words, followed by the video summary, key topics, source/code links, and any necessary disclosure, all written by the spoken voice guide (plain words, no unexplained acronyms);
 - chapters beginning at `00:00`, based on outline timings and adjusted for the actual edit when known;
 - search tags, three or fewer hashtags, and a natural pinned comment;
 - category, audience setting, captions, playlist, cards, end screen, and privacy checks.
@@ -407,7 +407,7 @@ Review the production script, Elgato script, recording notes, automated capture 
 
 Validate the frozen production map across files before delivery:
 
-- the Script Voice reference (`references/script-voice.md`) and its required voice guide were read before any spoken script text was drafted or revised;
+- the Script Voice reference (`references/script-voice.md`), the spoken voice guide (`references/spoken-voice-guide.md`) and its examples were read before any spoken script text was drafted or revised, and every spoken line passes the guide's read-aloud check. `validate_production_cues.py` warns on spoken length over 1,900 words, sentences over 22 words, spoken quotes over 12 words and spoken acronyms: fix each or say in the handoff why it stays;
 - `production_script_vN.md` was generated or revised through that voice workflow, every narrative beat has one primary production cue, and the Elgato script was derived from it rather than drafted independently;
 - for long-form videos, the production script has a `### Story spine` block above the first section; every hook promise, the open loop and the objection are paid off where the spine says; each numbered item is signposted aloud and, except the last, ends with a bridge to the next problem; every quoted source is word-for-word and paired with a source cue; no title or line uses hype the footage doesn't support; the first shot shows a result or the viewer's problem and the first sentence is under 15 words; there is exactly one subscribe ask, about 35–45% in. `validate_production_cues.py` warns on the first sentence, opening filler, the subscribe ask's count and position, and a title over 60 characters or with all-caps words: fix each warning or say in the handoff why it stays;
 - the standalone Tella edit map has every production-script section in order, with one row per cue, a layout, exact spoken start/end anchors, and the explicit next cut or handoff;
