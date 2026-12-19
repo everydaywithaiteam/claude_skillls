@@ -110,8 +110,8 @@ Each script section starts with:
 
 ```
 ### Tella edit map
-| Beat | Coverage | Start anchor | Hold through | Cut / handoff |
-| 1 | On camera | “Claude can make a lot of useful files” | “another paid system.” | Hard cut to B-roll `01_browser_private_site.mp4` at “This is the result.” |
+| Beat | Coverage | Layout | Start anchor | Hold through | Cut / handoff |
+| 1 | On camera | camera | “Claude can make a lot of useful files” | “another paid system.” | Hard cut to B-roll `01_browser_private_site.mp4` at “This is the result.” |
 ```
 
 Columns:
@@ -121,6 +121,7 @@ Columns:
   - `Screen recording: <what's shown>`
   - ``B-roll `<file>.mp4` ``
   - ``Visualization `<NN_name>.html` `` (the matching video is `NN_name_4k30.mp4`)
+- **Layout** – how the beat is framed: `camera`, `screen-bubble`, `screen-full`, `viz-full`, `viz-bubble`, `split-right`, `split-left` or `split-half`. The names, and the Tella settings for each, are defined in `ewai-create-yt-script-package/references/shot-layouts.md`. Edit maps without this column are older: use `camera` for on camera, `screen-bubble` for screen recordings and B-roll, and `viz-full` for visualizations.
 - **Start anchor** – the spoken words where this beat begins.
 - **Hold through** – the last words the beat covers.
 - **Cut / handoff** – the next coverage and the anchor where it starts. It also crosses sections: the last beat of a section hands off to the next section's first beat. Default transition is a **hard cut**, including cuts back to talking head. Use a different transition only if the cell names one.
@@ -190,7 +191,9 @@ For each beat, find its start anchor in the transcripts:
 - Anchors can be in any clip, in order.
 - If an anchor can't be found (cut as a retake, or never said), place the boundary at the nearest sentence start that fits the hold-through, and list it in the report as approximate.
 
-Build the table `beat | clip | start ms | end ms | coverage | asset | match quality` before changing anything. Merge adjacent beats with the same coverage (e.g. two on-camera beats in a row) into one range. Show the table to Sam only if several anchors were approximate.
+Build the table `beat | clip | start ms | end ms | coverage | layout | asset | match quality` before changing anything. Merge adjacent beats with the same coverage and layout (e.g. two on-camera beats in a row) into one range.
+
+**Check the pacing** against `shot-layouts.md` once the ranges are in ms: no shot under 8 s (one cold-open flash excepted) and no camera → visual → camera ping-pong under 10 s. Sam finds fast cutting tiring. Fix a short shot by extending the visual over the neighbouring narration it fits, or by merging it into its neighbour. Don't speed anything up, and list each fix in the report. Show the table to Sam only if several anchors were approximate.
 
 ### 4. Layouts & cuts
 
@@ -201,13 +204,18 @@ Video-level settings (`update_video`):
 
 Per talking-head clip: `update_clip` with `keepCameraFaceCentered: true`. Otherwise the narrow vertical face cam crops Sam out when he leans.
 
-| Coverage | Treatment |
+Build each beat's **Layout** from the edit map:
+
+| Layout | Treatment |
 |---|---|
-| **Base (screen recording)** | `update_layout` on `base`: `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}` + `cameraStyle: portrait`. Screen fills the frame (with a ~5% padded border); Sam's face is a vertical box lower right. |
-| **On camera** | Time-ranged `add_layout` `{kind: camera-only, style: fullscreen, punchIn: true}` (the punch-in trims excess headroom), `transitionStyle: hardCut`. |
-| **Screen recording** | Base layout. The range ending of the previous time-ranged layout is the cut. |
-| **B-roll** | See step 5. |
-| **Visualization** | See step 5. |
+| **Base** | `update_layout` on `base`: `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}` + `cameraStyle: portrait`. Screen fills the frame (with a ~5% padded border); Sam's face is a vertical box lower right. |
+| `camera` | Time-ranged `add_layout` `{kind: camera-only, style: fullscreen, punchIn: true}` (the punch-in trims excess headroom), `transitionStyle: hardCut`. |
+| `screen-bubble` | Screen recording: the base layout; the end of the previous time-ranged layout is the cut. B-roll: see step 5. |
+| `screen-full` | Time-ranged `add_layout` `{kind: screen-only, style: fullscreen}` (B-roll adds its `media`). No face cam. |
+| `split-right` / `split-left` (screen) | Time-ranged `add_layout` `{kind: side-by-side, style: regular, position: right \| left}`. The screen is scaled to fit beside Sam; B-roll adds its `media`. |
+| `viz-full`, `viz-bubble`, `split-*` (visualization) | See step 5. |
+
+Splits are new to the channel. The first time a video uses one, check a 960px `get_clip_frame` inside the range: Sam should be on the side the layout names, framed without his head cut off, and the visual readable. If `position` puts him on the wrong side, flip it for every split in the video, and write the working value into the Tella table at the end of `shot-layouts.md` so later edits get it right.
 
 - Every time-ranged layout uses `transitionStyle: hardCut`.
 - Add all layouts, viz overlays and badges in one `apply_video_edits` batch.
@@ -235,7 +243,16 @@ Media uploaded in Tella's own editor has no `sourceId` and can't be placed throu
 
 If the build fails or the visual needs a decision the script and visualization brief don't settle, place nothing for that beat, keep the rest of the edit going, and say in the report what's blocking it.
 
-**Visualization beats** – full-frame video overlay (`add_media_overlay` in the batch):
+**Visualization beats** are built according to their layout:
+
+- `viz-full`: the full-frame overlay below.
+- `viz-bubble`: `add_layout` for the beat range with `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}`, `cameraStyle: portrait`, `media {type: video, sourceId: <viz>, muted: true}`, `transitionStyle: hardCut`. The visualization fills the screen slot and Sam stays in the corner, as with B-roll.
+- `split-right` / `split-left`: `add_layout` with `{kind: side-by-side, style: regular, position: right | left}` and the same `media`.
+- `split-half`: `add_layout` with `{kind: side-by-side, style: even, position: right}` and the same `media`. Tella crops the visual to its centre column, which is how `ewai-create-yt-visualizations` builds `split-half` visuals. Check one frame: a visual whose text runs past the crop was built for another layout, so use `split-right` for that beat and say so in the report.
+
+Viz clips are 40 s, so a layout's media never runs out. The legacy hold-the-last-frame workaround below only applies to full-frame overlays.
+
+**`viz-full`** – full-frame video overlay (`add_media_overlay` in the batch):
 
 - `sourceId` = the viz source; `point {xPct:0, yPct:0}`; `dimensions {width:1920, height:1080}`; `depth: front`; `name` = the viz name.
 - Hard cut in and out: no `animation`, `transition: hard_cut`.
@@ -287,7 +304,7 @@ When `tella_edit_map_vN.md` has `#### Overlays` tables, place those overlays on 
 
 **Time.** Resolve each row's start anchor and hold-through to ms on the post-cleanup timeline, like beat anchors (step 3). Then:
 
-- clamp it inside its on-camera beat: an overlay never runs into a screen, B-roll or visualization beat;
+- clamp it inside its on-camera beat (layout `camera`): an overlay never runs into a screen, B-roll, visualization or split beat;
 - `topic`: start ~200 ms after the anchor, at most 8 s;
 - `card` and `stat`: 4–10 s; extend to the hold-through words only within that range;
 - `pop`: start on the first highlighted word, 2–3 s;
@@ -356,6 +373,8 @@ The brand mark is the round Everyday With AI badge that `ewai-create-yt-visualiz
 | Visualization | Already baked into the clip. Add nothing. |
 | On camera | Round badge image overlay in the identical spot, for exactly the beat range. |
 | Screen recording / B-roll (face cam in corner) | **No logo.** It would sit on top of the face cam. |
+| `screen-full` | No logo. |
+| `viz-bubble`, splits | No logo: the bubble covers the viz clip's own corner badge, or Tella crops it, and an extra badge would sit on Sam or clutter a split. |
 | Anywhere | Never the square logo. |
 
 **Square-logo check:** Tella's workspace branding logo shows on the share page or export. It doesn't appear in `get_clip_frame` renders, and the API can't change it. If Sam sees a square logo, it's that setting: tell him to turn it off in Tella's workspace branding settings. Don't try to cover it.
@@ -409,7 +428,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
   - on camera: punch-in, badge present bottom-right;
   - each overlay: a frame ~600 ms after its start (fully in, not over Sam's face, nothing clipped) and that no more than two are up at once;
   - screen / B-roll: portrait face cam lower right with face centered, no logo, zoom framed on the relevant region;
-  - viz: round badge only;
+  - viz: round badge only (`viz-full`); `viz-bubble` with Sam in the corner over the cleared area; each split with Sam on the named side and the visual readable;
   - each viz animation→hold seam (if the hold workaround was used);
   - each Claude-recorded beat: `list_sound_effects` matches the generated ops, and a frame at a click's time shows the reaction (dialog open, row selected).
 - `get_storyboard` across the whole video, and the final duration via `get_timeline`.
@@ -426,6 +445,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
 - Screen recordings and B-roll Claude made: which beats, what each shows, results Claude built to record (and what was created in Sam's accounts), retakes, and any beat not recorded and why (a result only Sam can produce, sign-in, macOS permission, not a screen capture).
 - Cleanup: the `--session end` summary (what was closed and deleted). Nothing Claude opened is left open.
 - UI sounds: how many per recorded beat, any accents (`success`, `ui-reveal`), and that they were placed by timestamp, not heard.
+- Layouts used and how many shots of each, the average shot length, and any shot changed to keep the pacing (step 3) or any split swapped for another layout.
 - Overlays placed, out of the edit-map total, by type; any dropped or mirrored to keep the face clear, and any clamped because its anchors ran past the on-camera beat.
 - Zoom count, blurs added, and anything blocked plus the one action that unblocks it.
 - Problems found and fixed on Claude's own (see "Fix it yourself"), one line each.
