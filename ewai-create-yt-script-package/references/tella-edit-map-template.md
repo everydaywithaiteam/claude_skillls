@@ -11,10 +11,11 @@ Create `tella_edit_map_vN.md` next to the same-version production script. Use it
 
 Related: [Production script](./production_script_vN.md#section-1--exact-shared-section-title)
 
-| Beat | Coverage | Start anchor | Hold through | Cut / handoff |
-| --- | --- | --- | --- | --- |
-| 1 | On camera | “First spoken words of this beat” | “Last spoken words of this beat” | Hard cut to B-roll `01_example.mp4` at “first spoken words of the next beat.” |
-| 2 | B-roll `01_example.mp4` | “First spoken words of the covered narration” | “Last spoken words of the covered narration” | Hard cut back to on camera at “first spoken words of the next beat.” |
+| Beat | Coverage | Layout | Start anchor | Hold through | Cut / handoff |
+| --- | --- | --- | --- | --- | --- |
+| 1 | On camera | camera | “First spoken words of this beat” | “Last spoken words of this beat” | Hard cut to B-roll `01_example.mp4` at “first spoken words of the next beat.” |
+| 2 | B-roll `01_example.mp4` | screen-bubble | “First spoken words of the covered narration” | “Last spoken words of the covered narration” | Hard cut to visualization `01_one_stat.html` at “first spoken words of the next beat.” |
+| 3 | Visualization `01_one_stat.html` | split-right | “First spoken words of the covered narration” | “Last spoken words of the covered narration” | Hard cut back to on camera at “first spoken words of the next beat.” |
 
 #### Overlays
 
@@ -25,6 +26,8 @@ Related: [Production script](./production_script_vN.md#section-1--exact-shared-s
 ```
 
 Add the `#### Overlays` table only to sections whose script has `[OVERLAY: …]` lines, directly under the beat table, one row per overlay in script order. Copy id, type and content exactly from the script line. Overlays never get rows in the beat table and never change its coverage order.
+
+The `Layout` column names one layout from [shot-layouts.md](shot-layouts.md): `camera` for on camera; `screen-bubble`, `screen-full`, `split-right` or `split-left` for a screen recording or B-roll; `viz-full`, `viz-bubble`, `split-right`, `split-left` or `split-half` for a visualization. Pick it by that file's rules, and keep its pacing: each row normally covers at least 18 spoken words.
 
 Use one row for every production cue in the section, in exactly the same order. Keep adjacent on-camera takes as separate rows. For a continuous screen recording, name the prepared view or action; for a direct visualization or B-roll row, name the exact reserved filename. Use `Hard cut` by default. Name another transition only when the source or visual plan clearly needs one.
 

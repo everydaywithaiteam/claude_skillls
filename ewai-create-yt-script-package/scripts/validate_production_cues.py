@@ -35,6 +35,17 @@ ANY_OVERLAY_RE = re.compile(r"^\[OVERLAY:.*$", re.MULTILINE)
 OVERLAYS_HEADING_RE = re.compile(r"^####\s+Overlays\s*$", re.MULTILINE)
 FIELD_SPLIT_RE = re.compile(r"\s+/\s+")
 MIN_INSERT_COVERAGE_WORDS = 18
+# Shot pacing, from references/shot-layouts.md (about 2.2-2.5 spoken words a second).
+MIN_SHOT_WORDS = 18          # ~8 s
+PING_PONG_WORDS = 23         # ~10 s
+MAX_CAMERA_WORDS = 90        # ~40 s
+LONG_VIDEO_WORDS = 1100      # ~8 min
+LAYOUTS_BY_COVERAGE = {
+    "On camera": {"camera"},
+    "Screen recording": {"screen-bubble", "screen-full", "split-right", "split-left"},
+    "B-roll": {"screen-bubble", "screen-full", "split-right", "split-left"},
+    "Visualization": {"viz-full", "viz-bubble", "split-right", "split-left", "split-half"},
+}
 ELGATO_CUE_RE = re.compile(
     r"^(\[(?:On camera|Screen recording [1-9]\d*|Visualization [1-9]\d*|B-roll [1-9]\d*)\])\s*$",
     re.MULTILINE,
@@ -137,6 +148,57 @@ def insert_coverage(text: str) -> list[tuple[str, int]]:
     return coverage
 
 
+def cue_blocks(text: str) -> list[tuple[str, int, bool]]:
+    """Return every production cue with its spoken-word count and whether it carries an overlay."""
+    matches = list(CUE_RE.finditer(text))
+    blocks: list[tuple[str, int, bool]] = []
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        spoken: list[str] = []
+        has_overlay = False
+        for line in text[match.end() : end].splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                break
+            if stripped.startswith("[OVERLAY:"):
+                has_overlay = True
+            elif stripped and not stripped.startswith("-"):
+                spoken.append(line)
+        blocks.append((match.group("cue"), len(WORD_RE.findall(" ".join(spoken))), has_overlay))
+    return blocks
+
+
+def pacing_warnings(script: str, layouts: list[str]) -> list[str]:
+    """Shot-pacing warnings from references/shot-layouts.md. Layouts are in cue order."""
+    blocks = cue_blocks(script)
+    if len(blocks) != len(layouts):
+        return []
+    warnings: list[str] = []
+    label = lambda i: f"beat {i + 1} ({blocks[i][0][:60]})"
+    for i, (cue, words, has_overlay) in enumerate(blocks):
+        if i > 0 and words < MIN_SHOT_WORDS and not cue.startswith(("[VISUALIZATION:", "[B-ROLL:")):
+            warnings.append(f"{label(i)} has {words} spoken words (~{words / 2.3:.0f} s); shots should hold 8 s or more")
+        if cue == "[ON CAMERA]" and words > MAX_CAMERA_WORDS and not has_overlay:
+            warnings.append(
+                f"{label(i)} runs {words} words (~{words / 2.3:.0f} s) on camera with no overlay; "
+                "break it with a split, viz-bubble or overlay"
+            )
+        if 0 < i < len(blocks) - 1 and words < PING_PONG_WORDS and layouts[i - 1] == layouts[i + 1] != layouts[i]:
+            warnings.append(f"{label(i)} is a {words}-word {layouts[i]} between two {layouts[i - 1]} shots (ping-pong)")
+    vis = [(i, layouts[i]) for i, block in enumerate(blocks) if block[0].startswith("[VISUALIZATION:")]
+    for (_, first), (j, second) in zip(vis, vis[1:]):
+        if first == second:
+            warnings.append(f"{label(j)} repeats the previous visualization's layout {second}; vary it unless they're a series")
+    total = sum(block[1] for block in blocks)
+    extra = set(layouts) - {"camera", "screen-bubble"}
+    if total >= LONG_VIDEO_WORDS and len(extra) < 3:
+        warnings.append(
+            f"a ~{total / 2.3 / 60:.0f}-minute script uses only {len(extra)} layout(s) besides camera and "
+            "screen-bubble; use at least three"
+        )
+    return warnings
+
+
 def coverage_exception_names(script: str) -> set[str]:
     names: set[str] = set()
     for line in script.splitlines():
@@ -182,7 +244,7 @@ def tella_map_rows(section_body: str) -> list[list[str]]:
     return rows
 
 
-def validate_tella_maps(script: str, errors: list[str], map_path: Path) -> None:
+def validate_tella_maps(script: str, errors: list[str], map_path: Path, layouts: list[str] | None = None) -> None:
     map_text = read(map_path) if map_path.is_file() else script
     standalone = map_path.is_file()
     if standalone and TELLA_MAP_HEADING_RE.search(script):
@@ -225,9 +287,22 @@ def validate_tella_maps(script: str, errors: list[str], map_path: Path) -> None:
             )
         if actual != expected:
             errors.append(f"{label} Tella edit-map coverage order does not match production cues")
-        for row_number, row in enumerate(rows, start=1):
-            if len(row) != 5 or any(not cell for cell in row):
-                errors.append(f"{label} Tella edit-map row {row_number} must contain five non-empty cells")
+        for row_number, (row, coverage) in enumerate(zip(rows, actual), start=1):
+            if len(row) != 6 or any(not cell for cell in row):
+                errors.append(
+                    f"{label} Tella edit-map row {row_number} must contain six non-empty cells "
+                    "(Beat, Coverage, Layout, Start anchor, Hold through, Cut / handoff)"
+                )
+                continue
+            layout = row[2].strip("` ").lower()
+            allowed = LAYOUTS_BY_COVERAGE.get(coverage, set())
+            if layout not in allowed:
+                errors.append(
+                    f"{label} Tella edit-map row {row_number}: layout {row[2]!r} doesn't fit {coverage}; "
+                    f"use one of {', '.join(sorted(allowed))}"
+                )
+            if layouts is not None:
+                layouts.append(layout)
 
 
 def overlay_problems(kind: str, content: str) -> list[str]:
@@ -343,6 +418,7 @@ def main() -> int:
     args = parser.parse_args()
     package = args.package.resolve()
     errors: list[str] = []
+    warnings: list[str] = []
 
     if not package.is_dir():
         print(f"ERROR: package directory does not exist: {package}")
@@ -376,7 +452,9 @@ def main() -> int:
 
     if script_path:
         map_path = script_path.with_name(script_path.name.replace("production_script_", "tella_edit_map_", 1))
-        validate_tella_maps(script, errors, map_path)
+        layouts: list[str] = []
+        validate_tella_maps(script, errors, map_path, layouts)
+        warnings = pacing_warnings(script, layouts)
         validate_overlays(script, elgato, map_path, errors)
 
     if args.outline:
@@ -483,6 +561,8 @@ def main() -> int:
                 "or add a filename-specific 'Coverage exception:' to the production asset contract"
             )
 
+    for warning in warnings:
+        print(f"WARNING: {warning}")
     for error in errors:
         print(f"ERROR: {error}")
     if errors:
