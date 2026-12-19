@@ -426,6 +426,30 @@ def spoken_paragraphs(script: str) -> list[str]:
     return lines
 
 
+ACRONYM_RE = re.compile(r"\b[A-Z]{2,5}s?\b")
+PLAIN_ACRONYMS = {"AI", "OK", "TV", "PM", "AM", "US", "UK", "I"}
+QUOTE_RE = re.compile(r"[\"“]([^\"”]+)[\"”]")
+
+
+def spoken_voice_warnings(lines: list[str], total: int) -> list[str]:
+    """Checks from references/spoken-voice-guide.md: length, long lines, long quotes, acronyms."""
+    warnings: list[str] = []
+    if total > 1900:
+        warnings.append(f"length: {total} spoken words; aim for 1,200-1,900 (6-12 minutes). Cut whole beats, not sentences")
+    sentences = [s for line in lines for s in re.split(r"(?<=[.!?])\s+", line) if s]
+    long = [s for s in sentences if len(s.split()) > 22]
+    if long:
+        sample = "; ".join(f"\"{' '.join(s.split()[:8])}…\" ({len(s.split())} words)" for s in long[:3])
+        warnings.append(f"long lines: {len(long)} spoken sentences over 22 words; split them. First: {sample}")
+    quotes = [q for line in lines for q in QUOTE_RE.findall(line) if len(q.split()) > 12]
+    if quotes:
+        warnings.append(f"quotes: {len(quotes)} spoken quotes over 12 words; put them on screen and say the gist")
+    acronyms = sorted({a.rstrip("s") for line in lines for a in ACRONYM_RE.findall(line)} - PLAIN_ACRONYMS)
+    if acronyms:
+        warnings.append(f"jargon: acronyms {acronyms} are spoken; check each has plain words beside it the first time, or use the plain word")
+    return warnings
+
+
 def hook_and_cta_warnings(script: str, package: Path) -> list[str]:
     """Wording checks from story-structure-playbook sections 1, 10 and 12."""
     warnings: list[str] = []
@@ -449,6 +473,7 @@ def hook_and_cta_warnings(script: str, package: Path) -> list[str]:
             warnings.append(f"subscribe ask: {len(positions)} found (at {', '.join(str(p) + '%' for p in positions)}); keep exactly one")
         elif not 25 <= positions[0] <= 55:
             warnings.append(f"subscribe ask: at {positions[0]}% of the spoken script; move it to about 35-45%, right after the first payoff")
+        warnings.extend(spoken_voice_warnings(lines, total))
     metadata = sorted(package.glob("upload_metadata_v*.md"))
     if metadata:
         text = metadata[-1].read_text(encoding="utf-8")

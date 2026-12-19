@@ -85,9 +85,9 @@ Omit the visualization file contract when the production asset contract says `Vi
 
 ## Description
 
-[Two strong opening lines]
+[Two opening lines in the viewer's words: the everyday problem, then what they'll be able to do]
 
-[One concise paragraph explaining the project and outcome]
+[One short paragraph on what the video shows and the result, in plain words a non-developer follows; any acronym gets its plain meaning beside it]
 
 In this video:
 
@@ -114,7 +114,7 @@ Code / resources: [source-backed link]
 
 ## Suggested pinned comment
 
-[A natural comment that restates the lesson and asks one useful question]
+[A natural comment in Sam's spoken voice that restates the lesson and asks the viewer one useful question about their own work]
 
 ## Upload settings / checklist
 
