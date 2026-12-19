@@ -407,6 +407,62 @@ def validate_overlays(script: str, elgato: str, map_path: Path, errors: list[str
                 errors.append(f"{section[1]}: overlay row {row[0] if row else '?'} must contain five non-empty cells")
 
 
+
+SUBSCRIBE_RE = re.compile(r"\bsubscrib", re.I)
+HOOK_FILLER_RE = re.compile(r"\b(in this video|hey everyone|hi everyone|welcome back|today I want to)\b", re.I)
+
+
+def spoken_paragraphs(script: str) -> list[str]:
+    """Spoken lines of the script body, in order: no headings, cues, lists or contract."""
+    start = script.find("## Section")
+    end = script.find("## Production asset contract")
+    body = script[start if start >= 0 else 0 : end if end >= 0 else len(script)]
+    lines = []
+    for line in body.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", "[", "-", "|", ">", "`", "Coverage exception")):
+            continue
+        lines.append(line)
+    return lines
+
+
+def hook_and_cta_warnings(script: str, package: Path) -> list[str]:
+    """Wording checks from story-structure-playbook sections 1, 10 and 12."""
+    warnings: list[str] = []
+    lines = spoken_paragraphs(script)
+    words = [w for line in lines for w in line.split()]
+    total = len(words)
+    if total:
+        first_sentence = re.split(r"(?<=[.!?])\s", lines[0], maxsplit=1)[0]
+        if len(first_sentence.split()) > 15:
+            warnings.append(f"hook: the first spoken sentence has {len(first_sentence.split())} words; keep it under 15")
+        if HOOK_FILLER_RE.search(" ".join(words[:60])):
+            warnings.append("hook: filler ('in this video', 'welcome back'…) in the first 60 words; open on the result")
+        positions, seen = [], 0
+        for line in lines:
+            if SUBSCRIBE_RE.search(line):
+                positions.append(round(100 * (seen + len(line.split()) / 2) / total))
+            seen += len(line.split())
+        if not positions:
+            warnings.append("subscribe ask: none found; add one about 35-45% of the way in, after the first payoff")
+        elif len(positions) > 1:
+            warnings.append(f"subscribe ask: {len(positions)} found (at {', '.join(str(p) + '%' for p in positions)}); keep exactly one")
+        elif not 25 <= positions[0] <= 55:
+            warnings.append(f"subscribe ask: at {positions[0]}% of the spoken script; move it to about 35-45%, right after the first payoff")
+    metadata = sorted(package.glob("upload_metadata_v*.md"))
+    if metadata:
+        text = metadata[-1].read_text(encoding="utf-8")
+        match = re.search(r"^## Recommended title\s*\n+(.+)$", text, re.M)
+        if match:
+            title = match.group(1).strip().strip("`*\"").strip()
+            if len(title) > 60:
+                warnings.append(f"title: {len(title)} characters; keep it to 60 or fewer: {title}")
+            caps = [w for w in re.findall(r"[A-Za-z]{3,}", title) if w.isupper() and w not in {"API", "MCP", "CLI", "SEO", "PDF", "CSV", "AI"}]
+            if caps:
+                warnings.append(f"title: all-caps words {caps}; use title case")
+    return warnings
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path, help="Path to yt_production_package_vN")
@@ -455,6 +511,7 @@ def main() -> int:
         layouts: list[str] = []
         validate_tella_maps(script, errors, map_path, layouts)
         warnings = pacing_warnings(script, layouts)
+        warnings += hook_and_cta_warnings(script, package)
         validate_overlays(script, elgato, map_path, errors)
 
     if args.outline:

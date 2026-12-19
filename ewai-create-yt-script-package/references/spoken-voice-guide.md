@@ -116,4 +116,5 @@ Before handing over a script, check every spoken line:
 4. Is there an acronym or term with no plain words next to it? Add them or drop it.
 5. Does each numbered item have a "say you're a…" example and a plain "so what does that mean for you"?
 6. Is a quote longer than 12 words? Put it on screen and paraphrase.
-7. Does the opening show a result or an everyday moment, not a claim?
+7. Does the opening show a result or an everyday moment, not a claim? Is the first sentence under 15 words, with nothing ("in this video", the channel intro) before it?
+8. Is there exactly one subscribe ask, about a third of the way in, tied to what the viewer just got?

@@ -17,6 +17,13 @@ Build the opening from these four parts, in whichever order sounds natural:
 
 Then weave in the channel identity line from `script-voice.md` and move straight into item one. Aim for 60–90 spoken words before the first numbered item. Sam's kick-off can be a short natural transition ("Let's start with the one most people skip.") rather than a catchphrase.
 
+**Word the first ten seconds carefully.** Both reference channels have the result on screen within ten seconds ("This is my TV before. This is after."). So:
+
+- The first shot shows the result working, or the viewer's problem happening on screen. A post, a quote, an announcement or someone's claim is not a result: it can come second.
+- The first spoken sentence is under 15 words and is about the viewer or the thing on screen, not about Sam or the channel. Yes: "This is what Claude does with a six-word prompt." No: "So today I want to talk about prompting."
+- Nothing before the hook: no "in this video", no "hey everyone", no channel intro. The channel line comes after the promise.
+- The title, the thumbnail and the hook make the same promise. Say the title's promise out loud within the first 30 seconds, in the same plain words, so the viewer knows they clicked the right video.
+
 Write the hook last-pass: after the body is drafted, check that every promise in the hook is paid off in the body.
 
 ## 2. A numbered spine
@@ -76,8 +83,9 @@ One or two small self-aware asides per video, tied to the moment (a misheard wor
 
 ## 10. Calls to action
 
-- **One mid-video resource mention**, early in the body, the first time a prompt or setting is too long to say: "Don't try to write these down, every prompt is on the companion page linked below." Point to something that actually exists (description links, the video's page on the videos site, or a repo); otherwise omit it.
-- **Subscribe ask**: at most one, short, near the end, ideally tied to the value just delivered.
+- **Prompts and cheat sheets live off screen.** Never read a full prompt aloud or hold it on screen long enough to copy. Show the one line that matters (a split card or a quick screen beat) and put the full text behind **one** mention, early in the body, the first time a prompt or setting is too long to say: "Don't try to write these down. Every prompt is free on the page linked below." Point to something that actually exists (description links, the video's page on the videos site, or a repo); otherwise omit it, and never mention it twice.
+- **Subscribe ask: once, about 35–45% of the way in**, right after the first item has paid off, not at the end when most viewers have left. Tie it to what they just got, in one or two sentences, then go straight to the next item: "If that one saved you a few prompts, subscribing gets you the next one. Now, number three." No "smash that button", no begging, no second ask at the end.
+- **Share ask at the end (optional):** one line naming who it's for: "If you know someone who keeps fighting Claude over vague prompts, send them this." It replaces the end-of-video subscribe ask.
 - **Next-video handoff with a reason**: name the specific next video and why it follows ("if you want to build the skills we just talked about, this one walks through all three ways"). Mark it `[END SCREEN: <video title or placeholder>]` in the production script notes, not as a production cue.
 - Then Sam's standard sign-off from `script-voice.md`.
 
@@ -95,8 +103,18 @@ Prefer these honest, specific formats for title options:
 - **Experiment**: "I Built the Same App at Every Effort Level"
 - **Time-boxed promise**: "Give Me 10 Minutes and Your Claude Setup Will Be Twice as Useful" (only when the video actually delivers it in that time)
 - **Plain how-to with the result**: "How I Let Claude Edit My Videos (Full Setup)"
+- **New feature, explained** (news): "[Product] Just Got [Specific Change]. Here's How to Use It" or with a time box: "Claude Can Now Remember Your Projects (Set It Up in 5 Minutes)". Use only for a real, recent release.
 
-Keep the hook in the first 40 characters. Avoid all-caps words, fake urgency and claims the video doesn't prove.
+**How to word a title:**
+
+- Use the viewer's words, not Sam's. Name the product people search for (Claude, ChatGPT, Claude Code) and the outcome they want. Sam's own names for things ("mods", "Ask First", "the three camps") go in the video, not the title, unless viewers already know them.
+- One specific thing: a number, a time, a before/after, or a named result. "Better prompts" is vague; "Claude Asks 2 Questions Before It Starts" is specific.
+- A short second half in brackets or after a full stop can carry the payoff or the time box: "(Master It in 7 Minutes)", "(Full Setup)", "I Tested It."
+- 60 characters or fewer, with the hook in the first 40 so it survives on a phone.
+- The thumbnail text doesn't repeat the title. It adds the second half of the idea in 2–4 words ("Before / After", "3 of 3 right").
+- Title case, no all-caps words, no fake urgency ("before it's too late"), no "95% of people" style claims, nothing the video doesn't show.
+
+Before/after, from video 19: "Claude's Creator Says Prompting Doesn't Matter. I Tested It." is 60 characters and leads with someone else's claim. A result-first option: "Make Claude Ask Before It Guesses (3 of 3 Right)".
 
 ## The story spine block
 
@@ -114,6 +132,7 @@ At the top of `production_script_vN.md`, below the title and the Tella edit map 
 - Objection: [the viewer question] → Section N
 - Fine print: [limitations covered] → Section N, or "n/a"
 - Resource mention: [what and where it lives] or "none"
+- Subscribe ask: Section N, about [X]% in, after [the payoff it follows]
 - Next video: [title or placeholder]
 ```
 
