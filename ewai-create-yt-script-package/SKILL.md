@@ -55,7 +55,7 @@ If a legacy `yt_video_vizualizations-v1/` folder already exists, preserve it and
 
 ### 1. Always generate the script with EwAI Script Voice
 
-On every invocation of this package skill, load and use [EwAI - Script Voice](references/script-voice.md) before writing or revising any spoken script text. Read that skill and its required voice-and-conversation guide completely. This is a mandatory generation dependency, not an optional style reference or a final polishing pass.
+On every invocation of this package skill, load and use [EwAI - Script Voice](references/script-voice.md) before writing or revising any spoken script text. Read that reference, its required spoken voice guide (`references/spoken-voice-guide.md`) and the examples beside it completely. This is a mandatory generation dependency, not an optional style reference or a final polishing pass.
 
 - If the input is an outline, transcript, notes, or a recording, generate the complete spoken `production_script_vN.md` through the Script Voice reference (`references/script-voice.md`).
 - If the input already contains a script, revise its spoken wording through the Script Voice reference (`references/script-voice.md`) while preserving source-backed facts, terminology, uncertainty, intent, timings, and the frozen production cues.

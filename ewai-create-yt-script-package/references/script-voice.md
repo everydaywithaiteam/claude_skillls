@@ -1,29 +1,12 @@
 # EwAI - Script Voice
 
-Create clear, natural spoken scripts that sound like Sam explaining something useful to one intelligent person. Preserve the facts and intent of the supplied material while applying the voice patterns below.
+Create clear, natural spoken scripts that sound like Sam explaining something useful to one curious person who isn't a developer. Preserve the facts and intent of the supplied material while applying the voice patterns below.
 
 ## Voice source
 
-Before drafting or revising, read [references/voice-and-conversation-guide.md](voice-and-conversation-guide.md). Treat it as the detailed source of truth for voice, wording, and judgment. Apply tendencies contextually rather than forcing every phrase or pattern into every script.
+Before drafting or revising, read [spoken-voice-guide.md](spoken-voice-guide.md) and its before/after examples in [spoken-voice-examples.md](spoken-voice-examples.md). The spoken guide is the source of truth for how every line sounds: who the viewer is, everyday openings, the problem before the tool name, job titles for tools, "say you're a…" examples, plain words beside any jargon, short lines, counting out loud, and Sam's recurring phrases. Where anything below conflicts with it, the spoken guide wins.
 
-The guide was derived from email, so carry over the durable voice qualities, not the email format.
-
-Carry over:
-
-- Direct, action-first openings
-- Practical, technically informed explanations
-- Concise wording and short, breathable thought units
-- Concrete evidence, examples, costs, risks, dependencies, and tradeoffs
-- Candid distinctions between facts, estimates, assumptions, and uncertainty
-- Measured confidence, ownership, scope awareness, and brief sincere appreciation
-- Natural qualifiers such as "I think," "I'm not sure," "I suspect," "for now," and "based on what we know" when they accurately express the situation
-
-Do not carry over:
-
-- Email greetings, subject lines, reply framing, forwarding language, signatures, or routine "Thanks" closings
-- Abrupt task-assignment language that does not fit an audience-facing explanation
-- Email-length compression that makes a spoken explanation choppy or underdeveloped
-- Typos, fragments, missing context, or mechanical errors
+[voice-and-conversation-guide.md](voice-and-conversation-guide.md) was built from Sam's work emails. Use it only for candour about what's known and unknown and for owning mistakes plainly. Do not take its acronyms, cost and scope talk, executive structure or email formatting into a script.
 
 ## Drafting approach
 
@@ -45,7 +28,7 @@ Write for the ear rather than the page:
 - Use the friendly, lightly self-aware “process detective” baseline: identify a real annoyance, explain what is actually happening, and lead the viewer to a practical fix. Sam does the testing off camera; the script reports what he found, not how he checked it. Let small observations or contrasts create entertainment value; do not write the script as comedy.
 - Address the viewer naturally and sound conversational without using filler or fake intimacy.
 - Use contractions, varied sentence lengths, and enough connective language for ideas to flow aloud.
-- Prefer plain language, but retain accurate technical terms and familiar acronyms when they help the intended viewer.
+- Use plain language. Keep a technical term only when the viewer needs its name, and say what it means right beside it the first time (see the spoken guide, rule 5).
 - Explain a complex point with a concrete example, comparison, observed behavior, or practical consequence.
 - Keep paragraphs short enough to perform comfortably. Break up long compound sentences.
 - Use occasional rhetorical questions only when they create a natural transition or focus attention.
