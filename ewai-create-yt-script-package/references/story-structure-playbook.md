@@ -2,13 +2,15 @@
 
 Structure patterns for long-form Everyday With AI scripts. They were studied from a high-performing AI-tools channel (December 2026 review of ~20 recent uploads) and adapted to Sam's voice. The voice guide still decides *how a line sounds*; this playbook decides *how the video is built*. Use the patterns the material supports and skip the rest. Never force a count, a metaphor or a tease that the source does not back.
 
+**Show the result, never the test.** Viewers came for what the thing does and what to do about it, not for how Sam checked it. Off camera, Sam still tests everything; on camera, the video shows only the outcome. Do not film or narrate test setups, fairness rules ("same project, fresh session, same model"), scoring rubrics, run-by-run readouts, re-runs, or checks of Claude's output. When a result came from a test, say how it was produced in one sentence at most ("I ran each prompt three ways") and go straight to what happened. The method can live in the description or on the companion page.
+
 Do not copy the reference channel's hype register. No ALL-CAPS titles, "holy smokes", "this changes everything", "killed 1,000 startups" or invented stakes. Sam's version of every pattern below is calmer, more specific and more honest.
 
 ## 1. The hook: proof, problem, promise, count (first ~20 seconds)
 
 Build the opening from these four parts, in whichever order sounds natural:
 
-1. **Proof or result first.** Open on something the viewer can see or check: the finished result, a number, a before/after, "everything you're looking at was made by…". If the footage cannot show it yet, use the sharpest true statement of the problem instead.
+1. **Result first.** Open on something the viewer can see: the finished result, a number, a before/after, "everything you're looking at was made by…". If the footage cannot show it yet, use the sharpest true statement of the problem instead.
 2. **The real problem, framed as a pattern the viewer recognises.** "Most people do X, and that's why Y keeps happening." Keep it specific and fair; don't insult the viewer.
 3. **A concrete promise.** What the viewer will be able to do by the end, stated as an outcome, not a topic. "By the end you'll have…", "I'll show you exactly how to set up each one."
 4. **The count.** When the body is a list, say the number in the hook ("five levels", "seven settings", "three ways"). It tells the viewer how long the ride is and gives the edit a spine.
@@ -24,7 +26,7 @@ Prefer a numbered body when the material is a set of steps, levels, tools, setti
 - **Signpost every item out loud** with its number and name: "Level two: writing a good order." "Setting number four, and this is the one almost nobody checks." The edit uses these lines for chapters, and each one gets a `[OVERLAY: OVnn topic — NN / Title / total]` line (see SKILL.md, "Plan on-camera overlays").
 - **Order by escalation.** Easiest/most common first, most powerful or surprising last. Say so when it helps ("each level builds on the last").
 - **Keep items balanced.** Roughly 60–120 seconds each for a 10–14 minute video. An item that needs more is probably two items.
-- Experiments and comparisons are numbered spines too ("I built the same app at all six effort levels"): same setup, same rubric, scored on screen, verdict at the end.
+- Experiments and comparisons are numbered spines too ("I built the same app at all six effort levels"): one sentence of setup, then each item's result on screen, verdict at the end. Do not give the setup, the scoring rules or the fairness controls their own section.
 
 ## 3. One anchor analogy, carried the whole way
 
@@ -43,7 +45,7 @@ Inside each numbered item, use this order unless the material reads better anoth
 2. **The familiar pain**: one or two sentences the viewer has lived. "You ask a simple question and it takes two minutes to answer."
 3. **What's actually going on**, in plain English, ideally through the anchor analogy.
 4. **What to do**: the exact click path, setting or prompt, spoken verbatim when it's short. Long prompts go to the companion page, not the teleprompter.
-5. **Proof**: the result, a number, a source, or the visible state change on screen.
+5. **Result**: the finished thing, a number, a before/after, or the visible change on screen. Show what it produced, not the steps Sam took to check it.
 6. **Bridge**: end on the problem the *next* item solves. "That fixes the effort. But even on low you might be paying for the wrong model." This bridge is the main retention device; every item except the last gets one.
 
 ## 5. Open loops and payoffs
@@ -54,10 +56,10 @@ Inside each numbered item, use this order unless the material reads better anoth
 
 ## 6. Receipts: quote the source, show the number
 
-Sam's credibility comes from specifics. Plan "receipt" moments on purpose:
+Sam's credibility comes from specifics, delivered fast. Plan one to three "receipt" moments per video, each a few seconds long:
 
 - **Quote the primary source** when a claim comes from docs, a talk, a changelog or a named person: "Anthropic's own docs say…, and I'm quoting here…". Pair each spoken quote with a source cue (B-roll of the real page, or a source card once the overlay system is approved) and keep the quote word-for-word.
-- **Show the cost/time/size**: tokens, dollars, minutes, error counts, before → after. Exact numbers from the source only; mark estimates as estimates.
+- **Show the cost/time/size**: tokens, dollars, minutes, before → after, as one number on screen. Exact numbers from the source only; mark estimates as estimates. A number from Sam's own test is shown as the result, without walking through the runs behind it.
 - **Myth vs current guidance**: "A lot of tutorials still say X. The current guidance is Y." Only when Y is sourced. This is a strong visual beat (strike through the old rule).
 
 ## 7. Voice the viewer's objection
@@ -66,7 +68,7 @@ Once per video, where it fits, ask the question a skeptical viewer would ask and
 
 ## 8. The fine print beat
 
-When covering a launch, tool or technique, include a short, honest **"what the announcement doesn't mention"** beat: usually two or three limitations, each with its practical impact. This is on-brand for Sam and builds trust; keep it before the takeaway, not as an afterthought.
+When covering a launch, tool or technique, include a short, honest **"what the announcement doesn't mention"** beat: two or three limitations of the tool that affect the viewer (plan, platform, cost, a missing feature), each with its practical impact, in 15 seconds or less. Keep it before the takeaway. It is about the tool, not about Sam's method: no "this is only nine runs, not a study" caveats. Skip the beat when there is nothing the viewer needs to know.
 
 ## 9. Light, specific humor
 
@@ -103,7 +105,7 @@ At the top of `production_script_vN.md`, below the title and the Tella edit map 
 ```markdown
 ### Story spine
 
-- Hook type: [proof-first | problem-first | experiment]
+- Hook type: [result-first | problem-first | experiment]
 - Promise: [one sentence outcome]
 - Count: [N items, or "not a list"]
 - Anchor analogy: [analogy] → [item 1 = …, item 2 = …, …] or "none"

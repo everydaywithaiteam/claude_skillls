@@ -42,7 +42,7 @@ Use only the structure the material needs. A typical script may move from hook t
 
 Write for the ear rather than the page:
 
-- Use the friendly, lightly self-aware “process detective” baseline: identify a real annoyance, test what is actually happening, and lead the viewer to a practical fix. Let small observations or contrasts create entertainment value; do not write the script as comedy.
+- Use the friendly, lightly self-aware “process detective” baseline: identify a real annoyance, explain what is actually happening, and lead the viewer to a practical fix. Sam does the testing off camera; the script reports what he found, not how he checked it. Let small observations or contrasts create entertainment value; do not write the script as comedy.
 - Address the viewer naturally and sound conversational without using filler or fake intimacy.
 - Use contractions, varied sentence lengths, and enough connective language for ideas to flow aloud.
 - Prefer plain language, but retain accurate technical terms and familiar acronyms when they help the intended viewer.

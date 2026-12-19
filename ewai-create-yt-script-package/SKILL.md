@@ -173,17 +173,21 @@ Freeze this annotated script before producing downstream files. Its spoken wordi
 
 ### 4. Choose the video hook
 
-Select the clearest truthful hook from the source material and build the first ~20 seconds per section 1 of the story-structure playbook: open on proof or the sharpest true problem, frame the problem as a pattern the viewer recognises, state a concrete outcome promise, and say the item count when the body is a list. Check after drafting that every promise in the hook is paid off in the body. For technical build logs, favor one of these angles:
+Select the clearest truthful hook from the source material and build the first ~20 seconds per section 1 of the story-structure playbook: open on the result or the sharpest true problem, frame the problem as a pattern the viewer recognises, state a concrete outcome promise, and say the item count when the body is a list. Check after drafting that every promise in the hook is paid off in the body. For technical build logs, favor one of these angles:
 
 1. Problem → solution: a real obstacle the build had to overcome, such as a broken API or a failed approach that led to a better solution.
 2. Measurable payoff: time, size, accuracy, cost, or steps saved.
 3. Automation outcome: a link or input goes in and the unattended pipeline handles the rest.
 
-If the main story is a software capability, use the data or example to motivate one task and prove the result. Keep the build, change and visible verification central. For crowded topics, prefer a specific, testable outcome viewers can see, such as changing an app after installing it. Preserve the baseline, make the change, and show the same surface afterward. Use a success title only when the footage supports it.
+If the main story is a software capability, use the data or example to motivate one task and show the result. Keep what was built and what it does for the viewer central. For crowded topics, prefer a specific outcome viewers can see, such as changing an app after installing it: show the before, make the change, and show the same surface afterward. Use a success title only when the footage supports it.
 
-Follow the requested runtime. When extending a software demo toward roughly 12 minutes, budget for both spoken copy and real on-screen actions. Spend that time showing the capability in use, a meaningful before-and-after comparison, or a visible result that proves the hook. Trim generation waits and avoid padding with data analysis or tangential product tours.
+Follow the requested runtime. When extending a software demo toward roughly 12 minutes, budget for both spoken copy and real on-screen actions. Spend that time showing the capability in use, a meaningful before-and-after comparison, or a visible result that pays off the hook. Trim generation waits and avoid padding with data analysis, test procedures or tangential product tours.
 
-Keep routine QA off camera by default. Run bad-input, error-message, recovery, and regression checks during preflight where relevant. For example, rehearse importing a malformed snapshot privately and film the valid import and the channel switch. Show a failure or recovery only when there is a specific, visible moment that directly serves the hook or teaches a concrete fix viewers can use. State that takeaway before reserving the shot, then show the shortest sequence that delivers it. Omit staged failures used only to prove error handling or fill time.
+Keep all testing and verification off camera. The audience wants the result and what to do with it, not how Sam checked Claude's work. Do the checks during preflight: bad-input, error-message, recovery and regression checks, re-runs, comparisons of Claude's output against a source, and any scored test. On camera, show only the outcome. For example, rehearse importing a malformed snapshot privately and film the valid import and the channel switch.
+
+- Do not write sections, beats or screen recordings whose job is to set up a test, explain fairness controls or a scoring rubric, read out individual runs, re-run something, or check Claude's output for errors. When a result came from a test, say how it was produced in one sentence at most and show the result (a scorecard visualization or one stat is fine).
+- Do not add "I double-checked…", "let's verify…", "to be fair…" or "this is only N runs, not a study" lines. Put the method and its caveats in the description or on the companion page when they matter.
+- Show a failure or recovery only when it teaches the viewer a concrete fix they will need. State that takeaway before reserving the shot, then show the shortest sequence that delivers it. Omit staged failures used only to prove error handling or fill time.
 
 Create three thumbnail concepts around different hooks. Recommend one primary option and identify the strongest A/B alternative.
 
@@ -390,7 +394,7 @@ Verify that a standard iteration selected v1 and that a new version was selected
 
 Also validate that the two stable sibling folders and the selected production-package folder exist in the video-project root, no `fcp_export_normalized_audio/` folder was created by this skill, no empty visualization-version folder was pre-created, and no pre-existing contents were overwritten during initialization.
 
-Review the production script, Elgato script, recording notes, automated capture handoff, and Tella edit map for routine QA that slipped into the filmed sequence. Keep applicable checks in preflight and verify that each filmed failure or recovery has a specific visible payoff tied to the viewer takeaway.
+Review the production script, Elgato script, recording notes, automated capture handoff, and Tella edit map for testing or verification that slipped into the filmed sequence: test setup, fairness or scoring explanations, run-by-run readouts, re-runs, output checks, and method caveats. Cut them or reduce them to one sentence before a result, and keep the checks themselves in preflight. Verify that each filmed failure or recovery teaches a concrete fix the viewer will need.
 
 Validate the frozen production map across files before delivery:
 
