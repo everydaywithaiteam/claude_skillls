@@ -30,11 +30,11 @@ Each layout has a name the edit map uses. Sam sits on the right by default, as i
 | Layout | What the viewer sees | Use it for | Coverage it can carry |
 | --- | --- | --- | --- |
 | `camera` | Sam full frame | Hook delivery, opinions, stories, section turns, the call to action | On camera |
-| `screen-bubble` | The screen fills the frame, Sam in a portrait bubble bottom right | Default for every screen recording and B-roll | Screen recording, B-roll |
+| `screen-bubble` | The screen large on the left (75% wide), Sam in a framed card bottom right | Default for every screen recording and B-roll | Screen recording, B-roll |
 | `screen-full` | The screen fills the frame, no Sam | Dense screens where the bubble would hide what matters (wide spreadsheets, terminal output in the bottom right) | Screen recording, B-roll |
 | `viz-full` | The visualization fills the frame, no Sam | Dense visuals the narration walks through: flows of 3+ steps, two-panel comparisons, recaps, source receipts, numbered reveals | Visualization |
-| `viz-bubble` | The visualization fills the frame, Sam in a portrait bubble bottom right | A medium visual Sam keeps talking over for more than about 20 seconds, or one he gives a personal take on | Visualization |
-| `split-right` | Visual framed on the left, Sam framed on the right | A simple fact next to Sam while he talks to camera: one stat, a before → after number, 2–3 short items, one quote. Also a small finished result (a file, a chat answer) Sam reacts to | Visualization, Screen recording, B-roll |
+| `viz-bubble` | The visualization large on the left (75% wide), Sam in a framed card bottom right | A medium visual Sam keeps talking over for more than about 20 seconds, or one he gives a personal take on | Visualization |
+| `split-right` | Visual framed on the left (about 58% wide), Sam in a tall framed card on the right | A simple fact next to Sam while he talks to camera: one stat, a before → after number, 2–3 short items, one quote. Also a small finished result (a file, a chat answer) Sam reacts to | Visualization, Screen recording, B-roll |
 | `split-left` | Mirror of `split-right`, Sam on the left | Variety: at most once per section, never for two splits in a row | Visualization, Screen recording, B-roll |
 | `split-half` | Edge-to-edge 50/50: visual on the left half, Sam on the right half | Tall, narrow things: a 3–5 line checklist, a short prompt, one big number, a phone-shaped result | Visualization only |
 
@@ -63,28 +63,33 @@ Overlays (topic, card, stat, pop) go on `camera` shots only. A split or bubble l
 
 ### Visualizations (`ewai-create-yt-visualizations`)
 
-Every visualization stays a 1920×1080 file rendered at 4K. What changes is where the content may go:
+Every visualization stays a 1920×1080 file rendered at 4K. What changes is how big it is shown and what part of it is visible:
 
-| Layout | Content area | Density |
+| Layout | How it is shown | Content area and density |
 | --- | --- | --- |
-| `viz-full` | The whole canvas, as today | House limits (fewer than 125 visible words) |
-| `viz-bubble` | Keep the bottom-right corner clear, from x 1360 and y 560 to the edge. Sam's bubble covers it, and the corner logo with it | House limits |
-| `split-right`, `split-left` | The whole canvas, but Tella shrinks it to about 60% | At most 3 main elements and about 60 visible words, card text 28px or larger, headline 6 words or fewer |
-| `split-half` | Only the centre column, x 480–1440 with at least 48px inside it. Tella crops everything else, the corner logo included | One vertical stack, about 40 visible words, headline 5 words or fewer |
+| `viz-full` | Full frame | The whole canvas, house limits (fewer than 125 visible words) |
+| `viz-bubble` | Whole, at 75% size | The whole canvas, house limits |
+| `split-right`, `split-left` | Whole, at about 58% size | The whole canvas. At most 3 main elements and about 60 visible words, headline 6 words or fewer, card titles 28px or larger |
+| `split-half` | Cropped to its centre column, x 480–1440 (measured on video 19's test) | Only that column, with 48px inside it. One vertical stack, about 40 visible words, headline 5 words or fewer. The corner logo is cropped off |
 
 ### Tella (`ewai-edit-video`)
 
-All layouts use `transitionStyle: hardCut`. Visualizations that sit in a layout with Sam go in as layout media (`media {type: video, sourceId, muted: true}`), not as a full-frame overlay.
+Tested on 2026-12-19 on a copy of video 19 ("LAYOUT TEST – v19 first 4 min"). Sam records long-form in OBS, so in Tella his camera is the clip's own uploaded footage (`layoutSceneType: basicSubject`), not a separate camera track. Tella's own camera layouts (`camera-bubble`, `side-by-side` with the visual in the screen slot) then show the visual with **no Sam at all**, and `cameraStyle` is refused. Build the layouts like this instead. All use `transitionStyle: hardCut`; the 3840×2160 footage is cropped to a portrait card with `crop {left: 1104, right: 1104}` (keeps Sam, who sits centre frame).
 
-| Layout | Tella layout |
+| Layout | How to build it on an OBS clip |
 | --- | --- |
-| `camera` | `{kind: camera-only, style: fullscreen, punchIn: true}` |
-| `screen-bubble` | `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}`, `cameraStyle: portrait` (the base layout) |
-| `screen-full` | `{kind: screen-only, style: fullscreen}` |
-| `viz-full` | Full-frame `add_media_overlay` (1920×1080 at 0,0, `depth: front`), as before |
-| `viz-bubble` | Same as `screen-bubble`, with the visualization as layout media |
-| `split-right` | `{kind: side-by-side, style: regular, position: right}` with the visual as layout media |
-| `split-left` | `{kind: side-by-side, style: regular, position: left}` with the visual as layout media |
-| `split-half` | `{kind: side-by-side, style: even, position: right}` with the visual as layout media |
+| `camera` | `{kind: fullscreen, style: stretch}`, the base (a 1.15× punch-in) |
+| `screen-full` | `add_layout` `{kind: fullscreen, screenFit: cover}` with the recording as `media {type: video, sourceId, startTimeMs: <in-point>, muted: true}` |
+| `viz-full` | Full-frame `add_media_overlay` (1920×1080 at 0,0, `depth: front`) |
+| `split-right` | `add_layout` `{kind: custom, subject: {point: {x: 740, y: 90}, dimensions: {width: 1600, height: 900}, corners: regular}}` with the crop above (Sam's card lands at x 1200–1880, y 90–990), plus the visual as `add_media_overlay` at `point {xPct: 2.083, yPct: 20.83}`, `dimensions {width: 1120, height: 630}`, `depth: front` |
+| `split-left` | The same with the subject at `point {x: -420, y: 90}` (card at x 40–720) and the overlay at `xPct: 39.583` |
+| `viz-bubble`, `screen-bubble` | `add_layout` `{kind: custom, subject: {point: {x: 1271, y: 530}, dimensions: {width: 853, height: 480}, corners: regular}}` with the crop above (card at x 1520–1883, y 530–1010), plus the visual or screen as `add_media_overlay` at `point {xPct: 2.083, yPct: 3.7}`, `dimensions {width: 1440, height: 810}`, `depth: front` |
+| `split-half` | `add_layout` `{kind: side-by-side, style: even, position: left}` with the visual as `media {type: video, sourceId, muted: true, slot: camera}` (only the camera slot: the visual on the left half, Sam's footage centre-cropped on the right half) |
 
-The first time a video uses a split, check one frame (`get_clip_frame`) to confirm that `position` puts Sam on the intended side, and flip it if not. Record the result here.
+- Custom layouts don't go through `apply_video_edits`: add each with `add_layout`. A custom subject's `dimensions` are refitted to 16:9 around their centre, which is why the boxes above are given as 16:9 sizes; the crop then narrows them.
+- A media overlay has no in-point. `screen-bubble` and the screen splits therefore need a clip whose useful part starts at 0, which Claude-recorded clips do (they're paced to the beat). For a source that needs an in-point, use `screen-full`.
+- Remove any zoom on a range that becomes a custom layout: a zoom there zooms Sam's card. Screens shown in an overlay can't be zoomed, so use `screen-bubble` only for screens readable at 75%.
+- Tella flips the sections after a new layout back to `spring`; set them to `hardCut` again.
+- No round badge on these layouts (the viz clip carries its own corner logo).
+
+**Tella-recorded clips** (`layoutSceneType: combi`, a screen plus a separate camera) can use Tella's own layouts: `camera-bubble` (bottom-right, M, portrait) for `screen-bubble` and `viz-bubble`, and `side-by-side` `regular` with the visual in the screen slot for splits. These weren't re-tested on 2026-12-19; check one frame the first time.
