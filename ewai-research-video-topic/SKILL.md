@@ -5,7 +5,7 @@ description: Step 0 of an Everyday With AI video, before ewai-create-yt-script-p
 
 # EwAI - Research Video Topic
 
-Produce one controlling Markdown outline in the video project. Lead with a claim or question specific enough to test on camera. Give the viewer a reason to watch beyond the release announcement.
+Produce one controlling Markdown outline in the video project. Lead with a specific claim or question and a result the viewer can see on camera. Give the viewer a reason to watch beyond the release announcement.
 
 ## Where this fits
 
@@ -37,9 +37,9 @@ The outline this skill writes is the controlling outline that `/ewai-create-yt-s
 ## 3. Select an angle and write the hook
 
 - Compare two to four distinct angles where the evidence supports them. For each, identify the viewer, their payoff, the closest competing treatment, the footage that would prove the angle, and the main risk. Rewording a title does not create a distinct angle.
-- Prefer the idea with a clear viewer payoff, a meaningful difference from the closest coverage, and a test Sam can film. If the best idea overlaps with existing coverage, narrow it to a different audience, workflow, constraint, comparison, or result worth showing. State the real difference.
-- Express the choice as one sentence that includes **the concrete starting point, what changes or gets tested, and the visible consequence**. Draft a spoken hook and a working title that promise the same result. A release or product name can establish context. Give the title a specific action, result, or question.
-- Build the outline around the proof. Establish a baseline, perform the change or test, and show the outcome under comparable conditions. Use the real interface or data when it supports the claim. Put enough proof near the opening to earn attention. Use setup, a meaningful check, or an exception to extend the runtime when useful.
+- Prefer the idea with a clear viewer payoff, a meaningful difference from the closest coverage, and a result Sam can film. If the best idea overlaps with existing coverage, narrow it to a different audience, workflow, constraint, comparison, or result worth showing. State the real difference.
+- Express the choice as one sentence that includes **the concrete starting point, what changes, and the visible consequence**. Draft a spoken hook and a working title that promise the same result. A release or product name can establish context. Give the title a specific action, result, or question.
+- Build the outline around the result. Show the before, make the change, and show the outcome. Use the real interface or data when it supports the claim. Put a visible result near the opening to earn attention. Any test Sam runs to confirm the result happens in preflight: the outline's filmed beats show what came out, not the test setup, scoring, re-runs or checks of Claude's output. Extend the runtime with more use cases or a useful exception, not with verification.
 - Match the claim to the evidence. Use a question or test title while the result is unknown. Record the precise preflight and give alternate wording or an alternate beat if the result differs. Respect capture constraints. An outline should identify repeatable demo milestones and any native-app or permission checks without promising unverified automation.
 
 ## 4. Write, challenge, and revise the outline
