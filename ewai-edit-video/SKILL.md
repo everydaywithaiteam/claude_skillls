@@ -204,9 +204,12 @@ Video-level settings (`update_video`):
 
 Per talking-head clip: `update_clip` with `keepCameraFaceCentered: true`. Otherwise the narrow vertical face cam crops Sam out when he leans.
 
-Build each beat's **Layout** from the edit map:
+Build each beat's **Layout** from the edit map. First check each talking-head clip's `layoutSceneType` (`get_timeline` with `include: [layouts]`):
 
-| Layout | Treatment |
+- **`basicSubject`** (Sam's OBS recordings, the usual case since video 19): the camera is the clip's own footage. Tella's camera layouts show no Sam on these clips. Use the tested recipes in the Tella table of `ewai-create-yt-script-package/references/shot-layouts.md`: a `custom` layout that crops Sam to a card, plus the visual or screen as a media overlay beside it, and `side-by-side` `even` with the visual in the `camera` slot for `split-half`.
+- **`combi`** (recorded in Tella, screen plus camera): use the table below.
+
+| Layout | Treatment on a `combi` clip |
 |---|---|
 | **Base** | `update_layout` on `base`: `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}` + `cameraStyle: portrait`. Screen fills the frame (with a ~5% padded border); Sam's face is a vertical box lower right. |
 | `camera` | Time-ranged `add_layout` `{kind: camera-only, style: fullscreen, punchIn: true}` (the punch-in trims excess headroom), `transitionStyle: hardCut`. |
@@ -215,7 +218,7 @@ Build each beat's **Layout** from the edit map:
 | `split-right` / `split-left` (screen) | Time-ranged `add_layout` `{kind: side-by-side, style: regular, position: right \| left}`. The screen is scaled to fit beside Sam; B-roll adds its `media`. |
 | `viz-full`, `viz-bubble`, `split-*` (visualization) | See step 5. |
 
-Splits are new to the channel. The first time a video uses one, check a 960px `get_clip_frame` inside the range: Sam should be on the side the layout names, framed without his head cut off, and the visual readable. If `position` puts him on the wrong side, flip it for every split in the video, and write the working value into the Tella table at the end of `shot-layouts.md` so later edits get it right.
+Check a 960px `get_clip_frame` inside the first range of each layout a video uses: Sam on the side the layout names, his head not cut off, and the visual readable. If a recipe needs changing, update the Tella table in `shot-layouts.md` so later edits get it right.
 
 - Every time-ranged layout uses `transitionStyle: hardCut`.
 - Add all layouts, viz overlays and badges in one `apply_video_edits` batch.
@@ -246,9 +249,8 @@ If the build fails or the visual needs a decision the script and visualization b
 **Visualization beats** are built according to their layout:
 
 - `viz-full`: the full-frame overlay below.
-- `viz-bubble`: `add_layout` for the beat range with `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}`, `cameraStyle: portrait`, `media {type: video, sourceId: <viz>, muted: true}`, `transitionStyle: hardCut`. The visualization fills the screen slot and Sam stays in the corner, as with B-roll.
-- `split-right` / `split-left`: `add_layout` with `{kind: side-by-side, style: regular, position: right | left}` and the same `media`.
-- `split-half`: `add_layout` with `{kind: side-by-side, style: even, position: right}` and the same `media`. Tella crops the visual to its centre column, which is how `ewai-create-yt-visualizations` builds `split-half` visuals. Check one frame: a visual whose text runs past the crop was built for another layout, so use `split-right` for that beat and say so in the report.
+- `viz-bubble`, `split-right`, `split-left`, `split-half`: on a `basicSubject` clip, the recipes in the Tella table of `shot-layouts.md`. On a `combi` clip: `viz-bubble` is `add_layout` `{kind: camera-bubble, position: bottom-right, size: M, shape: portrait}`, `cameraStyle: portrait`, `media {type: video, sourceId: <viz>, muted: true}`; splits are `{kind: side-by-side, style: regular | even, position: right | left}` with the same `media`.
+- `split-half` crops the visual to its centre column (x 480–1440), which is how `ewai-create-yt-visualizations` builds `split-half` visuals. A visual whose text runs past the crop was built for another layout: use `split-right` for that beat and say so in the report.
 
 Viz clips are 40 s, so a layout's media never runs out. The legacy hold-the-last-frame workaround below only applies to full-frame overlays.
 
@@ -374,7 +376,7 @@ The brand mark is the round Everyday With AI badge that `ewai-create-yt-visualiz
 | On camera | Round badge image overlay in the identical spot, for exactly the beat range. |
 | Screen recording / B-roll (face cam in corner) | **No logo.** It would sit on top of the face cam. |
 | `screen-full` | No logo. |
-| `viz-bubble`, splits | No logo: the bubble covers the viz clip's own corner badge, or Tella crops it, and an extra badge would sit on Sam or clutter a split. |
+| `viz-bubble`, `screen-bubble`, splits | No logo: the viz clip carries its own corner logo, and an extra badge would clutter the layout. |
 | Anywhere | Never the square logo. |
 
 **Square-logo check:** Tella's workspace branding logo shows on the share page or export. It doesn't appear in `get_clip_frame` renders, and the API can't change it. If Sam sees a square logo, it's that setting: tell him to turn it off in Tella's workspace branding settings. Don't try to cover it.
@@ -428,7 +430,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
   - on camera: punch-in, badge present bottom-right;
   - each overlay: a frame ~600 ms after its start (fully in, not over Sam's face, nothing clipped) and that no more than two are up at once;
   - screen / B-roll: portrait face cam lower right with face centered, no logo, zoom framed on the relevant region;
-  - viz: round badge only (`viz-full`); `viz-bubble` with Sam in the corner over the cleared area; each split with Sam on the named side and the visual readable;
+  - viz: round badge only (`viz-full`); `viz-bubble` and each split with Sam's card on the named side, his face in frame, and the visual readable;
   - each viz animation→hold seam (if the hold workaround was used);
   - each Claude-recorded beat: `list_sound_effects` matches the generated ops, and a frame at a click's time shows the reaction (dialog open, row selected).
 - `get_storyboard` across the whole video, and the final duration via `get_timeline`.
