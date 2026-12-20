@@ -164,6 +164,17 @@ I built a tool to check the audio on my videos.
 I wanted to see why my exported videos sounded quiet.
 ```
 
+### Put the script straight into Elgato Studio
+
+Don't make Sam copy the `.txt` into Elgato Studio: a paste loses the gaps between Shorts, and he has to add them back by hand. Elgato Studio keeps its scripts as Markdown files in `~/Documents/Elgato Studio/Scripts/` and shows any new file there in its Scripts library at once. After validation passes, write the same scripts into that folder as a new `.md` file:
+
+- One script per paragraph, in order, with a `---` line between consecutive scripts (`script\n\n---\n\nscript`), ending with one LF. Elgato shows `---` as a divider line, which Voice Sync skips because it has no words.
+- Name it the way Sam names his scripts: `vNN shorts.md` for a long-form video (e.g. `v19 shorts.md`), or a few words for a standalone batch (e.g. `atomic habits shorts.md`). For a later package version, add it: `v19 shorts v2.md`.
+- Never overwrite a file that's already there, since it may hold Sam's own edits. If the name is taken, add the next free ` v2`, ` v3`.
+- If the folder doesn't exist, skip this step and say so.
+
+Keep the `.txt` in `yt_shorts/` as well: `ewai-edit-video` reads it to correct captions.
+
 ## Validate before delivery
 
 Run the bundled validator.
@@ -179,4 +190,4 @@ Set `--expected-count` to the requested number of Shorts. Fix every reported err
 
 Review each Short in isolation, hiding the main video and the other scripts. For a build Short, confirm that a new viewer can identify the problem, what Sam built, the basic workflow, and the useful output or benefit. For a book or creator Short, confirm the idea, the spoken credit right after the hook, the credit in the description, and that nothing is presented as Sam's own experience unless he said so. When source code is published, confirm a spoken availability mention and the exact repository URL in that Short’s description. Rewrite anything that requires the main video to make sense. The format validator does not replace this editorial check.
 
-Return the two absolute saved paths and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the spoken-only Voice Sync formatting with two blank lines between scripts. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`.
+Return the two absolute saved paths, the name of the script now in Elgato Studio's Scripts library, and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the spoken-only Voice Sync formatting with two blank lines between scripts. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`.
