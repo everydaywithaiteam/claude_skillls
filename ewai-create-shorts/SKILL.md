@@ -21,7 +21,7 @@ Run the bundled validator by absolute path: `python3 -I ~/.claude/skills/ewai-cr
 Before drafting:
 
 1. Read [EwAI - Script Voice](../ewai-create-yt-script-package/references/script-voice.md) (`~/.claude/skills/ewai-create-yt-script-package/references/script-voice.md`) and the spoken voice guide it requires, `spoken-voice-guide.md` with its examples in `spoken-voice-examples.md`, in the same folder. Apply that voice to every spoken script, title and description. These are shared with the long-form skill on purpose: don't copy them here.
-2. From [story-structure-playbook.md](../ewai-create-yt-script-package/references/story-structure-playbook.md) in the same folder, use only the hook and receipt patterns. A Short has no numbered spine, open loop or bridges.
+2. From [story-structure-playbook.md](../ewai-create-yt-script-package/references/story-structure-playbook.md) in the same folder, use only the hook and receipt patterns, plus "Show the result, never the test" at the top. A Short has no numbered spine, open loop, bridges, channel intro or subscribe ask, and the hook's long-form timings (10 seconds to the result, 30 seconds to say the title's promise) are replaced by **The first two seconds** below.
 3. In package mode, also read [references/upstream-package.md](references/upstream-package.md) for the package's files.
 
 If the voice references can't be read, stop and tell Sam. Do not silently substitute a generic voice.
@@ -57,13 +57,26 @@ Each Short must:
 - stand alone for a viewer who has not seen the long-form video;
 - prioritize a complete, source-backed explanation over variety; allow similar angles and repeated core context across Shorts;
 - work as a direct-to-camera talking-head video with no screen sharing, visual cues, or stage directions unless requested;
-- open with the useful point, problem, correction, or practical takeaway;
+- open with the useful point, problem, correction, or practical takeaway (see **The first two seconds**);
+- show the result, never the test (see **No test content**);
 - stay simple and conversational, normally about 35 to 50 seconds;
 - preserve product names, technical terms, facts, limitations, and uncertainty from the source;
 - avoid invented results, experiences, statistics, links, or features;
 - end cleanly without forcing a call to action into every Short.
 
 For build and automation videos, center every Short on what Sam built. Follow the structure below by default. For other topics (books, ideas, experiences), use the strongest source-backed takeaway with the same standalone clarity: hook with the useful idea, credit the creator, explain it in plain words with one concrete example, and close with what a viewer can try. Do not force seven unrelated lessons out of one project.
+
+### The first two seconds
+
+A Shorts viewer decides in about two seconds. The first sentence is the payoff or the problem itself, not a lead-in:
+
+- Under 12 words, about the viewer or the result. Yes: "Claude rewrote all three of my thumbnails. I asked for one." No: "So I've been experimenting with something in Claude Code."
+- Nothing before it: no "hey", "so", "in this video", "quick tip", channel line or credit. A creator credit comes right after the first sentence.
+- The title's promise is in that first sentence or the next one.
+
+### No test content
+
+The playbook's rule holds for Shorts too: show what came out, not how Sam checked it. No setup ("same prompt, fresh session"), no run-by-run results, no "I double-checked", no "this is only N runs" caveats. A result from a test gets at most a few words on how it was produced ("across three real prompts") and then the result.
 
 ### Build-focused structure and language
 
@@ -108,7 +121,7 @@ Use this structure:
 
 ### Title
 
-[Search-clear title]
+[Title by the Shorts title rules: about 40 characters, viewer search words, one specific result]
 
 ### Description
 
@@ -129,6 +142,11 @@ Use this structure:
 
 Repeat these five fields for every Short in this exact order: `Title`, `Description`, `Tags`, `Script`, `On-screen phrases`.
 
+- Write each `Title` by the title rules in section 12 of the playbook, adjusted for Shorts:
+  - 40 characters or fewer is the target and 50 the limit; the Shorts player cuts titles off sooner than long-form;
+  - the viewer's search words and the product they'd search for (Claude, ChatGPT), not Sam's own names for things;
+  - one specific result, number or before/after; a question works when the Short answers it;
+  - title case, no all-caps words, no hashtags in the title, no hype or claims the Short doesn't show.
 - Make `Description` a finished, audience-facing paragraph that can be pasted directly into the YouTube upload page. Use one to three concise sentences that explain the useful takeaway. Include source credit when applicable. Do not include Markdown styling, placeholders, production notes, or instructions to the uploader.
 - Make `Tags` a single physical line containing six to ten plain-text tags separated by commas and spaces. Include `Everyday With AI`. Do not use hashtags, bullets, code formatting, or explanatory text in this field.
 - Write each `Script` on one physical line as a single paragraph.

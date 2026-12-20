@@ -18,6 +18,7 @@ MARKDOWN_FIELDS = ("Title", "Description", "Tags", "Script", "On-screen phrases"
 @dataclass
 class Short:
     number: int
+    title: str
     script: str
     tags: str
     on_screen_phrases: str
@@ -67,6 +68,7 @@ def parse_markdown(path: Path) -> list[Short]:
         shorts.append(
             Short(
                 number=number,
+                title=fields["Title"],
                 tags=fields["Tags"],
                 script=fields["Script"],
                 on_screen_phrases=fields["On-screen phrases"],
@@ -88,6 +90,47 @@ def parse_prompter(path: Path) -> list[str]:
                 "lines between scripts and no leading or trailing blank lines."
             )
     return scripts
+
+
+ALLOWED_CAPS = {"AI", "API", "MCP", "CLI", "PDF", "CSV", "SEO", "UI", "TV", "OK", "US", "UK", "PPT"}
+OPENER_FILLER = re.compile(r"^(hey|hi|so|okay|ok|quick tip|in this (video|short)|today|welcome)\b", re.I)
+TEST_TALK = re.compile(
+    r"\b(I (double[- ])?checked|let's verify|to be fair|same prompt|fresh session|"
+    r"(only|just) \w+ runs|not a study|run[- ]by[- ]run|I re-?ran|first run|second run|third run)\b",
+    re.I,
+)
+
+
+def warn(shorts: list[Short]) -> list[str]:
+    """Wording checks from SKILL.md: first two seconds, titles, no test content."""
+    warnings: list[str] = []
+    for short in shorts:
+        n = short.number
+        if 40 < len(short.title) <= 50:
+            warnings.append(f"Short {n} title is {len(short.title)} characters; aim for 40 or fewer: {short.title}")
+        first = re.split(r"(?<=[.!?])\s+", short.script, maxsplit=1)[0]
+        if len(first.split()) > 12:
+            warnings.append(f"Short {n} first sentence has {len(first.split())} words; make it the payoff in under 12")
+        if OPENER_FILLER.match(short.script.strip()):
+            warnings.append(f"Short {n} opens with filler ({short.script.split()[0]}…); start on the payoff or the problem")
+        hit = TEST_TALK.search(short.script)
+        if hit:
+            warnings.append(f"Short {n} talks about testing ('{hit.group(0)}'); show the result, not the check")
+    return warnings
+
+
+def title_errors(shorts: list[Short]) -> list[str]:
+    errors: list[str] = []
+    for short in shorts:
+        n = short.number
+        if len(short.title) > 50:
+            errors.append(f"Short {n} title is {len(short.title)} characters; the limit is 50.")
+        if "#" in short.title:
+            errors.append(f"Short {n} title must not contain hashtags.")
+        caps = [w for w in re.findall(r"[A-Za-z]{3,}", short.title) if w.isupper() and w not in ALLOWED_CAPS]
+        if caps:
+            errors.append(f"Short {n} title uses all-caps words {caps}; use title case.")
+    return errors
 
 
 def validate(markdown: Path, prompter: Path, expected_count: int) -> list[str]:
@@ -114,6 +157,8 @@ def validate(markdown: Path, prompter: Path, expected_count: int) -> list[str]:
     for md_short, prompter_script in zip(md_shorts, prompter_shorts):
         if md_short.script != prompter_script:
             errors.append(f"Short {md_short.number} script differs between files.")
+
+    errors += title_errors(md_shorts)
 
     for md_short in md_shorts:
         tags = [tag.strip() for tag in md_short.tags.split(",")]
@@ -150,6 +195,11 @@ def main() -> int:
         return 2
 
     errors = validate(args.markdown, args.prompter, args.expected_count)
+    try:
+        for warning in warn(parse_markdown(args.markdown)):
+            print(f"WARNING: {warning}")
+    except (OSError, ValueError):
+        pass
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
