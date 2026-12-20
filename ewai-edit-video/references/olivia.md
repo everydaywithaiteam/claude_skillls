@@ -18,6 +18,8 @@ Load the Tella skills `tella-auto-cut` (with `tella-remove-mistakes`'s rules), `
 
 - Author name on screen: **Livia Ryder**. The transcript often mishears it ("Lilia"); fix it in captions.
 - First book: ***What They Don't Know***, on Amazon (Kindle and paperback): https://www.amazon.com/dp/B0HMVW5YF8.
+  - Every video so far is about this book.
+  - Front cover: `assets/olivia/what-they-dont-know-cover.jpg` in this skill (1243×2000, black-and-white pressed flowers on charcoal). Cover text, for quote cards and captions: tagline "Life doesn't always go the way you want it to", author "Livia Ryder", title "What They Don't Know".
   - Characters: **Amri, K, Paxton, Blaire, Karolina**; town **Hythe**.
   - Other names she may use: Sable, Lilah, Chloe, Evelyn, Noah, Austin, Jason, Lucy.
 - **A new book:** ask Sam for the title, its Amazon link and its character name spellings, then read the listing (web-fetch) for the author name, formats and blurb. Add the book's facts to this section.
@@ -37,7 +39,7 @@ Load the Tella skills `tella-auto-cut` (with `tella-remove-mistakes`'s rules), `
   - graphics: all on (question cards, quote cards, number callouts, gentle punch-ins, book lower third + end card);
   - character spellings: the list above.
   Use a lighter cleanup or fewer graphics only when Sam asks.
-- **Book cover:** look for the front cover image in `Olivia/` (and the video's folder) first. If there's none, ask Sam for it in your one question to him and carry on without cover b-roll until it arrives; the end card then shows the title alone.
+- **Book cover:** for *What They Don't Know*, use `~/.claude/skills/ewai-edit-video/assets/olivia/what-they-dont-know-cover.jpg` (upload it with `tella_upload.py assets`). For a new book, look for its front cover in `Olivia/` first; if there's none, ask Sam for it in your one question to him, save it beside this one as `assets/olivia/<book-slug>-cover.jpg`, and carry on without cover b-roll until it arrives (the end card then shows the title alone).
 
 ## 1. Cleanup
 
