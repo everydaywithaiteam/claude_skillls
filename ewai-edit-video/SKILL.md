@@ -491,7 +491,7 @@ Sam's "download the 4K recording and .srt to fcp_export" means all of the follow
    - The first row starts at 0:00. YouTube needs at least 3 chapters, each at least 10 s long, so merge any section shorter than that into the previous one.
 4. **Check the handoff.** Run the uploader's dry run (it uploads and normalizes nothing): `cd /Users/sam/Claude/yt_uploader && ./upload NN --dry-run`. The chapter table should say `chapters.md (from the edit)`, with every chapter found at ~100% and at the edit time. Fix any anchor that doesn't match.
 5. **Where to write.** `fcp_export/` is in the real project folder. If this session runs in a git worktree and a guard hook blocks writes to the main checkout, download to the scratchpad first and ask Sam before copying into the real `fcp_export/`. It's gitignored, so git isn't affected.
-6. Report: file names and sizes, caption fixes (counts plus the guessed ones), and the chapter list with times.
+6. Report: file names and sizes, caption fixes (counts plus the guessed ones), and the chapter list with times. If the newest package has no `thumbnail_1.png`, tell Sam the next step is `/ewai-create-thumbnails`, before publishing.
 
 ## Follow-up edits
 
