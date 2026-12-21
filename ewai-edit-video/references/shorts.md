@@ -62,13 +62,13 @@ python3 ~/.claude/skills/ewai-edit-video/scripts/tella_upload.py shorts "<…/yt
 For each raw take (`vNN K - *.mp4`, skipping any with a `-export.mp4` or already in the manifest) it:
 - uploads the file and creates the video `vNN Short K – <package title>` at 1080×1920 with hard cuts;
 - makes the clip full-bleed (`corners: none`, `borderStyle: none`, base layout `fullscreen`);
-- crops a 4K landscape take to vertical with `{top: 0, bottom: 0, left: 1100, right: 1225}`, which centres Sam at his usual desk spot (a native-vertical take gets no crop);
+- crops a 4K landscape take to vertical with `{top: 0, bottom: 0, left: 1230, right: 1095}`, which centres Sam's head at his usual desk spot (from v19 short 1 as Sam corrected it; the old `1100/1225` left his head right of centre on every v19 short) (a native-vertical take gets no crop);
 - sets `captionPosition` to y 0.77 for cropped takes, 0.70 for native-vertical;
 - waits until each source is ready and has a transcript.
 
 It prints one line per short with its `videoId`, `clipId` and edit link, and writes all of them to `yt_shorts/tella_uploads.json`. Read that file rather than calling `list_videos`. Options: `--only 2,5` for some shorts, `--redo` to upload again, `--dry-run` to see the plan.
 
-Then check one `get_storyboard` per short. If Sam sat off his usual spot, shift `left`/`right` by the same amount with `update_layout` on `base` (their sum stays ~2325) until his face is centred. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so the fixed crop is the method.
+Then **check that Sam's head is horizontally centred in every short** before any other edit. Take a 540px `get_video_frame` a few seconds in and find the centre of his head (midpoint between the ears, not the mic). It must sit at 270 px ± 15 (50% ± 3%). If it doesn't, move the crop with `update_layout` on `base`: the crop window is 1515 source px wide, so each 1% of frame off-centre is ~15 source px. Head right of centre → raise `left` and lower `right` by the same amount; head left of centre → the opposite. Keep `left + right` = 2325, so the size doesn't change. Re-check the frame, and record the final crop in `tella_uploads.json`. If one batch's takes all need the same shift, Sam's chair has moved: say so in the report and propose the new default. Tella's face tracking (`keepCameraFaceCentered`, `get_camera_faces`) only works on Tella's own camera recordings, not uploaded files, so the fixed crop is the method.
 
 If the script says there's no API key, check that `~/.config/tella/.env` still holds `TELLA_API_KEY=<key>` (Sam creates keys at https://www.tella.com/settings/api-keys; never print the file). Until then, do the same steps by hand: `create_source`, PUT with `curl --upload-file`, `create_video` (sourceId, 1080×1920, `hard_cut`, name), `update_clip` (corners and border none), `update_layout` on `base` (fullscreen + crop), `update_video` (`captionPosition`), then wait for `get_transcript`.
 

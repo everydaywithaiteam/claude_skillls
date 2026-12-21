@@ -40,8 +40,9 @@ VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 PART_LIMIT = 5 * 1024 ** 3  # Tella wants multipart uploads above 5 GB
 
-# 4K landscape OBS take → vertical: keep x 1100..2615 of 3840 (Sam's usual desk spot).
-SHORTS_CROP_4K = {"top": 0, "bottom": 0, "left": 1100, "right": 1225}
+# 4K landscape OBS take → vertical: keep x 1230..2745 of 3840, which puts Sam's face at the
+# horizontal centre (set from v19 short 1 after Sam corrected it; 1100/1225 left him right of centre).
+SHORTS_CROP_4K = {"top": 0, "bottom": 0, "left": 1230, "right": 1095}
 CAPTION_Y_CROPPED = 0.77
 CAPTION_Y_NATIVE = 0.70
 
@@ -303,7 +304,7 @@ def cmd_shorts(t, a):
                 crop = dict(SHORTS_CROP_4K)
             else:  # scale the 4K crop to this frame size
                 s = info["width"] / 3840.0
-                crop = {"top": 0, "bottom": 0, "left": round(1100 * s), "right": round(1225 * s)}
+                crop = {"top": 0, "bottom": 0, "left": round(SHORTS_CROP_4K["left"] * s), "right": round(SHORTS_CROP_4K["right"] * s)}
         entry = dict(info, short=k, name=name, sourceId=sid, crop=crop, captionY=cap_y)
         if a.dry_run:
             print("dry   short %d  %dx%d %.0fs → %s  crop=%s" % (k, info["width"], info["height"], info.get("duration", 0), name, crop))
