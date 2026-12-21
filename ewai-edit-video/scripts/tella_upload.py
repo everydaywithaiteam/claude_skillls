@@ -40,7 +40,7 @@ VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 PART_LIMIT = 5 * 1024 ** 3  # Tella wants multipart uploads above 5 GB
 
-# 4K landscape OBS take → vertical: keep x 1230..2745 of 3840, which puts Sam's face at the
+# 4K landscape OBS take → vertical: keep x 1230..2745 of 3840 (1380..2595 visible), which puts Sam's face at the
 # horizontal centre (set from v19 short 1 after Sam corrected it; 1100/1225 left him right of centre).
 SHORTS_CROP_4K = {"top": 0, "bottom": 0, "left": 1230, "right": 1095}
 CAPTION_Y_CROPPED = 0.77
