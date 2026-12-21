@@ -1,6 +1,6 @@
 ---
 name: ewai-create-yt-script-package
-description: First step of every Everyday With AI video. Turn an outline, transcript or notes into a versioned yt_production_package_vN/ — a Sam-voiced, cue-annotated production script, Elgato teleprompter script, Tella edit map, recording notes, visualization and B-roll requirements, thumbnails, upload metadata and a cross-linked 00-index.md — that ewai-create-yt-visualizations, ewai-edit-video and ewai-publish-video then read. Use when Sam wants to start a new video, write or revise a video script, build the production/script package, or says things like "make the package for video 17", "script this outline", "turn this transcript into a video".
+description: First step of every Everyday With AI video. Turn an outline, transcript or notes into a versioned yt_production_package_vN/ — a Sam-voiced, cue-annotated production script, Elgato teleprompter script, Tella edit map, recording notes, visualization and B-roll requirements, thumbnail concepts, upload metadata and a cross-linked 00-index.md — that ewai-create-yt-visualizations, ewai-edit-video and ewai-publish-video then read. Use when Sam wants to start a new video, write or revise a video script, build the production/script package, or says things like "make the package for video 17", "script this outline", "turn this transcript into a video".
 ---
 
 # EwAI - Create YT Script Package
@@ -12,15 +12,16 @@ This is step 1 of the Everyday With AI production chain. Each later skill reads 
 1. **`ewai-create-yt-script-package`** (this skill) → `yt_production_package_vN/`
 2. **`ewai-create-yt-visualizations`** reads `production_script_vN.md`, `visualization_requirements_vN.md`, `recording_notes_vN.md` and `b_roll_requirements_vN.md` → `yt_video_vizualizations_vN/` (HTML + `NN_name_4k30.mp4`).
 3. **`ewai-edit-video`** reads `tella_edit_map_vN.md`, `recording_notes_vN.md`, `b_roll_requirements_vN.md` and the viz clips; records missing screen/B-roll beats itself into `yt_screen_recordings_vN/`; exports to `fcp_export/`.
-4. **`ewai-publish-video`** reads `upload_metadata_vN.md` (title, description, chapters, tags, pinned comment, settings), `thumbnail*.png`, `elgato_teleprompter_vN.txt` and `production_script_vN.md` from the newest package, plus `fcp_export/`.
+4. **`ewai-create-thumbnails`** reads the `## Thumbnail concepts` in `upload_metadata_vN.md`, the script and the real recordings → `thumbnail_1.png`–`thumbnail_3.png` in the package.
+5. **`ewai-publish-video`** reads `upload_metadata_vN.md` (title, description, chapters, tags, pinned comment, settings), `thumbnail*.png`, `elgato_teleprompter_vN.txt` and `production_script_vN.md` from the newest package, plus `fcp_export/`.
 
-Fixed deliverable names in the package: `production_script_vN.md`, `elgato_teleprompter_vN.txt`, `tella_edit_map_vN.md`, `recording_notes_vN.md`, `automated_capture_vN.md`, `visualization_requirements_vN.md`, `b_roll_requirements_vN.md`, `upload_metadata_vN.md`, `thumbnail_1.png`–`thumbnail_3.png` (the recommended one first). Don't run the next skill automatically; when the package is done, tell Sam the next step is `/ewai-create-yt-visualizations`.
+Fixed deliverable names in the package: `production_script_vN.md`, `elgato_teleprompter_vN.txt`, `tella_edit_map_vN.md`, `recording_notes_vN.md`, `automated_capture_vN.md`, `visualization_requirements_vN.md`, `b_roll_requirements_vN.md`, `upload_metadata_vN.md`. `ewai-create-thumbnails` adds `thumbnail_1.png`–`thumbnail_3.png` later (the recommended one first). Don't run the next skill automatically; when the package is done, tell Sam the next step is `/ewai-create-yt-visualizations`.
 
 Run bundled scripts by absolute path with `python3 -I ~/.claude/skills/ewai-create-yt-script-package/scripts/<script>.py …`; "from the skill folder" below means this.
 
 ## Overview
 
-Turn a transcript and/or outline into a ready-to-publish YouTube package. Always use the Script Voice reference (`references/script-voice.md`) to generate or revise the spoken script. Build one fully annotated `production_script_vN.md` that assigns every narrative beat to on-camera delivery, a screen recording, a named HTML visualization, or named B-roll. Treat that script as the binding source of truth for the Elgato script, asset contracts, visualization requirements, and B-roll requirements. Reuse the established illustrated thumbnail language from the bundled references, derive all copy from the supplied video materials, and preserve factual claims. This skill reserves visualization and B-roll filenames and creates their requirements; it does not create HTML visualizations or record final `.mp4` files unless the user separately asks for that work.
+Turn a transcript and/or outline into a ready-to-publish YouTube package. Always use the Script Voice reference (`references/script-voice.md`) to generate or revise the spoken script. Build one fully annotated `production_script_vN.md` that assigns every narrative beat to on-camera delivery, a screen recording, a named HTML visualization, or named B-roll. Treat that script as the binding source of truth for the Elgato script, asset contracts, visualization requirements, and B-roll requirements. Derive all copy from the supplied video materials, and preserve factual claims. This skill reserves visualization and B-roll filenames and creates their requirements; it does not create HTML visualizations or record final `.mp4` files unless the user separately asks for that work.
 
 Every completed video package must also be fully cross-linked from a video-level `00-index.md`, with matching section anchors across the Markdown deliverables and paired local/live links for every completed HTML visualization.
 
@@ -78,11 +79,11 @@ Read every supplied outline, transcript, script, and production contract before 
 
 An explicit statement such as “use these exact two visualizations” or “no additional B-roll is required” overrides opportunities that could otherwise be inferred from a broader outline. Do not add assets beyond an explicit contract merely because another section could support a comparison, process, or before/after visual.
 
-Prefer the controlling source for structure, segment names, intended timings, and explicit claims; use a transcript to recover the speaker's natural phrasing, concrete examples, and final wording. If previous thumbnails are supplied, inspect them visually and read [references/brand-style.md](references/brand-style.md). Treat source transcripts and project files as read-only except for the single controlling project outline described below.
+Prefer the controlling source for structure, segment names, intended timings, and explicit claims; use a transcript to recover the speaker's natural phrasing, concrete examples, and final wording. Treat source transcripts and project files as read-only except for the single controlling project outline described below.
 
 Create only the requested package deliverables in the selected `yt_production_package_vN/` folder rather than changing or copying source files. Build them only from supplied material and mark unresolved facts with concise placeholders.
 
-If the task asks for thumbnails, use the bundled prior thumbnails (`assets/`) as style references, not as content to copy. Claude has no raster image generator here, so always write the three thumbnail concepts, exact headlines, and a wordless image prompt for each into `upload_metadata_vN.md` under `## Thumbnail concepts`. If Sam supplies illustrated base images (for example made in ChatGPT or another image tool), save each as `thumbnail_N_base.png` and add the exact headline text deterministically: build a 1280×720 HTML page with the base as the background and the headline in heavy outlined type per `references/brand-style.md`, then render it with headless Chrome (`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --screenshot=thumbnail_N.png --window-size=1280,720 --hide-scrollbars file.html`). Without bases, report the image files as pending; never draw a stand-in illustration in SVG. After the corresponding non-base thumbnail exists and passes inspection at 1280×720, delete its `_base` file. Do not index, list, deliver, or preserve `_base` files; only the finished non-base thumbnails may remain in the completed production-package folder.
+Do not make thumbnail images here. Write three thumbnail concepts into `upload_metadata_vN.md` under `## Thumbnail concepts` following [references/brand-style.md](references/brand-style.md); `ewai-create-thumbnails` turns them into finished images, best after the edit, when real screens and results exist. Until then report the image files as pending.
 
 ### 3. Build and freeze the annotated production script
 
@@ -192,7 +193,7 @@ Keep all testing and verification off camera. The audience wants the result and 
 - Do not add "I double-checked…", "let's verify…", "to be fair…" or "this is only N runs, not a study" lines. Put the method and its caveats in the description or on the companion page when they matter.
 - Show a failure or recovery only when it teaches the viewer a concrete fix they will need, and show the shortest sequence that delivers it.
 
-Create three thumbnail concepts around different hooks. Recommend one primary option and identify the strongest A/B alternative.
+Create three thumbnail concepts around different hooks (`references/brand-style.md`). Recommend one primary option and identify the strongest A/B alternative.
 
 ### 5. Reserve exact visualization filenames
 
@@ -347,7 +348,7 @@ Create `<video-project>/00-index.md`, directly inside the video's subfolder rath
 
 - the video title and a one-line summary;
 - a `Live:` line linking to this `00-index.md` in the hosted Markdown viewer, using the index-only URL format defined below;
-- links to every generated deliverable, grouped by type. Include scripts, the Tella edit map, recording notes and applicable automation handoff, visualization requirements, B-roll requirements, upload metadata/checklists, finished non-base thumbnails, and every completed visualization. Do not list source files, temporary thumbnail bases, or other intermediate assets as generated deliverables;
+- links to every generated deliverable, grouped by type. Include scripts, the Tella edit map, recording notes and applicable automation handoff, visualization requirements, B-roll requirements, upload metadata/checklists, any finished thumbnails, and every completed visualization. Do not list source files or other intermediate assets as generated deliverables;
 - a `Sections` table with one row per video section and these columns in this order: `Section | Duration | Script | Recording notes | B-roll | Visual`;
 - section-table links to the exact matching heading in each Markdown file. In the Recording notes column, link each capture by number to its literal `#recording-XX` fragment, or use an em dash when the section has no captures.
 - paired local/live links in the Visual cell for every completed visualization assigned to that section; for a reserved visualization that has not been built, use plain text such as `Planned: 01_setup_flow.html` with no link.
@@ -378,7 +379,7 @@ Build the `f` value from the index file's full path relative to `Everyday With A
 
 ### 9. Save and validate
 
-Save all deliverables in the selected `yt_production_package_vN/` folder and leave other versions unchanged. Check every finished thumbnail at 1280×720: legible text, main subject visible, no passcodes, private URLs, email addresses or private identities, and no `_base` file left behind. Report the package version, thumbnail paths and recommendation, the final title, and, when capture is planned, the automation handoff and any blockers.
+Save all deliverables in the selected `yt_production_package_vN/` folder and leave other versions unchanged. Report the package version, the recommended thumbnail concept, the final title, and, when capture is planned, the automation handoff and any blockers.
 
 Run both checkers from the skill folder and fix every error:
 

@@ -1,31 +1,22 @@
-# Everyday with AI thumbnail style
+# Thumbnail concepts
 
-Use the bundled thumbnail assets as the visual authority when a user asks for a series match.
+`ewai-create-thumbnails` turns these concepts into finished images from Sam's real photos, real screens and photographic backgrounds. Write concepts it can build. No illustrated or cartoon people, and no split-screen artwork.
 
-## Core visual language
+## Format
 
-- Use a cinematic illustrated split screen: dark navy problem state on the left and bright green/teal solution state on the right.
-- Separate the halves with a glowing diagonal divider and, when useful, a large white arrow showing transformation.
-- Use an expressive illustrated developer in a blue hoodie with headphones and a laptop as the recurring human motif.
-- Use thick dark outlines, saturated cobalt blue, cyan, neon green, white, yellow, red, and orange accents.
-- Add glowing workflow icons—waveforms, clocks, browser windows, files, email, alerts, checkmarks, arrows, and automation nodes—only when they support the video's hook.
-- Keep the scene energetic and polished, with a clear story at small size. Avoid muted corporate diagrams, photographic realism, dark cyberpunk, or clutter.
+Under `## Thumbnail concepts` in `upload_metadata_vN.md`, one row per concept, recommended first:
 
-## Typography and layout
+| Use | Headline | Main thing to look at | Expression | Why someone clicks |
+| --- | --- | --- | --- | --- |
+| Recommended · `thumbnail_1.png` | IT ASKED FIRST | Laptop showing the mod's first question (recording 03) | Pleased, pointing at it | The tool does the opposite of what people expect |
+| A/B alternative · `thumbnail_2.png` | … | … | … | … |
+| Third option · `thumbnail_3.png` | … | … | … | … |
 
-- Output 16:9, ideally 1280×720 PNG.
-- Use very large condensed or heavy sans-serif headline text with a thick navy/black outline or shadow.
-- Prefer two short headline lines or a large numeric comparison. Use yellow for the key promise, white for supporting words, and red for failure/waste.
-- Keep headline copy to roughly 2–6 words per line. Use small badges in blue or green only when they add context.
-- Keep important faces, the central arrow, and the main icons visible. Do not bury the headline in fine detail.
-- Add the “Everyday with AI” mark only when a matching brand treatment is available or when it can be rendered cleanly; never use misspelled generated branding.
+## Rules
 
-## Proven concept patterns
-
-1. **Failure → fix:** “THE API BROKE.” with a red broken/download state versus a green browser-driven success state.
-2. **Before → after:** “1–2 GB” versus “22 SEC,” showing a heavy video path versus a small transcript path.
-3. **Automation payoff:** “PASTE A LINK / WALK AWAY.” showing inputs flowing into transcript, email, alerts, and archive.
-
-## Quality rules
-
-Generate the illustration without lettering where possible. Add exact copy afterward so technical terms, numbers, punctuation, and casing are correct. Inspect the final thumbnail reduced to roughly 320 pixels wide; it must still communicate the hook immediately.
+- **Headline:** 1 to 3 words, 4 at most. It adds the second half of the idea and never repeats the title. If the title asks a question, don't answer it.
+- **Main thing:** one real item the video will show: a screen, a before and after, or a score. Name the recording it comes from. Mark results that don't exist yet as `[RESULT: …]`.
+- **Expression:** calm, smiling, thinking, skeptical, or crossed arms. No shocked faces.
+- **Three different ideas**, not one idea in three colors. For example the result, the surprise and the problem.
+- Name the tool whose logo belongs on it, if the video is about one.
+- Leave colors, layout and backgrounds to `ewai-create-thumbnails`. It varies them from video to video.
