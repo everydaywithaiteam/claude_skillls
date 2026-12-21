@@ -1,6 +1,6 @@
 ---
 name: ewai-create-thumbnails
-description: Make three finished 4K YouTube thumbnails for an Everyday With AI long-form video, ready for YouTube's Test & Compare, from the video's production package, real recordings and Sam's own headshots. Picks three different ideas, cuts Sam out of a recent photo without altering the person's face, generates photographic backgrounds through the ChatGPT app's Codex tool, lays the thumbnails out with real screens and tool logos, puts them on a private Claude Design canvas for hand edits, and saves thumbnail_1..3.png into yt_production_package_vN for ewai-publish-video. Use when Sam wants thumbnails made, redone or changed ("make the thumbnails for video 20", "redo thumbnail 2", "try a different color"). Best run after the edit, when real results exist. Not for Shorts covers or the written concepts alone, which ewai-create-yt-script-package writes.
+description: Make three finished 4K YouTube thumbnails for an Everyday With AI long-form video, ready for YouTube's Test & Compare, from the video's production package, real recordings and Sam's own headshots. Picks three different ideas, cuts Sam out of a recent photo without altering the person's face, generates photographic backgrounds through the ChatGPT app's Codex tool, lays the thumbnails out with real screens and tool logos, puts them on a private Claude Design canvas for hand edits, and saves thumbnail_1..3.png into yt_production_package_vN for ewai-publish-video. Use when Sam wants thumbnails made, redone or changed ("make the thumbnails for video 20", "redo thumbnail 2", "try a different color"). ewai-edit-video runs it automatically at export, and ewai-publish-video when a package has no thumbnails. Not for Shorts covers or the written concepts alone, which ewai-create-yt-script-package writes.
 ---
 
 # Create thumbnails
@@ -17,6 +17,10 @@ Three thumbnails per video, each a different idea. They should look like they co
 - **Use the tool's logo** when the video is about that tool. Unaltered, one per thumbnail.
 - **Private things stay out:** check screens for emails, private names, URLs and notifications.
 - Never overwrite thumbnails already in a package without asking.
+
+## Automatic runs
+
+`ewai-edit-video` runs this skill at the end of an export, and `ewai-publish-video` runs it when a package has no thumbnails. Then don't stop to ask Sam anything: choose the ideas, photos and colors yourself, finish all the steps, and hand back the preview, the recommended thumbnail and the canvas link for the caller's report. If the package already has thumbnails, stop and leave them. If one step can't be done (Codex at its limit, no canvas tools), use the fallback given in that step and say so.
 
 ## 1. Find the ideas
 

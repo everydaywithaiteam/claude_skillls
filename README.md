@@ -13,7 +13,7 @@ Personal Claude Code skills for the Everyday With AI channel.
 
 `ewai-publish-video` lives in the `yt_uploader` repo, next to the code it drives.
 
-Production order: `/ewai-research-video-topic` → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-create-thumbnails` → `/ewai-publish-video`.
+Production order: `/ewai-research-video-topic` → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`. `ewai-create-thumbnails` runs by itself at the end of the edit's export, or before publishing if the package has no thumbnails.
 
 Shorts: `/ewai-create-shorts` → record in OBS → `/ewai-edit-video` → `/ewai-publish-video`.
 
