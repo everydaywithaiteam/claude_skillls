@@ -1,0 +1,50 @@
+[
+ {
+  "video": "video 19 - Claude mods - prompt coach",
+  "date": "2026-12-21",
+  "thumbnails": [
+   {
+    "headline": "IT ASKED FIRST",
+    "layout": "laptop",
+    "palette": "warm amber + yellow",
+    "photo": "121926/smiling - pointing to the left.jpeg"
+   },
+   {
+    "headline": "ASK FIRST 3/3",
+    "layout": "scoreboard",
+    "palette": "dark red + green",
+    "photo": "121926/cupping both hands to the left.jpeg"
+   },
+   {
+    "headline": "STOP REWRITING",
+    "layout": "struck-words",
+    "palette": "burnt orange + blue",
+    "photo": "121926/crossed arms - not smiling.JPG"
+   }
+  ]
+ },
+ {
+  "video": "video 18 - Claude Design moved",
+  "date": "2026-12-21",
+  "thumbnails": [
+   {
+    "headline": "STILL WORKS?",
+    "layout": "laptop",
+    "palette": "night blue + cyan",
+    "photo": "121926/smiling - poiting to the right.jpeg"
+   },
+   {
+    "headline": "ONE PROMPT",
+    "layout": "before-after",
+    "palette": "violet + yellow",
+    "photo": "121926/thums up - right thumb.JPG"
+   },
+   {
+    "headline": "WHERE'S EDIT?",
+    "layout": "circled-detail",
+    "palette": "daylight yellow + red",
+    "photo": "121926/thinking - finger on chin.JPG"
+   }
+  ]
+ }
+]
