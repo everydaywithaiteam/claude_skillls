@@ -1,6 +1,6 @@
 # Edit checks
 
-Sam approved these 16 questions on 2026-12-22. They come from his feedback on videos 14–19. The checker answers each one for a finished edit. **Yes = pass.** Every "no" needs a timestamp and one line saying what is wrong.
+Sam approved questions 1–16 on 2026-12-22. They come from his feedback on videos 14–19. He asked for question 17 the same day. The checker answers each one for a finished edit. **Yes = pass.** Every "no" needs a timestamp and one line saying what is wrong.
 
 Only Sam adds, removes or rewords a question. The worker, the checker and the coach never edit this file.
 
@@ -22,6 +22,7 @@ Only Sam adds, removes or rewords a question. The worker, the checker and the co
 | 10 | Does the screen match what Sam is saying? | L, S | Frames beside the words spoken at that moment | v17 (found by Claude) |
 | 11 | Does every clip last its whole section, with no loop or freeze? | L | Clip length against section length from the timeline | v15 re-records |
 | 12 | Is every transition a hard cut? | L | Transition settings from the timeline | v14, v17–v19 (found by Claude) |
+| 17 | Do graphics and screens fill at least 40% of the run time, so Sam's face alone is 60% at most? | L | Shot list from the Tella timeline. A shot counts as face only when Sam is full frame with no screen or graphic | Christian's own check, shown at 4:12–4:15 of youtu.be/Uq4JaW1KeEE; requested by Sam |
 | | **Captions and privacy** | | | |
 | 13 | Do captions include every spoken word, spelled correctly? | L, S | Captions compared with the fresh transcript | v14 |
 | 14 | Are emails, other chats and account details hidden? | L, S | Frames from every screen shot | v14, v16 (found by Claude) |
