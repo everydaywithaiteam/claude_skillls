@@ -169,7 +169,7 @@ def compare(before, after, takes=None):
             if raw is None:
                 return ''
             y = raw[max(0, int(s / 1000 * ev.SR)):int(e / 1000 * ev.SR)]
-            return ' '.join(w['w'] for w in ev.transcribe(ev.np.pad(y, ev.SR // 2)))
+            return ' '.join(w['w'] for w in ev.transcribe(ev.np.pad(y, ev.SR // 2)) if len(w['w']) < 25)   # longer is Whisper looping
         for what, s, e in cuts:
             d = 'Raw take %s to %s.' % (ev.ts(s / 1000), ev.ts(e / 1000))
             if raw is not None:
