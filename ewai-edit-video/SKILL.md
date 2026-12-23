@@ -449,6 +449,16 @@ Step 10 is you checking your own work. Now have someone else do it: run the `ewa
 - Recorded in Tella: there is no local audio yet, so say in the report that the check runs at export.
 - Shorts: run it on the `-export.mp4` files before reporting the batch.
 
+### 10c. Save the edit as handed over
+
+Long-form only, right before the report, after the last fix: save `get_timeline` with `include: ["all"]` to a file and keep a copy, so Sam's own changes can be learned from later.
+
+```bash
+python3 ~/.claude/skills/ewai-check-edit/scripts/edit_log.py snapshot --video "video NN" --timeline <timeline.json>
+```
+
+Once per video. It refuses a second one on purpose: the first handover is what Sam's changes are measured against, so don't work around it.
+
 ### 11. Report to Sam (concise)
 
 - The check's score, what it caught and what was fixed, any NO you overturned and why, and the timestamps to listen to.
@@ -476,6 +486,7 @@ No export unless asked.
 
 Sam's "download the 4K recording and .srt to fcp_export" means all of the following. The publish skill's uploader reads `fcp_export/`: the newest video, the newest `.srt` beside it, and `chapters.md`.
 
+0. **Learn from Sam's changes first.** Before fixing or exporting anything, run section 6 of `ewai-check-edit` on the edit as it is now. If no handover was saved, skip it and say so.
 1. **Export.** `export_video` with `resolution: 4k`, `fps: 30`, then poll `get_export_status` until `completed`. Download `downloadUrl` with `curl -L` to `fcp_export/video NN.mp4`. Check it with `ffprobe`: 3840×2160, 30 fps, audio present, duration equal to the timeline.
 2. **Captions.** `get_captions_file` (`format: srt`) gives Tella's raw transcript, timed to the final cut. Save the raw text outside `fcp_export/` (the scratchpad) as a backup, then write a cleaned copy to `fcp_export/<Tella fileName>`, e.g. `video-14-5i5vg498_subtitles.srt`. Never leave a second `.srt` in `fcp_export/`: the uploader picks the newest one. Cleaning rules:
    - **Never change cue timings**, except to clip a cue that overlaps the next one.
@@ -503,7 +514,7 @@ Sam's "download the 4K recording and .srt to fcp_export" means all of the follow
 5. **Check the export.** Run `ewai-check-edit` on the exported file and cleaned `.srt`, before the thumbnails. A caption fault is fixed in the `.srt`. A picture or speech fault means fixing the edit in Tella and exporting again.
 6. **Where to write.** `fcp_export/` is in the real project folder. If this session runs in a git worktree and a guard hook blocks writes to the main checkout, download to the scratchpad first and ask Sam before copying into the real `fcp_export/`. It's gitignored, so git isn't affected.
 7. **Thumbnails, without asking.** If the newest `yt_production_package_vN/` has no `thumbnail*` image, run the `ewai-create-thumbnails` skill (Skill tool) for this video, e.g. `args: "video NN, automatic run"`. Asking for the export is the go-ahead. It can run while the export renders. If thumbnails are already there, leave them alone. If it fails, finish the handoff anyway and say what's missing.
-8. Report: the check's score, file names and sizes, caption fixes (counts plus the guessed ones), the chapter list with times, and the thumbnails: the preview image, which one is first, and the canvas link.
+8. Report: what was learned from Sam's changes, the check's score, file names and sizes, caption fixes (counts plus the guessed ones), the chapter list with times, and the thumbnails: the preview image, which one is first, and the canvas link.
 
 ## Follow-up edits
 
