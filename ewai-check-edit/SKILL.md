@@ -9,7 +9,8 @@ The editor never grades its own work. This skill collects evidence, hands it to 
 
 - [checks.md](checks.md): the questions. Only Sam adds, removes or rewords one. Never edit it to make an edit pass.
 - [agents/ewai-checker.md](agents/ewai-checker.md): the read-only grader (Read, Grep, Glob).
-- [scripts/collect_evidence.py](scripts/collect_evidence.py): the measurements. About 60–90 seconds for a 14-minute video.
+- [scripts/collect_evidence.py](scripts/collect_evidence.py): the measurements. About two minutes for a 14-minute video.
+- [scripts/edit_log.py](scripts/edit_log.py): the memory. Scores, what Sam changed after each handover, and the practice edits, all in `~/Desktop/Everyday With AI/edit_scores/`. Sam reads `SCORES.md` there. Never show any of it to the checker.
 
 ## 1. Collect the evidence
 
@@ -53,11 +54,55 @@ Do the same for "Listen to these": settle what the evidence can settle, and give
 
 ## 4. Save the scorecard
 
-Write `<video folder>/edit_checks/<date>_round<N>.md`: the checker's table as it came, then what you confirmed, overturned, fixed, and left for Sam. Never overwrite an earlier one. The scores over time show whether the skill is improving.
+Write `<video folder>/edit_checks/<date>_round<N>.md`: the checker's table as it came, then what you confirmed, overturned, fixed, and left for Sam. Never overwrite an earlier one.
+
+Then add it to the score history, every round, including a bad one:
+
+```bash
+python3 ~/.claude/skills/ewai-check-edit/scripts/edit_log.py score --video "video NN" \
+  --stage handover --round 1 --card "<scorecard .md>" --wrong 9="hidden layer, nothing on screen"
+```
+
+- `--stage` is `handover` before Sam sees the edit, `export` for the exported file.
+- `--wrong` lists only the questions where every fault the checker named was wrong. If one of them is real, the NO stands.
+- Report the count the command prints. The checker sometimes adds up its own table wrong.
+- For Shorts, save one card per Short and add `--short`, with a name such as `"video 17 short 3"`.
 
 ## 5. Fix and check again
 
 When `ewai-edit-video` called this, it fixes the confirmed faults and runs one more round with a fresh folder and a fresh agent. **Two rounds at most.** Then report what's left. When Sam ran it by hand, report and stop: change nothing until Sam says so.
+
+## 6. Learn from Sam's changes
+
+Long-form only. `ewai-edit-video` saves a copy of the edit when it hands it over. Before the export, compare that copy with the edit as it is now. Whatever changed is what Claude and the checker got wrong, or a matter of taste.
+
+```bash
+python3 ~/.claude/skills/ewai-check-edit/scripts/edit_log.py compare --video "video NN" --timeline <timeline now.json> --takes <take 1> <take 2> ...
+```
+
+Takes are in the clip order of the handover. Then sort every change it lists, once, looking at the moment itself:
+
+- `q1:missed` or `q1:caught`: a fault one of the questions covers, and whether the handover check had flagged it.
+- `new:<question>`: a fault no question covers. Word it as a yes/no question.
+- `taste`: Sam's choice, not a fault. A restored pause is usually this. When unsure, choose this.
+- `tella`: Tella's own change, not Sam's.
+
+```bash
+python3 ~/.claude/skills/ewai-check-edit/scripts/edit_log.py lessons --video "video NN" --set 1=q1:missed 2=taste 3="new:Is the ...?"
+```
+
+Changes Sam asked Claude to make after the handover count too: they were still left for Sam to find. Tell Sam what was learned in two or three lines. **Don't change a skill or `checks.md` because of it.** Suggest the change, and wait for Sam's yes.
+
+If no handover was saved, say so and skip this. Don't guess what changed.
+
+## 7. Practice edits
+
+Past first cuts with a known list of mistakes, so a change can be tested before it is used on a real video. `practice/<name>/case.json` holds the first cut, Sam's final cut, the mistakes and where the raw takes are. It needs the raw takes to stay where they are.
+
+- **After changing the evidence script or the checker:** for each practice edit, run `practice-build --name <name> --out <new folder>`, start the checker on it with questions 1, 2 and 4, save its table, then run `practice-score`. Keep the change only if it catches more, or as many with fewer false alarms.
+- **After changing how `ewai-edit-video` cuts:** cut the same raw takes with the new rules in a separate Tella copy, then run `practice-cut --timeline <new timeline>`. It shows how far the cut is from Sam's final one, next to the first cut.
+- **Adding one:** after step 6, run `practice-save` with the takes, the final timeline and a faults file: `[{"from": 431.5, "to": 432.5, "what": "..."}]`, in seconds of the first cut. List only faults confirmed by ear, and write the list before the checker sees the edit.
+- An edit used to tune the checker is saved with `--tuned-on`. Its score is a check that nothing broke, not proof the checker is good.
 
 ## Report to Sam
 

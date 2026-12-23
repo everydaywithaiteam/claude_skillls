@@ -185,6 +185,47 @@ def second_listen(words, x, floor, out):
                     ' '.join(q['w'] for q in prev), ts(prev[-1]['e'])))
 
 
+def across_cuts(x, segs):
+    """Whisper hides a line started twice when it hears both starts together, so hear each side of a cut apart.
+    Six short pieces share one pass, with silence between them, because a pass costs the same however short it is."""
+    pairs = list(zip(segs, segs[1:]))
+    gap = np.zeros(int(1.5 * SR), dtype=np.float32)
+
+    def hear(pieces):
+        out = []
+        for i in range(0, len(pieces), 6):
+            y, at, n = [gap[:SR // 4]], [], SR // 4
+            for a, b in pieces[i:i + 6]:
+                q = x[int(a * SR):int(b * SR)]
+                at.append(n / SR - .7)
+                y += [q, gap]
+                n += len(q) + len(gap)
+            w = transcribe(np.concatenate(y))
+            for lo, hi in zip(at, at[1:] + [1e9]):
+                out.append([q['w'] for q in w if lo <= (q['s'] + q['e']) / 2 < hi])
+        return out
+
+    def same(a, b):
+        """Do the last words before the cut start the line that follows it?"""
+        l, m, best = [norm(w) for w in a], [norm(w) for w in b], 0
+        for i in range(max(0, len(l) - 6), len(l)):
+            for j in range(min(3, len(m))):
+                k = 0
+                while i + k < len(l) and j + k < len(m) and l[i + k] == m[j + k]:
+                    k += 1
+                best = max(best, k)
+        return best > 1 or (best == 1 and l[-1] == m[0])
+    before = [(max(p[0], p[1] - 3), p[1]) for p, q in pairs]
+    after = [(q[0], min(q[1], q[0] + 3)) for p, q in pairs]
+    out = []
+    for p, q, a, b in zip(before, after, hear(before), hear(after)):
+        if same(a, b):                            # a word can leak in from the next piece, so hear these two alone
+            a, b = hear([p])[0], hear([q])[0]
+            if same(a, b):
+                out.append((p[1], ' '.join(a[-7:]), ' '.join(b[:7])))
+    return out
+
+
 def suspects(words, x, seams, segs, out, rawcuts=()):
     floor = speech_floor(x)
     second_listen(words, x, floor, out)
@@ -195,6 +236,10 @@ def suspects(words, x, seams, segs, out, rawcuts=()):
             if len(t.split()) <= 3:
                 y = x[int(max(0, a - 1) * SR):int((b + 1.5) * SR)]
                 w.write('    heard again alone: "%s"  If it is said once here, the transcript doubled it.\n' % ' '.join(q['w'] for q in transcribe(y)))
+        w.write('\nCuts with the same words on both sides, each side heard on its own. The main transcript hides these.\n'
+                'If BEFORE ends by starting the line that AFTER starts again, he said it twice.\n')
+        for t, l, r in across_cuts(x, segs):
+            w.write('%s  BEFORE "%s"  AFTER "%s"\n' % (ts(t), l, r))
     with open(out + '/seams.txt', 'w') as w:
         w.write('Q2. Every cut. "||" marks the seam. dB is the 60 ms each side; voice is above about %.0f dB.\n'
                 'LOUD means the cut lands in sound, so a word may be clipped. Whisper can guess a clipped word whole.\n' % floor)
@@ -456,26 +501,31 @@ def questions(out):
     open(out + '/questions.md', 'w').write('\n'.join(keep) + '\n')
 
 
-p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument('--out', required=True)
-p.add_argument('--timeline')
-p.add_argument('--video')
-p.add_argument('--takes', nargs='+')
-p.add_argument('--srt')
-p.add_argument('--shorts', nargs='+')
-p.add_argument('--clips', nargs='+', help='visualization and recording files, for their lengths')
-p.add_argument('--report', help='text file with the edit report and cleanup summary, for Q15 and Q16')
-a = p.parse_args()
-if os.path.isdir(a.out) and os.listdir(a.out):
-    sys.exit('%s is not empty. Use a new folder for each check.' % a.out)
-os.makedirs(a.out, exist_ok=True)
-questions(a.out)
-if a.report:
-    open(a.out + '/edit_report.txt', 'w').write(open(a.report, encoding='utf-8').read())
-if a.shorts:
-    shorts(a.shorts, a.out)
-elif a.timeline and (a.video or a.takes):
-    longform(a, a.out)
-else:
-    p.error('Give --shorts, or --timeline with --video or --takes')
-print('Evidence written to', a.out)
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--out', required=True)
+    p.add_argument('--timeline')
+    p.add_argument('--video')
+    p.add_argument('--takes', nargs='+')
+    p.add_argument('--srt')
+    p.add_argument('--shorts', nargs='+')
+    p.add_argument('--clips', nargs='+', help='visualization and recording files, for their lengths')
+    p.add_argument('--report', help='text file with the edit report and cleanup summary, for Q15 and Q16')
+    a = p.parse_args()
+    if os.path.isdir(a.out) and os.listdir(a.out):
+        sys.exit('%s is not empty. Use a new folder for each check.' % a.out)
+    os.makedirs(a.out, exist_ok=True)
+    questions(a.out)
+    if a.report:
+        open(a.out + '/edit_report.txt', 'w').write(open(a.report, encoding='utf-8').read())
+    if a.shorts:
+        shorts(a.shorts, a.out)
+    elif a.timeline and (a.video or a.takes):
+        longform(a, a.out)
+    else:
+        p.error('Give --shorts, or --timeline with --video or --takes')
+    print('Evidence written to', a.out)
+
+
+if __name__ == '__main__':
+    main()
