@@ -205,6 +205,16 @@ Video-level settings (`update_video`):
 
 Per talking-head clip: `update_clip` with `keepCameraFaceCentered: true`. Otherwise the narrow vertical face cam crops Sam out when he leans.
 
+**Background (long-form):** one per video, Soft drift or Room blur, the same on every talking-head clip. Pick it once, at random:
+
+```bash
+python3 -c "import random; print(random.choice(['Soft drift', 'Room blur']))"
+```
+
+- If the video's clips already have one of the two (a follow-up edit), keep it and don't pick again. If Sam names one, use that.
+- Set it with `update_clip` `background` on every talking-head clip, including any added later. The values, and the rounded card that goes behind each framed visual, are under "Background and visual card" in `shot-layouts.md`.
+- If the Soft drift source ID ever fails, upload `~/Desktop/Everyday With AI/Tella presets/backgrounds/soft_drift.mp4` again with `tella_upload.py assets` and update the ID in `shot-layouts.md`. If the file is gone too, `scripts/make_background.py` renders it.
+
 Build each beat's **Layout** from the edit map. First check each talking-head clip's `layoutSceneType` (`get_timeline` with `include: [layouts]`):
 
 - **`basicSubject`** (Sam's OBS recordings, the usual case since video 19): the camera is the clip's own footage. Tella's camera layouts show no Sam on these clips. Use the tested recipes in the Tella table of `ewai-create-yt-script-package/references/shot-layouts.md`: a `custom` layout that crops Sam to a card, plus the visual or screen as a media overlay beside it, and `side-by-side` `even` with the visual in the `camera` slot for `split-half`.
@@ -436,6 +446,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
   - each overlay: a frame ~600 ms after its start (fully in, not over Sam's face, nothing clipped) and that no more than two are up at once;
   - screen / B-roll: portrait face cam lower right with face centered, no logo, zoom framed on the relevant region;
   - viz: round badge only (`viz-full`); `viz-bubble` and each split with Sam's card on the named side, his face in frame, and the visual readable;
+  - background: every talking-head clip has the same one (Soft drift or Room blur), and each framed visual on an OBS clip has its rounded card behind it, with the visual still animating;
   - each viz animation→hold seam (if the hold workaround was used);
   - each Claude-recorded beat: `list_sound_effects` matches the generated ops, and a frame at a click's time shows the reaction (dialog open, row selected).
 - `get_storyboard` across the whole video, and the final duration via `get_timeline`.
@@ -472,6 +483,7 @@ Once per video. It refuses a second one on purpose: the first handover is what S
 - Screen recordings and B-roll Claude made: which beats, what each shows, results Claude built to record (and what was created in Sam's accounts), retakes, and any beat not recorded and why (a result only Sam can produce, sign-in, macOS permission, not a screen capture).
 - Cleanup: the `--session end` summary (what was closed and deleted). Nothing Claude opened is left open.
 - UI sounds: how many per recorded beat, any accents (`success`, `ui-reveal`), and that they were placed by timestamp, not heard.
+- Which background this video got (Soft drift or Room blur).
 - Layouts used and how many shots of each, the average shot length, and any shot changed to keep the pacing (step 3) or any split swapped for another layout.
 - Overlays placed, out of the edit-map total, by type; any dropped or mirrored to keep the face clear, and any clamped because its anchors ran past the on-camera beat.
 - Zoom count, blurs added, and anything blocked plus the one action that unblocks it.
