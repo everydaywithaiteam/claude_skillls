@@ -156,7 +156,8 @@ Start each short's export as soon as it's verified, then go on editing the next 
 3. **Normalize the audio.** The raw OBS takes measure around −22 LUFS, and Tella doesn't fix that. Run `/Users/sam/Claude/audio_normalization/yt_audio_norm.sh "<downloaded>.mp4"` (it isn't on Claude's PATH). It writes `<name>-normalized_audio.mp4` at −14 LUFS / −1 dBTP and removes the downloaded input, so download again if you need to re-run. Relay any `CHECK THIS` file it writes. It exits non-zero when it lands just under −14 LUFS ("Landed 0.8 LU under target … Nothing to do") but still writes the file, so don't chain the move step on its exit code (v18).
 4. Move the normalized file into the same `yt_shorts/` folder the raw take came from, as **`<raw base name>-export.mp4`**. On a re-export the raw take is already in `originals/`: take the base name from there, or every short lands on the same `-export.mp4` name (it happened in v17). (e.g. `v16 1 - Short_2026-12-03 09-22-05-export.mp4`). `ewai-publish-video` uploads the `-export` file in place of the raw one beside it, and pairs it with `## Short K` by the leading number.
 5. `ffprobe` it: 1080×1920, 30 fps, audio present, and a duration matching the Tella timeline. Pull one frame with ffmpeg to confirm the captions are burned in.
-6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Sam confirmed this layout on 2026-12-03, so do it every time. Don't delete anything.
+6. Move the raw take into `originals/` (create the folder if needed), the same layout as video 15. Sam confirmed this layout on 2026-12-03, so do it every time. Never delete a raw take.
+7. **Delete what the batch didn't use**, following step 10d in `SKILL.md`: test copies in Tella, unused Claude-made images and scenes, and downloads or frames left in the scratchpad. Raw takes, `originals/`, the `-export.mp4` files, the script, the package and Sam's photos all stay.
 
 ### 9. Report (once, at the end of the batch)
 
@@ -164,6 +165,7 @@ A table with one row per short: Tella link, raw → final duration, what was cut
 
 - anything skipped or not supported (e.g. zooms on uploaded clips) and the one thing that would unblock it;
 - loudness results from `yt_audio_norm`;
+- what the cleanup deleted, and anything kept because it wasn't clear;
 - that cuts were checked by frames and storyboards, not watched in motion;
 - the next step: "upload the shorts for video NN" runs `ewai-publish-video`.
 

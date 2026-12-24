@@ -64,7 +64,7 @@ Sam's rule: **Claude solves video problems on its own and brings him only what h
 **Bring to Sam only:**
 - Things only he can do: sign-ins, macOS permission prompts, camera or phone footage, a real upload or production run. Ask for all of them in the single preflight message.
 - Real creative or content choices the script doesn't settle and that change what the video says (e.g. dropping a section, a claim Claude can't verify).
-- Exporting, publishing, or deleting anything in his accounts.
+- Exporting, publishing, or deleting anything in his accounts, except the unused files step 10d covers.
 
 When something can't be fixed, the report says what blocks it and the one action that unblocks it. It doesn't ask Sam to choose among fixes. End the report with a question only when one of the "Bring to Sam" items is actually open.
 
@@ -143,7 +143,7 @@ Rules:
 
 ## Workflow
 
-Create a task list: record missing screen and B-roll footage (if any) → build missing viz clips (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, overlays, zooms, UI sounds, badge, blurs → verify & report.
+Create a task list: record missing screen and B-roll footage (if any) → build missing viz clips (if any) → upload assets → inventory → cleanup → anchor map → layouts, viz, B-roll, overlays, zooms, UI sounds, badge, blurs → verify → delete unused files → report.
 
 ### 1. Inventory
 
@@ -305,7 +305,7 @@ Viz clips are 40 s, so a layout's media never runs out. The legacy hold-the-last
 6. **Add its UI sounds** (step 7). Note the layout's start, duration and in-point when you place it; the sound generator needs all three.
 6. In the report, mention style mismatches the clips introduce, e.g. light-mode Studio clips between dark-mode footage.
 
-After placing everything, `delete_clip` any standalone viz and B-roll clips inside the edited video. Leave separate B-roll recordings (their own Tella videos) alone, and mention Sam can delete them.
+After placing everything, `delete_clip` any standalone viz and B-roll clips inside the edited video. Leave Sam's separate B-roll recordings (their own Tella videos) alone. Everything else unused goes in step 10d.
 
 ### 5b. On-camera overlays (Paper Studio)
 
@@ -470,6 +470,31 @@ python3 ~/.claude/skills/ewai-check-edit/scripts/edit_log.py snapshot --video "v
 
 Once per video. It refuses a second one on purpose: the first handover is what Sam's changes are measured against, so don't work around it.
 
+### 10d. Delete what the edit didn't use
+
+Sam's standing instruction (2026-12-23): when the editing is done, delete the unused files without asking. Do it after 10b and 10c, and again after follow-up edits or an export if they left anything new.
+
+**The test:** Claude made it for this edit, and the finished edit doesn't use it. Both must be true. Read the final timeline (`get_timeline` with `include: ["all"]`) and compare source IDs with `tella_sources.json`; don't judge by file name.
+
+**In Tella:**
+- `delete_video` every test or comparison copy made during this edit. Name each one `<WHAT> TEST – … (safe to delete)` when you create it and note its `videoId`, so none is missed. `delete_video` moves it to Tella's trash.
+- `delete_clip` standalone viz, B-roll and leftover clips Claude added to the edited video that no beat uses.
+- Uploaded sources have no delete tool. Leave them; they don't show in Sam's library.
+
+**On the Mac**, with `/usr/bin/trash <file>…` (never `rm`, so Sam can get a file back):
+- replaced or failed takes, and Claude-made recordings, viz `_4k30.mp4` renders and overlay PNGs that no beat uses, with their `.events.json` and `.plan.json`. Then rebuild `index.md` (`ewai_record.py --index <dir>`) and take their rows out of `tella_sources.json`;
+- contact sheets, frames, downloaded previews and other helper files, wherever they were written.
+
+**Never delete:**
+- anything Sam or Olivia recorded or supplied: raw takes, `originals/`, `raw/`, photos, separate Tella recordings. Used or not, these stay;
+- anything the finished edit uses, and the `(edited)` and final Tella videos;
+- scripts, production packages, viz `.html` sources, `edit_checks/`, thumbnails, `tella_uploads.json`, and everything in `fcp_export/`;
+- music files and backgrounds, which other videos share;
+- a test copy Sam still has to watch or listen to. Delete it once he has chosen;
+- anything from another video or another session.
+
+If it isn't clear who made a file or whether the edit uses it, keep it and name it in the report. Afterwards, check that the edited video's timeline is unchanged and that every source it uses is still `ready` (`get_source`).
+
 ### 11. Report to Sam (concise)
 
 - The check's score, what it caught and what was fixed, any NO you overturned and why, and the timestamps to listen to.
@@ -481,7 +506,7 @@ Once per video. It refuses a second one on purpose: the first handover is what S
 - Edit map vs. cue mismatches, and screen beats whose on-screen content doesn't match the description.
 - Viz and B-roll placement: which take or in-point was used, and any B-roll that loops or is missing.
 - Screen recordings and B-roll Claude made: which beats, what each shows, results Claude built to record (and what was created in Sam's accounts), retakes, and any beat not recorded and why (a result only Sam can produce, sign-in, macOS permission, not a screen capture).
-- Cleanup: the `--session end` summary (what was closed and deleted). Nothing Claude opened is left open.
+- Cleanup: the `--session end` summary (what was closed and deleted), plus what step 10d deleted in Tella and moved to the Trash, and anything kept because it wasn't clear. Nothing Claude opened is left open.
 - UI sounds: how many per recorded beat, any accents (`success`, `ui-reveal`), and that they were placed by timestamp, not heard.
 - Which background this video got (Soft drift or Room blur).
 - Layouts used and how many shots of each, the average shot length, and any shot changed to keep the pacing (step 3) or any split swapped for another layout.

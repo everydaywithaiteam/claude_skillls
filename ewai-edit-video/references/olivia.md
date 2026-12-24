@@ -93,6 +93,7 @@ Check frames and the transcript for anything that identifies where she lives or 
 ## 6. Check and report
 
 - `get_filmstrip` (with `subtitles: true`) on every graphic, plus −0.2 / 0 / +0.2 s around each card's entry and exit. Look for overlapping text, text running past its panel, and graphics over her face. Fix before reporting.
+- Delete what the edit didn't use, following step 10d in `SKILL.md`: test copies, and motion documents or clips placed nowhere if a tool can delete them. Her original recording and earlier `(edited)` videos always stay.
 - Report in plain prose: before/after duration, what was cut and what was kept, the look, each graphic with its whole-video time, caption fixes, chapters, privacy findings, and that it wasn't listened to end to end. Give the edited video's `tella.tv/video/<id>/edit` link. Offer follow-ups: subtler punch-ins, removing cards, a different accent, matching the caption font.
 
 ## 7. Export (only when Sam asks)
