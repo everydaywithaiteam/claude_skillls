@@ -46,5 +46,29 @@
     "photo": "121926/thinking - finger on chin.JPG"
    }
   ]
+ },
+ {
+  "video": "video 20 - thumbnail generation",
+  "date": "2026-12-23",
+  "thumbnails": [
+   {
+    "headline": "THEY TALK NOW",
+    "layout": "two-logos",
+    "palette": "emerald teal + orange",
+    "photo": "121926/cupping both hands to the right.jpeg"
+   },
+   {
+    "headline": "TOO PLAIN?",
+    "layout": "before-after",
+    "palette": "sunset magenta + yellow",
+    "photo": "121926/thumbs up - both.jpeg"
+   },
+   {
+    "headline": "WHO DOES WHAT?",
+    "layout": "labelled-example",
+    "palette": "daylight white + orange red",
+    "photo": "121926/smiling and pointing straight at camera.jpeg"
+   }
+  ]
  }
 ]

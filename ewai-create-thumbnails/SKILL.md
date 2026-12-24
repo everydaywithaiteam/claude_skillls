@@ -14,7 +14,7 @@ Three thumbnails per video, each a different idea. They should look like they co
 - **Sam's face is the real photo.** Cut it out and light its edge, nothing else. Never regenerate, retouch, mirror or change the expression, and never send a photo to an image generator. Only text descriptions of empty backgrounds go to Codex.
 - **Everything shown is true.** Numbers, screens and results come from the video. If text on a real screen is too small, it may be retyped larger with the same words; tell Sam when you did.
 - **No cartoon look.** Photographic backgrounds with depth, no illustrated people, no flat color walls.
-- **Use the tool's logo** when the video is about that tool. Unaltered, one per thumbnail.
+- **Use the tool's logo** when the video is about that tool. Unaltered, one per thumbnail, or both when the video is about two tools working together.
 - **Private things stay out:** check screens for emails, private names, URLs and notifications.
 - Never overwrite thumbnails already in a package without asking.
 
@@ -83,12 +83,14 @@ Write `1.html`, `2.html`, `3.html` in the working folder. Each is a fragment for
 | Circled detail | `circled-detail.html` | a surprise in a real screen |
 | Scoreboard | `scoreboard.html` | tests with real numbers |
 | Struck-out words | `struck-words.html` | opinions, "stop doing this" |
+| Two logos joined by arrows | `two-logos.html` | two tools working together (the one case for two logos) |
+| Labelled example | `labelled-example.html` | who or what made each part of a real result |
 
 A new layout is welcome when none fits. Save it there once Sam likes it.
 
 What makes these work:
 
-- Inter Tight 900, one word in the accent color. One-line headlines run about 175 to 215px, two-line about 220 to 330px.
+- Inter Tight 900, one word in the accent color. One-line headlines run about 175 to 215px, two-line about 220 to 330px. A one-line headline of 13 or more characters next to Sam needs about 145 to 170px, or two lines.
 - Sam is 1050 to 1150px tall, head fully in frame, bottom running off the edge. His head may overlap a letter's edge, but every word must stay readable.
 - He points or looks toward the main thing. Vary the side he stands on.
 - Layers: background, screen or card, Sam, logo. Cards tilt 3 to 5 degrees and have a shadow.
@@ -128,6 +130,6 @@ T finish "<working folder>"
 
 This copies the three finals into the newest package folder and records the photo, layout and palette. If the package already has thumbnails, it stops: ask Sam, then add `--replace`, which moves the old ones into the working folder.
 
-In `upload_metadata_vN.md`, update `## Thumbnail concepts` with the final headlines and drop any "pending" note.
+In `upload_metadata_vN.md`, update `## Thumbnail concepts` with the final headlines, and drop every "pending" note about thumbnails in the file, including the one under `## Upload settings / checklist`.
 
 Then show Sam `preview.jpg` and tell them: which one to upload first and why, the best rival for the A/B test, the canvas link, and any screen text you retyped. Test & Compare can only be started in YouTube Studio on a computer.

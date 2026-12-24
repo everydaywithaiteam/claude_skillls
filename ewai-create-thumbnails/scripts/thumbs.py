@@ -372,7 +372,8 @@ def cmd_render(a):
         (x, y, x2, y2), font = found
         print(f"{png.name}: headline spans left {x} to right {x2}, top {y} to bottom {y2}")
         if x < 30 or x2 > 1890 or y < 0 or y2 > 1080:
-            problems.append(f"{png.name}: the headline is too close to or past the edge (keep 30..1890)")
+            fix = f"; at left {x}, multiply its font size by {(1880 - x) / (x2 - x):.2f}" if 30 <= x < 1880 < x2 else ""
+            problems.append(f"{png.name}: the headline is too close to or past the edge (keep 30..1890){fix}")
         if not font:
             problems.append(f"{png.name}: Inter Tight did not load; is the Mac online?")
     for (page, png), ok in zip(jobs, done):
