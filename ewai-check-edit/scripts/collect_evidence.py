@@ -128,7 +128,9 @@ def shots(d):
     det = {c['clipId']: c for c in d['details']['clips']}
     for c in d['clips']:
         q, o = det[c['id']], c['timelineStartMs']
-        lays = [l for l in q.get('layouts', []) if l['id'] != 'base']
+        # Tella gives no times for a layout that covers the whole clip. It goes first, so timed ones win.
+        lays = sorted((l for l in q.get('layouts', []) if l['id'] != 'base'), key=lambda l: 'startTimeMs' in l)
+        lays = [{'startTimeMs': 0, 'durationMs': c['durationMs'], **l} for l in lays]
         for x in range(0, c['durationMs'], 100):
             k, src = 'face', None
             for l in lays:
