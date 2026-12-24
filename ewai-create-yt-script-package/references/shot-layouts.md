@@ -94,4 +94,28 @@ Tested on 2026-12-19 on a copy of video 19 ("LAYOUT TEST – v19 first 4 min"). 
 - Tella flips the sections after a new layout back to `spring`; set them to `hardCut` again.
 - No round badge on these layouts (the viz clip carries its own corner logo).
 
+#### Background and visual card
+
+Behind the framed layouts (`viz-bubble`, `screen-bubble`, `split-right`, `split-left`) the clip's background shows. Never leave it a plain solid colour: Sam found the flat grey in video 20 out of place. On 2026-12-23 he approved two backgrounds:
+
+| Background | `update_clip` `background` | Look |
+| --- | --- | --- |
+| Soft drift | `{type: video, sourceId: su_cmy10og3000rh08jq60349zzn}` | Pale blue, teal, peach and lavender, moving slowly |
+| Room blur | `{type: ambient}` | Sam's own camera picture, heavily blurred |
+
+**One background per video.** `ewai-edit-video` picks one at random and uses it on every clip. Never mix the two in one video.
+
+On an OBS clip, put a rounded card behind each framed visual or screen, so it matches Sam's card. `add_shape_overlay`: `shapeType: square`, `fill {type: solid, color: "#f7f8fa"}` (the visuals' paper colour), `corners: regular`, `cornerRadius: 20`, `shadow: deep`, with the same start and duration as the visual. It is 10px larger on every side:
+
+| Layout | Card `point` | Card `dimensions` |
+| --- | --- | --- |
+| `viz-bubble`, `screen-bubble` | `{xPct: 1.5625, yPct: 2.778}` | `{width: 1460, height: 830}` |
+| `split-right` | `{xPct: 1.5625, yPct: 19.907}` | `{width: 1140, height: 650}` |
+| `split-left` | `{xPct: 39.0625, yPct: 19.907}` | `{width: 1140, height: 650}` |
+
+- Add the card before the visual in the batch, so the visual sits on top.
+- Don't fill the shape with the visual itself: Tella shows only its first frame.
+- `viz-full`, `screen-full`, `split-half` and `camera` need no card.
+- Tested with visualizations. With a dark screen recording the card shows as a thin light border; check one frame the first time.
+
 **Tella-recorded clips** (`layoutSceneType: combi`, a screen plus a separate camera) can use Tella's own layouts: `camera-bubble` (bottom-right, M, portrait) for `screen-bubble` and `viz-bubble`, and `side-by-side` `regular` with the visual in the screen slot for splits. These weren't re-tested on 2026-12-19; check one frame the first time.
