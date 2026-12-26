@@ -6,6 +6,10 @@ Create clear, natural spoken scripts that sound like Sam explaining something us
 
 Before drafting or revising, read [spoken-voice-guide.md](spoken-voice-guide.md) and its before/after examples in [spoken-voice-examples.md](spoken-voice-examples.md). The spoken guide is the source of truth for how every line sounds: who the viewer is, everyday openings, the problem before the tool name, job titles for tools, "say you're a…" examples, plain words beside any jargon, short lines, counting out loud, and Sam's recurring phrases. Where anything below conflicts with it, the spoken guide wins.
 
+## What the video is about
+
+Read [channel-positioning.md](channel-positioning.md) before drafting. It sets the angle, the viewer, what Sam covers and what goes in the description instead. The script carries what happened to Sam and what they made of it. Leave a `[Sam: …]` placeholder for any story, opinion or reaction Sam hasn't given.
+
 ## Drafting approach
 
 Infer the topic, intended viewer, useful outcome, source material, approximate length, and call to action from the request. Ask a question only when a missing answer would materially change the result; otherwise make a reasonable assumption and disclose it briefly after the script.
@@ -32,7 +36,7 @@ Avoid stiff prose, marketing language, motivational slogans, repetitive summarie
 
 ## Channel identity and recurring bookends
 
-In standalone long-form videos, the channel intro comes right after the hook's result and promise, never before them: “I’m Sam Kamela. This is Everyday with AI: making the annoying parts of work a little less annoying.” Weave it in rather than inserting it as a block, and use it once per video.
+In standalone long-form videos, the channel intro comes right after the hook's result and promise, never before them: “I’m Sam Kamela. I’ve led engineering teams for years. Now I’m learning to lead AI agents, and I show you what happens. This is Everyday with AI.” Weave it in rather than inserting it as a block, and use it once per video.
 
 End standalone long-form videos, after the useful takeaway and a concise natural call to action when one is warranted, with:
 

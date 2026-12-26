@@ -67,6 +67,8 @@ Also read [references/story-structure-playbook.md](references/story-structure-pl
 
 Do not draft a generic script first and merely imitate Sam's tone afterward. If the voice skill or its required guide cannot be read, stop before generating the production script and tell the user; never silently substitute another voice workflow.
 
+Read [references/channel-positioning.md](references/channel-positioning.md) before all of these. Check the source against its four-part test, and tell Sam if it fails before writing the package. Carry the outline's `## Sam's part` answers into the script. If any are missing, ask Sam for them once, in one message, and leave `[Sam: …]` placeholders until they answer. Put the how-to that the script leaves out (setup steps, definitions, full prompts) in the description in `upload_metadata_vN.md`.
+
 ### 2. Gather and inspect inputs
 
 Read every supplied outline, transcript, script, and production contract before deciding the asset plan. Use this precedence when sources disagree:
@@ -191,7 +193,7 @@ Keep all testing and verification off camera. The audience wants the result and 
 
 - Do not write sections, beats or screen recordings whose job is to set up a test, explain fairness controls or a scoring rubric, read out individual runs, re-run something, or check Claude's output for errors. When a result came from a test, say how it was produced in one sentence at most and show the result (a scorecard visualization or one stat is fine).
 - Do not add "I double-checked…", "let's verify…", "to be fair…" or "this is only N runs, not a study" lines. Put the method and its caveats in the description or on the companion page when they matter.
-- Show a failure or recovery only when it teaches the viewer a concrete fix they will need, and show the shortest sequence that delivers it.
+- Show a failure when it teaches the viewer a concrete fix, or when it changed what Sam would trust AI with. Show the shortest sequence that delivers it.
 
 Create three thumbnail concepts around different hooks (`references/brand-style.md`). Recommend one primary option and identify the strongest A/B alternative.
 

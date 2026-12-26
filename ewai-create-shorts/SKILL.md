@@ -20,6 +20,7 @@ Run the bundled validator by absolute path: `python3 -I ~/.claude/skills/ewai-cr
 
 Before drafting:
 
+0. Read [channel-positioning.md](../ewai-create-yt-script-package/references/channel-positioning.md) in the same folder as the voice files below. Prefer moments where something happened to Sam: a call they made, a surprise, a mistake. Never invent one.
 1. Read [EwAI - Script Voice](../ewai-create-yt-script-package/references/script-voice.md) (`~/.claude/skills/ewai-create-yt-script-package/references/script-voice.md`) and the spoken voice guide it requires, `spoken-voice-guide.md` with its examples in `spoken-voice-examples.md`, in the same folder. Apply that voice to every spoken script, title and description. These are shared with the long-form skill on purpose: don't copy them here.
 2. From [story-structure-playbook.md](../ewai-create-yt-script-package/references/story-structure-playbook.md) in the same folder, use only the hook and receipt patterns, plus "Show the result, never the test" at the top. A Short has no numbered spine, open loop, bridges, channel intro or subscribe ask, and the hook's long-form timings (10 seconds to the result, 30 seconds to say the title's promise) are replaced by **The first two seconds** below.
 3. In package mode, also read [references/upstream-package.md](references/upstream-package.md) for the package's files.

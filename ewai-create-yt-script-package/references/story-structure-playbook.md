@@ -4,6 +4,8 @@ Structure patterns for long-form Everyday With AI scripts. They were studied fro
 
 **Show the result, never the test.** Viewers came for what the thing does and what to do about it, not for how Sam checked it. Off camera, Sam still tests everything; on camera, the video shows only the outcome. Do not film or narrate test setups, fairness rules ("same project, fresh session, same model"), scoring rubrics, run-by-run readouts, re-runs, or checks of Claude's output. When a result came from a test, say how it was produced in one sentence at most ("I ran each prompt three ways") and go straight to what happened. The method can live in the description or on the companion page.
 
+What happened to Sam is part of the result, not the test: the work they handed over, the call they made, and the moment it went wrong. Keep those in ([channel-positioning.md](channel-positioning.md)).
+
 Do not copy the reference channel's hype register. No ALL-CAPS titles, "holy smokes", "this changes everything", "killed 1,000 startups" or invented stakes. Sam's version of every pattern below is calmer, more specific and more honest.
 
 ## 1. The hook: proof, problem, promise, count (first ~20 seconds)
@@ -54,7 +56,7 @@ Inside each numbered item, use this order unless the material reads better anoth
 1. **Name it** (the spoken signpost).
 2. **The familiar pain**: one or two sentences the viewer has lived: "You ask a simple question and it takes two minutes to answer." Say the problem before naming the tool that fixes it.
 3. **What's actually going on**, in plain English, ideally through the anchor analogy. If it's still abstract, add one "Say you're a [job]…" example with a job that isn't Sam's.
-4. **What to do**: the exact click path, setting or prompt, spoken verbatim when it's short. Long prompts go to the companion page, not the teleprompter.
+4. **What to do**: the one decision, setting or short prompt the story needs. Setup steps, definitions and longer prompts go in the description or the free download, not the teleprompter.
 5. **Result**: the finished thing, a number, a before/after, or the visible change on screen. Show what it produced, not the steps Sam took to check it. Turn it to the viewer when it helps: what this means for their work.
 6. **Bridge**: end on the problem the *next* item solves. "That fixes the effort. But even on low you might be paying for the wrong model." This bridge is the main retention device; every item except the last gets one.
 
