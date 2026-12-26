@@ -34,4 +34,10 @@ mkdir -p ~/.claude/agents
 ln -s ~/Claude/skills/ewai-check-edit/agents/ewai-checker.md ~/.claude/agents/ewai-checker.md
 ```
 
+Claude Projects threads run in the cloud and can't see `~/.claude/skills/`. They load skills from this repo's `.claude/skills/` instead, so each skill is also linked there. When you add a skill, add its link and commit it:
+
+```bash
+cd ~/Claude/skills && ln -s ../../<skill-name> .claude/skills/<skill-name>
+```
+
 On a new machine: clone this repo to `~/Claude/skills`, then create the symlinks above.
