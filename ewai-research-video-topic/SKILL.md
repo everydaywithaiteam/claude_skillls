@@ -9,7 +9,7 @@ Produce one controlling Markdown outline in the video project. Lead with a speci
 
 ## Where this fits
 
-**This skill** → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`.
+`/ewai-find-video-ideas` (optional) → **this skill** → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`.
 
 The outline this skill writes is the controlling outline that `/ewai-create-yt-script-package` annotates in place. Don't run the next skill automatically.
 
@@ -23,7 +23,8 @@ The outline this skill writes is the controlling outline that `/ewai-create-yt-s
 ## 1. Find the project and the concrete starting point
 
 - Use the supplied project folder, or the current video project when clear. Find and read its existing controlling outline and relevant project files, app state, assets, notes, or known constraints. Update the existing outline in place. If none exists, create `video-plan.md` in that project. Ask when multiple outlines are equally plausible or a missing decision materially changes what can be demonstrated.
-- Identify the intended viewer, their concrete problem, and what Sam can credibly show. The default viewer is the one in `ewai-create-yt-script-package/references/spoken-voice-guide.md`: someone who uses ChatGPT or Claude at work but isn't a developer. Describe their problem in their words, not the tool's. Prefer a specific feature, setting, file format, released capability, real project file or workflow. A project asset can supply the example. The video's hook should explain why the feature matters to the viewer.
+- Read `ewai-create-yt-script-package/references/channel-positioning.md` first and run the idea through its four-part test. If the idea fails, suggest the closest version that passes before researching further.
+- Identify the intended viewer, their concrete problem, and what Sam can credibly show. The default viewer is the one in the positioning file: someone who leads work or a team, uses ChatGPT or Claude, and isn't a developer. Describe their problem in their words, not the tool's. Prefer a specific feature, setting, file format, released capability, real project file or workflow. A project asset can supply the example. The video's hook should explain why the feature matters to the viewer.
 - Carry over user-approved creative decisions, length, and production constraints. Prefer material Sam can build or test in the available environment. Distinguish what is already working from what needs a test.
 - Keep private names, file contents, account data, and secrets out of public searches. Search public feature names and sanitized descriptions.
 
@@ -37,7 +38,7 @@ The outline this skill writes is the controlling outline that `/ewai-create-yt-s
 ## 3. Select an angle and write the hook
 
 - Compare two to four distinct angles where the evidence supports them. For each, identify the viewer, their payoff, the closest competing treatment, the footage that would prove the angle, and the main risk. Rewording a title does not create a distinct angle.
-- Prefer the idea with a clear viewer payoff, a meaningful difference from the closest coverage, and a result Sam can film. If the best idea overlaps with existing coverage, narrow it to a different audience, workflow, constraint, comparison, or result worth showing. State the real difference.
+- Prefer the idea with a clear viewer payoff, a meaningful difference from the closest coverage, and a result Sam can film. Between two good ideas, pick the one where more happens to Sam. If the best idea overlaps with existing coverage, narrow it to a different audience, workflow, constraint, comparison, or result worth showing. State the real difference.
 - Express the choice as one sentence that includes **the concrete starting point, what changes, and the visible consequence**. Draft a spoken hook and a working title that promise the same result. A release or product name can establish context. Give the title a specific action, result, or question, and word it by the title rules in section 12 of `ewai-create-yt-script-package/references/story-structure-playbook.md`: the viewer's search words, not Sam's own names for things, 60 characters or fewer. Name the result the first ten seconds will show; a post, quote or announcement is context, not the opening. Write the spoken hook by the spoken voice guide (rules 1 and 2): the result, then one everyday comparison, and the problem before any tool name. Suggest a "Say you're a [job]…" example for each main beat so the script skill has one ready.
 - Build the outline around the result. Show the before, make the change, and show the outcome. Use the real interface or data when it supports the claim. Put a visible result near the opening to earn attention. Any test Sam runs to confirm the result happens in preflight: the outline's filmed beats show what came out, not the test setup, scoring, re-runs or checks of Claude's output. Extend the runtime with more use cases or a useful exception, not with verification.
 - Match the claim to the evidence. Use a question or test title while the result is unknown. Record the precise preflight and give alternate wording or an alternate beat if the result differs. Respect capture constraints. An outline should identify repeatable demo milestones and any native-app or permission checks without promising unverified automation.
@@ -49,6 +50,7 @@ Write the outline, then reread it as a skeptical viewer and a competing creator.
 - **Specificity:** Could the title fit several unrelated AI announcements? Can the opening name the feature, input or workflow and the outcome in plain language?
 - **Differentiation:** What exactly did the nearest source already show? Is the difference meaningful to this viewer? How much of the search could be inspected?
 - **Payoff and proof:** What will viewers learn or be able to do? What visible before-and-after, comparison, or result backs the claim? Is it feasible with the files, version and access available?
+- **Positioning:** Could Claude have made this video without Sam? Does it stay within the positioning file's limits?
 - **Story and production:** Does each beat lead to the promised payoff? What should be cut, moved earlier, or added? Do the screen actions, expected states, conditional wording and rough timing give `/ewai-create-yt-script-package` enough to work with?
 - **Accuracy:** Do sources support the claim? Are dates, availability, prior work, and untested outcomes represented accurately? Does the challenge expose any remaining decision Sam actually needs to make?
 
@@ -57,6 +59,8 @@ Write the outline, then reread it as a skeptical viewer and a competing creator.
 Adapt the project's established headings. Keep one outline as the source of truth. When starting from a blank file, use this shape:
 
 - **Working title and spoken hook.** Give the recommended angle, the intended viewer, and what they will see or learn.
+- **Sam's part.** The three questions from the positioning file, worded for this video, with Sam's answers or `[Sam: …]` placeholders. Ask Sam for them when you hand over the outline.
+- **How-to for the description.** The setup steps, definitions and prompts that stay out of the script.
 - **Why this angle.** Include the strongest adjacent coverage, the specific difference, and decisive tradeoffs for alternatives. Provide ordinary Markdown source links and identify access gaps. Separate primary capability evidence from coverage evidence.
 - **Timed outline.** Give rough sections with what Sam explains, what the viewer sees, and the proof or result for each sequence. Link relevant project files using relative paths. Mark timings as planning estimates.
 - **Demo and claim checks.** State what already works, what needs verification, and what alternate framing fits if a key result fails.
