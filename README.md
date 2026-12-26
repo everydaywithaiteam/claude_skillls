@@ -4,6 +4,7 @@ Personal Claude Code skills for the Everyday With AI channel.
 
 | Skill | Purpose |
 |---|---|
+| `ewai-find-video-ideas` | Reads Reddit, YouTube and other forums for ideas that fit the channel's positioning, each with the thread behind it |
 | `ewai-research-video-topic` | Step 0: research coverage, pick a testable angle and hook, write/refine the controlling `video-plan.md` outline |
 | `ewai-create-yt-script-package` | Step 1: outline/transcript → Sam-voiced production script + full package (`yt_production_package_vN/`) |
 | `ewai-create-yt-visualizations` | HyperFrames-ready HTML visualizations + 4K b-roll clips |
@@ -15,7 +16,9 @@ Personal Claude Code skills for the Everyday With AI channel.
 
 `ewai-publish-video` lives in the `yt_uploader` repo, next to the code it drives.
 
-Production order: `/ewai-research-video-topic` → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`. `ewai-create-thumbnails` runs by itself at the end of the edit's export, or before publishing if the package has no thumbnails.
+The channel's angle lives in one file, `ewai-create-yt-script-package/references/channel-positioning.md`. The idea, research, script and Shorts skills all read it.
+
+Production order: `/ewai-find-video-ideas` (when you need an idea) → `/ewai-research-video-topic` → `/ewai-create-yt-script-package` → `/ewai-create-yt-visualizations` → `/ewai-edit-video` → `/ewai-publish-video`. `ewai-create-thumbnails` runs by itself at the end of the edit's export, or before publishing if the package has no thumbnails.
 
 Shorts: `/ewai-create-shorts` → record in OBS → `/ewai-edit-video` → `/ewai-publish-video`.
 
