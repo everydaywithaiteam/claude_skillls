@@ -15,9 +15,9 @@ And from Sam's own takes in Tella: Sam reads the prompter word for word, so what
 
 ## Who's watching
 
-One person who uses ChatGPT or Claude at work and is curious, but isn't a developer. They know what a chat window is. They don't know what a hook, a CLI, an MCP or a system prompt is, and they won't look it up. If they have to stop and decode a word, they're gone.
+One person who uses ChatGPT or Claude at work, leads work or a team (or soon will), and is starting to hand some of it to AI. They aren't a developer. They know what a chat window is. They don't know what a hook, a CLI, an MCP or a system prompt is, and they won't look it up. If they have to stop and decode a word, they're gone.
 
-Sam is the friend at work who tried it first and is telling them what happened.
+Sam is the friend at work who has led teams for years, tried this first and is telling them what happened. The channel's angle is in [channel-positioning.md](channel-positioning.md).
 
 ## The rules
 
@@ -81,7 +81,7 @@ The channel intro and sign-off in [script-voice.md](script-voice.md) are Sam's r
 ## What goes
 
 - Acronyms and engineering shorthand without plain words beside them.
-- Cost, scope and ownership talk aimed at a manager ("protect scope", "who funds this").
+- Management jargon ("protect scope", "who funds this"). The viewer may lead a team, but say it the way you'd say it to a friend.
 - Leading with sources and authority ("Boris Cherny, who leads…") before the viewer knows why they should care.
 - Dense lists of what changed ("added a backup call, then pre-warmed the connection, then…"). Pick the one change that matters and say it in plain words.
 - Written-only phrasing: "the former", "respectively", parentheses, semicolons, slashes.
