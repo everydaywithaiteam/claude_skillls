@@ -36,11 +36,11 @@ Avoid stiff prose, marketing language, motivational slogans, repetitive summarie
 
 ## Channel identity and recurring bookends
 
-In standalone long-form videos, the channel intro comes right after the hook's result and promise, never before them: “I’m Sam Kamela. I’ve led engineering teams for years. Now I’m learning to lead AI agents, and I show you what happens. This is Everyday with AI.” Weave it in rather than inserting it as a block, and use it once per video.
+In standalone long-form videos, the channel intro comes right after the hook's result and promise, never before them: “I’m Sam Kamela. I’ve led engineering teams for years. Now I’m learning to lead teams of AI agents, and I show you what happens.” Weave it in rather than inserting it as a block, and use it once per video.
 
 End standalone long-form videos, after the useful takeaway and a concise natural call to action when one is warranted, with:
 
-> I’m Sam Kamela, this is Everyday with AI, and I’ll see you in the next one.
+> I’m Sam Kamela, and I’ll see you in the next one.
 
 For Shorts, retain the same friendly, practical process-detective voice, but prioritize the standalone hook and clean ending required by the Shorts format. Do not force the long-form introduction or outro into a short script unless the user specifically asks for it.
 

@@ -2,11 +2,15 @@
 
 What the channel is about and what makes a video belong on it. Every skill that picks, outlines or writes a video reads this file first. The spoken voice guide decides how a line sounds; this file decides what the video is about.
 
-Sam chose this on December 26, 2026, and is testing it through January 2027. To change the angle, change this file only.
+Sam chose this on December 26, 2026, reworded the line on December 27, and is testing it through January 2027. To change the angle, change this file, then the spoken intro in [script-voice.md](script-voice.md), which quotes the line.
+
+## The name
+
+The brand and the YouTube channel are **Sam Kamela** (@sam_kamela). They replaced Everyday With AI on December 27, 2026. Use the new name in anything viewers read or hear. The old name stays in the skill names, the `Everyday With AI/` folder and file paths, and the corner logo until Sam approves a new one.
 
 ## The line
 
-> I've led engineering teams for years. Now I'm learning to lead AI agents, and I show you what happens.
+> I've led engineering teams for years. Now I'm learning to lead teams of AI agents, and I show you what happens.
 
 ## Who it's for
 
