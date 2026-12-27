@@ -130,7 +130,7 @@ Use this structure:
 
 ### Tags
 
-[Six to ten comma-separated tags, including Everyday With AI]
+[Six to ten comma-separated tags, including Sam Kamela]
 
 ### Script
 
@@ -149,7 +149,7 @@ Repeat these five fields for every Short in this exact order: `Title`, `Descript
   - one specific result, number or before/after; a question works when the Short answers it;
   - title case, no all-caps words, no hashtags in the title, no hype or claims the Short doesn't show.
 - Make `Description` a finished, audience-facing paragraph that can be pasted directly into the YouTube upload page. Use one to three concise sentences that explain the useful takeaway. Include source credit when applicable. Do not include Markdown styling, placeholders, production notes, or instructions to the uploader.
-- Make `Tags` a single physical line containing six to ten plain-text tags separated by commas and spaces. Include `Everyday With AI`. Do not use hashtags, bullets, code formatting, or explanatory text in this field.
+- Make `Tags` a single physical line containing six to ten plain-text tags separated by commas and spaces. Include `Sam Kamela`. Do not use hashtags, bullets, code formatting, or explanatory text in this field.
 - Write each `Script` on one physical line as a single paragraph.
 - Make `On-screen phrases` two or three short, optional text overlays in narrative order, separated by ` → `. They should reinforce the spoken point without requiring B-roll, screenshots, or complex editing.
 - Do not add thumbnail concepts, shot lists, hashtags, B-roll, or other screen directions unless the user requests them.

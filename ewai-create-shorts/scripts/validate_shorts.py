@@ -170,8 +170,8 @@ def validate(markdown: Path, prompter: Path, expected_count: int) -> list[str]:
             )
         if any("#" in tag for tag in tags):
             errors.append(f"Short {md_short.number} tags must not contain hashtags.")
-        if "everyday with ai" not in {tag.casefold() for tag in tags}:
-            errors.append(f"Short {md_short.number} tags must include 'Everyday With AI'.")
+        if "sam kamela" not in {tag.casefold() for tag in tags}:
+            errors.append(f"Short {md_short.number} tags must include 'Sam Kamela'.")
 
         phrases = [phrase.strip() for phrase in md_short.on_screen_phrases.split("→")]
         if not 2 <= len(phrases) <= 3 or any(not phrase for phrase in phrases):
