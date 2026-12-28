@@ -63,7 +63,8 @@ Each Short must:
 - stay simple and conversational, normally about 35 to 50 seconds;
 - preserve product names, technical terms, facts, limitations, and uncertainty from the source;
 - avoid invented results, experiences, statistics, links, or features;
-- end cleanly without forcing a call to action into every Short.
+- end cleanly without forcing a call to action into every Short;
+- when it points to the long video, use the wording in **Pointing to the long video**.
 
 For build and automation videos, center every Short on what Sam built. Follow the structure below by default. For other topics (books, ideas, experiences), use the strongest source-backed takeaway with the same standalone clarity: hook with the useful idea, credit the creator, explain it in plain words with one concrete example, and close with what a viewer can try. Do not force seven unrelated lessons out of one project.
 
@@ -74,6 +75,15 @@ A Shorts viewer decides in about two seconds. The first sentence is the payoff o
 - Under 12 words, about the viewer or the result. Yes: "Claude rewrote all three of my thumbnails. I asked for one." No: "So I've been experimenting with something in Claude Code."
 - Nothing before it: no "hey", "so", "in this video", "quick tip", channel line or credit. A creator credit comes right after the first sentence.
 - The title's promise is in that first sentence or the next one.
+
+### Pointing to the long video
+
+The same recording goes on YouTube, TikTok and Instagram, so the spoken words have to be true on all three. Links in Shorts descriptions and Instagram captions can't be clicked.
+
+- Say where the video is, by name: "The full video is on my YouTube channel, Sam Kamela." Small changes to fit the sentence before it are fine.
+- Never say "in the description", "link below", "link in the comments", "linked here" or "link in bio".
+- Package mode only, as the last sentence, and only in Shorts where the long video adds something the viewer now wants. Most Shorts end without it. The Short must still make sense on its own.
+- Standalone Shorts have no long video, so leave it out.
 
 ### No test content
 
@@ -87,7 +97,7 @@ Use this sequence naturally.
 2. Say the problem in the viewer's words first, then what the tool is (a job title helps: "a doorman for your prompts") and where it fits. Name its input and the action the user takes, such as exporting a video and running one command.
 3. Describe two or three simple processing steps and the useful output. Make the benefit understandable without a demonstration.
 4. Add one relevant differentiator, safeguard, or limitation. Connect it to the build instead of turning it into an isolated technical lesson.
-5. When published source code is confirmed, include a brief spoken GitHub mention near the end and the exact supplied repository URL in every Short’s description. Invite viewers to inspect or adapt it. Do not read URLs aloud, invent link placement, or promise universal compatibility, free licensing, easy installation, or results that the source does not establish.
+5. When published source code is confirmed, include a brief spoken GitHub mention near the end (say it's on GitHub, not that it's in the description) and the exact supplied repository URL in every Short’s description. Viewers can read that URL but not click it. Invite viewers to inspect or adapt it. Do not read URLs aloud, invent link placement, or promise universal compatibility, free licensing, easy installation, or results that the source does not establish.
 
 Vary the opening or practical benefit while repeating the context each viewer needs. Useful angles include the original problem, building with AI, fitting into an existing workflow, preserving originals, and flagging results for review.
 
@@ -191,4 +201,4 @@ Set `--expected-count` to the requested number of Shorts. Fix every reported err
 
 Review each Short in isolation, hiding the main video and the other scripts. For a build Short, confirm that a new viewer can identify the problem, what Sam built, the basic workflow, and the useful output or benefit. For a book or creator Short, confirm the idea, the spoken credit right after the hook, the credit in the description, and that nothing is presented as Sam's own experience unless he said so. When source code is published, confirm a spoken availability mention and the exact repository URL in that Short’s description. Rewrite anything that requires the main video to make sense. The format validator does not replace this editorial check.
 
-Return the two absolute saved paths, the name of the script now in Elgato Studio's Scripts library, and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the spoken-only Voice Sync formatting with two blank lines between scripts. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`.
+Return the two absolute saved paths, the name of the script now in Elgato Studio's Scripts library, and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the spoken-only Voice Sync formatting with two blank lines between scripts. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`. In package mode, also remind Sam to choose the long video as each Short's **Related video** in YouTube Studio when uploading: it's the clickable way from a Short to the long video.
