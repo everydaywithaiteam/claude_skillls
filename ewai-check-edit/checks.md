@@ -1,6 +1,6 @@
 # Edit checks
 
-Sam approved questions 1–16 on 2026-12-22. They come from his feedback on videos 14–19. He asked for question 17 the same day. The checker answers each one for a finished edit. **Yes = pass.** Every "no" needs a timestamp and one line saying what is wrong.
+Sam approved questions 1–16 on 2026-12-22. They come from his feedback on videos 14–19. He asked for question 17 the same day, and extended question 7 to long-form on 2026-12-28. The checker answers each one for a finished edit. **Yes = pass.** Every "no" needs a timestamp and one line saying what is wrong.
 
 Only Sam adds, removes or rewords a question. The worker, the checker and the coach never edit this file.
 
@@ -16,7 +16,7 @@ Only Sam adds, removes or rewords a question. The worker, the checker and the co
 | | **Picture** | | | |
 | 5 | Can you read the text on every screen? | L | One frame per screen shot | First Tella test |
 | 6 | Is every visual fully in frame? | L, S | One frame per visual | 50/50 layout test |
-| 7 | Is Sam's head centred (45–55% across)? | S | Face position measured on several frames | v16 and v19 Shorts |
+| 7 | Is Sam's head centred (45–55% across)? In long-form, across every box or half frame he appears in; full-frame shots don't count | L, S | Face position measured on several frames of each shot | v16 and v19 Shorts; v22 at 2:16 |
 | 8 | Is Sam's face never covered? | L, S | One frame per overlay | v17 Shorts |
 | 9 | Does every shot last 8+ seconds, apart from one opening flash? | L | Shot list from the Tella timeline | Sam's pacing note, 2026-12-19 |
 | 10 | Does the screen match what Sam is saying? | L, S | Frames beside the words spoken at that moment | v17 (found by Claude) |

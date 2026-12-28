@@ -400,6 +400,7 @@ def longform(a, out):
                 if n:
                     extra += '  source clip %.1fs %s' % (n, 'SHORTER THAN ITS SECTION' if n + .1 < m[1] / 1000 else 'long enough')
             w.write('%s  %.1fs  %s  %s  %s\n' % (ts(m[0] / 1000), m[1] / 1000, m[2], m[3], extra))
+    head_boxes(a, d, det, out)
     if not a.video:
         open(out + '/NO_FRAMES.txt', 'w').write('No rendered video was given, so there are no frames. Picture questions that need them cannot be answered.\n')
         return
@@ -470,6 +471,75 @@ def finish_frames(pool, early, video, out, words, gaps):
             w.write('%s: %s\n' % (f, ', '.join(ts(cam[i]) for i in grp)))
     for i in os.listdir(tmp):
         os.remove(tmp + '/' + i)
+    os.rmdir(tmp)
+
+
+def sam_boxes(d):
+    """Every shot where Sam sits in a card or half frame: start, length (s), clip number, start in clip, crop, layout."""
+    det = {c['clipId']: c for c in d['details']['clips']}
+    for n, c in enumerate(d['clips']):
+        for l in det[c['id']]['layouts']:
+            y = l['layout']
+            if l['id'] == 'base' or y.get('kind') in ('fullscreen', 'middle', 'screen-only', 'camera-only') or (y.get('subject') or {}).get('hidden'):
+                continue
+            at = l.get('startTimeMs', 0) / 1000
+            yield c['timelineStartMs'] / 1000 + at, l.get('durationMs', c['durationMs']) / 1000, n, at, l.get('crop') or {}, y
+
+
+def head_boxes(a, d, det, out):
+    """Q7 for long-form. Uses the raw takes when given (they need no export), else the exported video."""
+    tmp = out + '/head_tmp'
+    os.makedirs(tmp)
+    rows, jobs = [], []
+    for k, (t0, length, n, at, crop, y) in enumerate(sam_boxes(d)):
+        l, r = crop.get('left', 0), crop.get('right', 0)
+        even = y['kind'] == 'side-by-side' and y.get('style') == 'even'
+        known = y['kind'] == 'custom' or even
+        rows.append((t0, length, y['kind'], known))
+        if not known:
+            continue
+        # crop=w:h:x:y for the part of the picture that is Sam's box
+        if a.takes:
+            c = d['clips'][n]
+            cuts = det[c['id']].get('cuts') or []
+            ks = kept_segments(cuts, c['durationMs'] + sum(q['durationMs'] for q in cuts))
+            w, h = 3840 - l - r, 2160 - crop.get('top', 0) - crop.get('bottom', 0)
+            vis = min(w, h * 960 / 1080) if even else w
+            vf = 'scale=3840:2160,crop=%d:2160:%d:0,scale=-2:1080' % (vis, l + (w - vis) / 2)
+        elif even:
+            vf = 'scale=1920:1080,crop=960:1080:%d:0' % (960 if y.get('position') == 'left' else 0)
+        else:
+            p, q = y['subject']['point'], y['subject']['dimensions']
+            w = q['width'] * (3840 - l - r) / 3840
+            vf = 'scale=1920:1080,crop=%d:%d:%d:%d' % (w, q['height'], p['x'] + (q['width'] - w) / 2, p['y'])
+        for i, x in enumerate(np.linspace(.5, max(.5, length - .5), min(16, max(3, int(length / 1.5))))):
+            f = '%s/%03d_%02d.jpg' % (tmp, k, i)
+            if a.takes:
+                left = at + x
+                for s, e in ks:
+                    if left < e - s:
+                        jobs.append((a.takes[n], s + left, f, vf))
+                        break
+                    left -= e - s
+            else:
+                jobs.append((a.video, t0 + x, f, vf))
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda j: grab(*j), jobs))
+    paths = [j[2] for j in jobs if os.path.exists(j[2])]
+    said = subprocess.run(['swift', HERE + '/face.swift'] + paths, stdout=subprocess.PIPE, universal_newlines=True).stdout if paths else ''
+    with open(out + '/head_position.txt', 'w') as w:
+        w.write("Q7. Head centre, % across the box or half frame Sam is in. Pass is a median of 45-55 in every shot. Full-frame shots don't count.\n")
+        if not rows:
+            w.write('Sam is never in a box or half frame.\n')
+        for k, (t0, length, kind, known) in enumerate(rows):
+            v = [float(m) for m in re.findall(r'(?m)^%03d_\d+\.jpg ([\d.]+)$' % k, said)]
+            total = sum(os.path.basename(j[2]).startswith('%03d_' % k) for j in jobs)
+            w.write('%s to %s  %s  %s\n' % (ts(t0), ts(t0 + length), kind,
+                    'NOT MEASURED: judge it from the frames' if not known else 'no face found in %d frames' % total if not v else
+                    'median %.1f, range %.1f-%.1f, face found in %d of %d frames  %s' % (
+                        np.median(v), min(v), max(v), len(v), total, 'inside 45-55' if 45 <= np.median(v) <= 55 else 'OUTSIDE 45-55')))
+    for f in os.listdir(tmp):
+        os.remove(tmp + '/' + f)
     os.rmdir(tmp)
 
 

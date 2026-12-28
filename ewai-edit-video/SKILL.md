@@ -229,6 +229,8 @@ Build each beat's **Layout** from the edit map. First check each talking-head cl
 | `split-right` / `split-left` (screen) | Time-ranged `add_layout` `{kind: side-by-side, style: regular, position: right \| left}`. The screen is scaled to fit beside Sam; B-roll adds its `media`. |
 | `viz-full`, `viz-bubble`, `split-*` (visualization) | See step 5. |
 
+**Centre Sam in every camera box.** Wherever Sam shows in a card or half frame (`split-right`, `split-left`, `split-half`, `viz-bubble`, `screen-bubble`), his face must sit 45–55% across that box. `keepCameraFaceCentered` does nothing on `basicSubject` clips, so measure every such shot with `scripts/face_center.swift` and shift its crop, using the steps in `shot-layouts.md`. Never assume he sits centre frame.
+
 Check a 960px `get_clip_frame` inside the first range of each layout a video uses: Sam on the side the layout names, his head not cut off, and the visual readable. If a recipe needs changing, update the Tella table in `shot-layouts.md` so later edits get it right.
 
 - Every time-ranged layout uses `transitionStyle: hardCut`.
@@ -355,6 +357,16 @@ Whenever the screen is shown (terminal, Finder or folder, browser, settings, REA
 7. **One zoom per layout section.** A zoom that spans more than one b-roll layout section doesn't render: the footage shows unzoomed. Where a beat is split into several sections (re-timed in-points, swapped clips), split the zoom at every section boundary. Inner joins get `hard_cut` intro and outro, and only the outermost ends get `smooth`, so it reads as one continuous zoom.
 8. **Verify each zoom** with a 960px `get_clip_frame`: the relevant region fully in frame, nothing important cut at the edges, text readable. Adjust and re-check.
 
+### 6b. Highlight the words Sam is talking about
+
+Whenever the screen shows text that Sam reads, quotes or paraphrases (a post, an article, docs, a prompt, an answer), mark those words in yellow, `#ffe27a`, as he says them. Do it the same way on **every** such beat in the video. In video 22 the Claude answers were highlighted and the X post wasn't, and Sam noticed.
+
+- **Pages Claude built** (reading views): use `mark` styling in the page and light each mark on its sentence.
+- **Real pages and any finished recording:** draw the marks on the clip with `scripts/highlight_clip.py <clip> <marks.json> <out>` (format in its header). Get start times from the transcript (`in-point + sentence start − section start`) and text positions from a frame of the clip. Upload the result and swap the layout's `media.sourceId`, keeping the in-points and zooms. Save the marks file beside the clip as `<NN>_<name>.marks.json`.
+- Mark only the words he refers to, one passage at a time, and hold each until he moves on. End a mark before the page scrolls.
+- Never use Tella's own `add_highlight` for this: it dims the rest of the screen instead of marking text.
+- Skip screens where he talks about a button, a result or the page as a whole; a zoom or the cursor does that job.
+
 ### 7. UI sounds for Claude's recordings
 
 Claude's recordings are silent, so a click that opens a dialog or a command typed into Terminal looks dead. Add subtle UI sounds from Tella's curated catalog where the recording clicks, presses a key or types. Only do this for clips Claude recorded, which have an events file. Sam's own Tella recordings already carry their real sound, so leave them alone unless he asks.
@@ -445,6 +457,8 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
   - on camera: punch-in, badge present bottom-right;
   - each overlay: a frame ~600 ms after its start (fully in, not over Sam's face, nothing clipped) and that no more than two are up at once;
   - screen / B-roll: portrait face cam lower right with face centered, no logo, zoom framed on the relevant region;
+  - **every** shot with Sam in a box (not just one): face 45–55% across it, measured (step 4), and the box clear of the visual;
+  - **every** beat where he quotes on-screen text: the words are yellow while he says them (step 6b);
   - viz: round badge only (`viz-full`); `viz-bubble` and each split with Sam's card on the named side, his face in frame, and the visual readable;
   - background: every talking-head clip has the same one (Soft drift or Room blur), and each framed visual on an OBS clip has its rounded card behind it, with the visual still animating;
   - each viz animation→hold seam (if the hold workaround was used);

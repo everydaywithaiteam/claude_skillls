@@ -76,7 +76,13 @@ Every visualization stays a 1920×1080 file rendered at 4K. What changes is how 
 
 ### Tella (`ewai-edit-video`)
 
-Tested on 2026-12-19 on a copy of video 19 ("LAYOUT TEST – v19 first 4 min"). Sam records long-form in OBS, so in Tella his camera is the clip's own uploaded footage (`layoutSceneType: basicSubject`), not a separate camera track. Tella's own camera layouts (`camera-bubble`, `side-by-side` with the visual in the screen slot) then show the visual with **no Sam at all**, and `cameraStyle` is refused. Build the layouts like this instead. All use `transitionStyle: hardCut`; the 3840×2160 footage is cropped to a portrait card with `crop {left: 1104, right: 1104}` (keeps Sam, who sits centre frame).
+Tested on 2026-12-19 on a copy of video 19 ("LAYOUT TEST – v19 first 4 min"). Sam records long-form in OBS, so in Tella his camera is the clip's own uploaded footage (`layoutSceneType: basicSubject`), not a separate camera track. Tella's own camera layouts (`camera-bubble`, `side-by-side` with the visual in the screen slot) then show the visual with **no Sam at all**, and `cameraStyle` is refused. Build the layouts like this instead. All use `transitionStyle: hardCut`; the 3840×2160 footage is cropped to a portrait card with `crop {left: 1104, right: 1104}`. That is only the starting crop: Sam rarely sits exactly centre frame, so **centre his face in the card every time** (Sam's note on video 22, where he sat at 60%):
+
+1. Get a 1920px `get_clip_frame` in the shot and run `swift ~/.claude/skills/ewai-edit-video/scripts/face_center.swift <frame.jpg>`. Face position across the card, in % = (face x − card left) ÷ card width × 100.
+2. Shift the crop by `(face % − 50) ÷ 100 × 1632` source pixels: add it to `left`, take it off `right`, so the two still total 2208. Video 22: 60.4% → `left: 1275, right: 933`.
+3. **Leave `subject.point` alone.** Tella keeps the card where it is when the crop shifts; moving the point too slides the card under the visual. Send `layout` and `crop` together in one `update_layout`.
+4. **`split-half`** starts uncropped and shows the middle 1920 source pixels, so crop one side only: `(face % − 50) ÷ 100 × 3840` pixels off `left` when his face is right of centre, off `right` when it is left of centre. Video 22: 59.8% → `left: 360`.
+5. Check a storyboard of the whole shot. His face must average 45–55% across the card, and the card must not touch the visual. If he moves for good partway through, split the layout there and give each part its own crop.
 
 | Layout | How to build it on an OBS clip |
 | --- | --- |

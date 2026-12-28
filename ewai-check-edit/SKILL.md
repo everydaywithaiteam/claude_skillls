@@ -27,7 +27,7 @@ python3 ~/.claude/skills/ewai-check-edit/scripts/collect_evidence.py --out <fold
 ```
 
 - `--takes` are the raw OBS files, one per Tella clip, in clip order. With them the script can tell a clipped word from a clean cut.
-- **Before an export**, leave out `--video` and `--srt`. Only questions 1, 2, 4, 9, 12 and 17 can be answered, and most of 3.
+- **Before an export**, leave out `--video` and `--srt`. Only questions 1, 2, 4, 7, 9, 12 and 17 can be answered, and most of 3.
 - **Recorded in Tella, so no raw files:** check after the export with `--video`, without `--takes`.
 - After an export, use the file as it came from Tella. A length that differs from the timeline by over a second stops the script: they aren't the same edit.
 - `--report` is a text file with the edit report and the recording session's cleanup summary. Questions 15 and 16 need it.

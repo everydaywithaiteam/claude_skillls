@@ -70,5 +70,29 @@
     "photo": "121926/smiling and pointing straight at camera.jpeg"
    }
   ]
+ },
+ {
+  "video": "video 22 - stop giving steps to claude",
+  "date": "2026-12-28",
+  "thumbnails": [
+   {
+    "headline": "TOO BOSSY?",
+    "layout": "struck-words",
+    "palette": "cobalt blue + yellow",
+    "photo": "121926/thumbs down - right thumb.jpeg"
+   },
+   {
+    "headline": "IT LISTENED",
+    "layout": "before-after",
+    "palette": "warm amber + yellow",
+    "photo": "121926/smiling - headshot.JPG"
+   },
+   {
+    "headline": "WAS HE RIGHT?",
+    "layout": "scoreboard",
+    "palette": "daylight mint + red",
+    "photo": "121926/whispering.JPG"
+   }
+  ]
  }
 ]
