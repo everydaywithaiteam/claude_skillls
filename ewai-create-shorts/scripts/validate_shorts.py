@@ -100,6 +100,12 @@ TEST_TALK = re.compile(
     re.I,
 )
 
+DEAD_LINK_TALK = re.compile(
+    r"\b((in|check|see) (the|my) (description|caption|comments?|bio)|(link|linked) (is )?(below|here|in)|"
+    r"(description|comments?) below)\b",
+    re.I,
+)
+
 
 def warn(shorts: list[Short]) -> list[str]:
     """Wording checks from SKILL.md: first two seconds, titles, no test content."""
@@ -116,6 +122,12 @@ def warn(shorts: list[Short]) -> list[str]:
         hit = TEST_TALK.search(short.script)
         if hit:
             warnings.append(f"Short {n} talks about testing ('{hit.group(0)}'); show the result, not the check")
+        hit = DEAD_LINK_TALK.search(short.script)
+        if hit:
+            warnings.append(
+                f"Short {n} says '{hit.group(0)}', but viewers can't click links there; "
+                "say 'the full video is on my YouTube channel, Sam Kamela'"
+            )
     return warnings
 
 
