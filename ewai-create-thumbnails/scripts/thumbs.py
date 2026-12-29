@@ -7,6 +7,7 @@
   background  generate backgrounds through the signed-in Codex app (text prompts only, no photos)
   laptop      turn a green laptop screen into a see-through hole and report where it is
   render      render 1.html, 2.html, 3.html to 3840x2160 PNGs plus a preview sheet, then check them
+  evidence    lay out what the independent checker needs to grade the three finals
   canvas      write the Claude Design files from the same HTML
   finish      copy finals into the newest package folder and record what was used
 """
@@ -22,6 +23,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -403,6 +405,112 @@ def cmd_render(a):
         die("\n  ".join(["fix these and render again:", *problems]))
 
 
+def words_in(html):
+    """Text of a fragment, one line per element."""
+    parts = re.split(r"</?(?:div|h1|p|img|li|ul|ol|table|tr|td|svg)\b[^>]*>", re.sub(r"<br\s*/?>", " ", html))
+    parts = [re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", x))).strip() for x in parts]
+    return [x for x in parts if x]
+
+
+def newest(video, pattern):
+    """The highest _vN file or folder that matches."""
+    hits = [(int(m[1]), p) for p in video.glob(pattern) if (m := re.search(r"_v(\d+)", p.name))]
+    return max(hits)[1] if hits else None
+
+
+def cmd_evidence(a):
+    folder, out = Path(a.folder).resolve(), Path(a.out).resolve()
+    video = folder.parent
+    if out.exists() and any(out.iterdir()):
+        die(f"{out} is not empty. Use a new folder for each check.")
+    package = newest(video, "yt_production_package_v*")
+    meta = newest(package, "upload_metadata_v*.md") if package else None
+    title = re.search(r"## Recommended title\s+(.+)", meta.read_text()) if meta else None
+    if not title:
+        die("no recommended title found in the newest package's upload_metadata file")
+    frags = load(folder)
+    pngs = {n: folder / f"thumbnail_{n}.png" for n in frags}
+    for n, p in pngs.items():
+        if not p.is_file():
+            die(f"{p.name} has not been rendered")
+        if p.stat().st_mtime < (folder / f"{n}.html").stat().st_mtime:
+            die(f"{p.name} is older than {n}.html. Render again first.")
+    out.mkdir(parents=True, exist_ok=True)
+    # The Source column stays out, so past cases can't steer the checker
+    rows = [l.rstrip().rstrip("|").rsplit("|", 1)[0] + "|" for l in (SKILL / "thumbnail-checks.md").read_text().splitlines() if l.startswith("|")]
+    (out / "questions.md").write_text("Answer each question for this set of thumbnails. Yes = pass.\n\n" + "\n".join(rows) + "\n")
+
+    text = [f"Video title: {title[1].strip()}", ""]
+    row = Image.new("RGB", (20 + 980 * len(frags), 580), "#0f0f0f")
+    for i, (n, (html, _)) in enumerate(frags.items()):
+        im = Image.open(pngs[n]).convert("RGB")
+        im.resize((1920, 1080), Image.LANCZOS).save(out / f"thumbnail_{n}.jpg", quality=92)
+        # 168x94 is the smallest size on a phone. Blown up, it keeps only the detail that survives there.
+        small = im.resize((168, 94), Image.LANCZOS)
+        small.save(out / f"thumbnail_{n}_phone_actual_size.png")
+        small.resize((1008, 564), Image.BICUBIC).save(out / f"thumbnail_{n}_phone_blown_up.png")
+        corner = im.crop((2640, 1485, 3840, 2160)).resize((1200, 675), Image.LANCZOS)
+        ImageDraw.Draw(corner).rectangle((1000, 575, 1199, 674), outline="#ff00ff", width=4)      # 200x100 of a 1920x1080 frame, drawn at 1:1
+        corner.save(out / f"thumbnail_{n}_corner.jpg", quality=92)
+        row.paste(im.resize((960, 540), Image.LANCZOS), (20 + 980 * i, 20))
+        head = " ".join(words_in(re.search(r"<h1\b.*?</h1>", html, re.S)[0]))
+        rest = [t for t in words_in(re.sub(r"<h1\b.*?</h1>", "", html, flags=re.S))]
+        text += [f"Thumbnail {n}", f'  Headline: "{head}" ({len(head.split())} words)', "  Other text laid over it: " + ("; ".join(f'"{t}"' for t in rest) or "none"), ""]
+    row.save(out / "all_side_by_side.jpg", quality=90)
+    text.append("Text inside a pasted screen or photo is not listed here. Read it in the pictures.")
+    (out / "text.txt").write_text("\n".join(text) + "\n")
+    logos = sorted((SKILL / "assets/logos").glob("*.png"))
+    sheet = Image.new("RGB", (340 * len(logos), 380), "white")
+    for i, p in enumerate(logos):
+        im = ImageOps.contain(Image.open(p).convert("RGBA"), (300, 300))
+        sheet.paste(im, (20 + 340 * i, 20), im)
+        ImageDraw.Draw(sheet).text((20 + 340 * i, 335), p.stem, fill="black", font_size=28)
+    sheet.save(out / "official_logos.png")
+
+    # What the video itself says and shows, for the truth question
+    said = newest(package, "production_script_v*.md")
+    srt = sorted((video / "fcp_export").glob("*.srt"), key=lambda p: p.stat().st_mtime)
+    film = sorted((video / "fcp_export").glob("*.mp4"), key=lambda p: p.stat().st_mtime)
+    if srt:
+        lines, stamp = [], ""
+        for l in srt[-1].read_text(encoding="utf-8-sig").splitlines():
+            if "-->" in l:
+                stamp = l[3:8]
+            elif l.strip() and not l.strip().isdigit():
+                lines.append(f"[{stamp}] {l.strip()}")
+        (out / "what_the_video_says.txt").write_text("The captions of the finished video.\n" + "\n".join(lines) + "\n")
+    elif said:
+        (out / "what_the_video_says.txt").write_text("There is no finished video yet. This is the script, which can differ from what gets recorded.\n\n" + said.read_text())
+    if film:
+        film_sheets(film[-1], out)
+    else:
+        (out / "NO_VIDEO.txt").write_text("There is no finished video, so what it shows on screen is not known.\n")
+    print("title:", title[1].strip(), "| captions:", srt[-1].name if srt else "NONE", "| video:", film[-1].name if film else "NONE")
+    print("Evidence written to", out)
+
+
+def film_sheets(film, out, every=5):
+    """Contact sheets of the finished video, one frame every few seconds, with the time under each."""
+    secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(film)],
+                                capture_output=True, text=True, check=True).stdout)
+    times = list(np.arange(2, secs, every))
+    with tempfile.TemporaryDirectory() as tmp:
+        def grab(t):
+            f = Path(tmp) / f"{t:07.1f}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(film), "-frames:v", "1", "-vf", "scale=800:450", str(f)], stdin=subprocess.DEVNULL)
+            return f
+        with ThreadPoolExecutor(4) as pool:
+            frames = list(pool.map(grab, times))
+        for k in range(0, len(times), 9):
+            sheet = Image.new("RGB", (2400, 1440), "white")
+            for i, (t, f) in enumerate(zip(times[k:k + 9], frames[k:k + 9])):
+                x, y = i % 3 * 800, i // 3 * 480
+                if f.exists():
+                    sheet.paste(Image.open(f), (x, y))
+                ImageDraw.Draw(sheet).text((x + 8, y + 452), f"{int(t // 60)}:{int(t % 60):02d}", fill="black", font_size=22)
+            sheet.save(out / f"video_{k // 9 + 1:02d}.jpg", quality=85)
+
+
 def cmd_canvas(a):
     folder = Path(a.folder).resolve()
     frags = load(folder)
@@ -506,6 +614,7 @@ def main():
     p = sub.add_parser("background"); p.add_argument("out"); p.add_argument("prompt", nargs="+", help='name="description"')
     p = sub.add_parser("laptop"); p.add_argument("image"); p.add_argument("out")
     p = sub.add_parser("render"); p.add_argument("folder")
+    p = sub.add_parser("evidence"); p.add_argument("folder"); p.add_argument("--out", required=True)
     p = sub.add_parser("canvas"); p.add_argument("folder"); p.add_argument("--title", default="Thumbnails"); p.add_argument("--urls")
     p = sub.add_parser("finish"); p.add_argument("folder"); p.add_argument("--replace", action="store_true")
     a = ap.parse_args()

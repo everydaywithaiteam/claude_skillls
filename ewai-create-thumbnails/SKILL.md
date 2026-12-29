@@ -104,6 +104,20 @@ T render "<working folder>"      # thumbnail_1..3.png at 3840x2160 plus preview.
 
 It stops if a headline runs past the edge. Then look at `preview.jpg` yourself, large and at the two phone sizes: headline readable at the smallest size, nothing covering a word or his face, no stray half-words from a cropped screen, no arm cut in mid-air, light matching the scene, three clearly different thumbnails. Fix and render again until it's clean.
 
+## 6b. Independent check
+
+You made these, so you see what you meant. Have someone else grade them, before the canvas and before Sam sees them. Automatic runs do this too.
+
+1. `T evidence "<working folder>" --out <new scratch folder>` lays out the three finals at full and phone size, the title, the official logos, and the captions and frames of the finished video. Seconds, and it only reads.
+2. Start one `ewai-checker` agent with only this: "Evidence folder: <folder>. This is a set of three YouTube thumbnails for one video. Answer every question for the set. In Where, name the thumbnail number instead of a time." Add no history, no reasons and no opinion.
+3. Look at each NO yourself. Overturn one only with evidence from the thumbnail or the video, and tell Sam which.
+4. Fix the confirmed faults, render, and check once more with a new folder and a new agent. **Two rounds at most.** Then report what's left.
+5. Save each round as `<video folder>/edit_checks/<date>_thumbnails_round<N>.md`: the checker's table as it came, then what you confirmed, overturned and fixed.
+
+The questions are in [thumbnail-checks.md](thumbnail-checks.md). **Only Sam changes that file.** If a question gives a wrong answer, suggest new wording to Sam.
+
+If Sam moves things on the canvas later, run it again on the new finals, but don't undo Sam's choices: report the NOs and let Sam decide. If the agent type isn't found, say the check didn't run. Never grade them yourself instead.
+
 ## 7. Claude Design canvas
 
 So Sam can move and retype things by hand. Private to Sam's account.
@@ -132,4 +146,4 @@ This copies the three finals into the newest package folder and records the phot
 
 In `upload_metadata_vN.md`, update `## Thumbnail concepts` with the final headlines, and drop every "pending" note about thumbnails in the file, including the one under `## Upload settings / checklist`.
 
-Then show Sam `preview.jpg` and tell them: which one to upload first and why, the best rival for the A/B test, the canvas link, and any screen text you retyped. Test & Compare can only be started in YouTube Studio on a computer.
+Then show Sam `preview.jpg` and tell them: the check's result (passed, fixed, still open), which one to upload first and why, the best rival for the A/B test, the canvas link, and any screen text you retyped. Test & Compare can only be started in YouTube Studio on a computer.
