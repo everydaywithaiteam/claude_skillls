@@ -390,7 +390,7 @@ def show():
     s, l, p = rows('scores.csv'), rows('lessons.csv'), rows('practice_runs.csv')
     ask = {}
     for t in open(os.path.join(ev.HERE, '../checks.md'), encoding='utf-8'):
-        m = re.match(r'\| (\d+) \| (.*?) \|', t)
+        m = re.match(r'\|\s*(\d+)\s*\|\s*(.*?)\s*\|', t)      # an editor may pad the columns
         if m:
             ask[m[1]] = m[2]
     by = {}
