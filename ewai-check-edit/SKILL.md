@@ -34,6 +34,11 @@ python3 ~/.claude/skills/ewai-check-edit/scripts/collect_evidence.py --out <fold
 
 **Shorts.** `--out <folder> --shorts yt_shorts/*-export.mp4` makes one subfolder per Short.
 
+- The cuts and captions are read from Tella, using the video ids in `yt_shorts/tella_uploads.json`. Check before the Tella copies are deleted or edited again: a length that differs by over half a second is refused, but a caption changed after the export is not noticed.
+- Raw takes are found in `yt_shorts/` and `yt_shorts/originals/`. If they were moved, add `--takes <files>`. Without them the script can't tell a clipped word from a clean cut, least of all under music.
+- It prints one line per Short. "NO CUTS OR CAPTIONS" gives the reason, and the checker will answer "can't tell" on questions 2 and 13 for that Short.
+- Seven Shorts take about a minute and a half.
+
 If the script stops with an error, fix the inputs. Never grade without the evidence.
 
 ## 2. Start the checker

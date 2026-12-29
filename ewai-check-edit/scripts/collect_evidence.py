@@ -8,6 +8,8 @@ Long-form before export, from the raw takes and Tella's cut list:
   collect_evidence.py --out DIR --timeline T.json --takes TAKE1.mp4 TAKE2.mp4 ...   (one per clip, in clip order)
 Shorts:
   collect_evidence.py --out DIR --shorts yt_shorts/*-export.mp4
+The cuts and captions come from Tella, by the video ids in the tella_uploads.json beside the Shorts. The raw takes are
+looked for there and in originals/; if they are somewhere else, add --takes FILES.
 
 T.json is Tella get_timeline with include=["all"], saved as is.
 The script only reads its inputs. It lists suspects; it never decides pass or fail.
@@ -94,13 +96,17 @@ def speech_floor(x):
     return float(np.percentile(db, 75)) - 18      # louder than this is probably voice
 
 
-def captions(srt, words, w):
+def srt_words(srt):
     c = []
     for b in re.split(r'\n\s*\n', open(srt, encoding='utf-8-sig').read().strip()):
         l = b.split('\n')
         if len(l) < 3 or '-->' not in l[1]:
             continue
         c += [(norm(x), x) for x in ' '.join(l[2:]).split() if norm(x)]
+    return c
+
+
+def captions(c, words, w):
     a = [norm(x['w']) for x in words]
     w.write('Audio words %d, caption words %d. Whisper can mis-hear too, so judge each difference.\n' % (len(a), len(c)))
     for op, i, j, k, m in difflib.SequenceMatcher(None, a, [x[0] for x in c], autojunk=False).get_opcodes():
@@ -228,7 +234,7 @@ def across_cuts(x, segs):
     return out
 
 
-def suspects(words, x, seams, segs, out, rawcuts=()):
+def suspects(words, x, seams, segs, out, rawcuts=(), music=False):
     floor = speech_floor(x)
     second_listen(words, x, floor, out)
     with open(out + '/repeats.txt', 'w') as w:
@@ -245,8 +251,15 @@ def suspects(words, x, seams, segs, out, rawcuts=()):
     with open(out + '/seams.txt', 'w') as w:
         w.write('Q2. Every cut. "||" marks the seam. dB is the 60 ms each side; voice is above about %.0f dB.\n'
                 'LOUD means the cut lands in sound, so a word may be clipped. Whisper can guess a clipped word whole.\n' % floor)
+        spot = {q[0]: q[1:] for q in rawcuts} if music else {}
+        if music:
+            w.write('This file has background music. %s\n' % ('The dB below come from the raw take, without the music.' if rawcuts else
+                    'The dB below include it, so LOUD here proves little.'))
         for t in seams:
             l, r = level(x, t - .06, t), level(x, t, t + .06)
+            if t in spot:
+                raw, c0, c1 = spot[t]
+                l, r = level(raw, c0 - .06, c0), level(raw, c1, c1 + .06)
             w.write('%s  before %.0f dB, after %.0f dB %s  %s\n' % (ts(t), l, r,
                     'LOUD-BEFORE ' * (l > floor) + 'LOUD-AFTER' * (r > floor), around(words, t)))
         w.write('\nShort pieces kept between two cuts, or before a pause at a clip start (often a stray scrap):\n')
@@ -377,7 +390,7 @@ def longform(a, out):
     write_transcript(words, out + '/transcript.txt')
     gaps = suspects(words, x, sorted(seams), segs, out, rawcuts)
     if a.srt:
-        captions(a.srt, words, open(out + '/captions_vs_audio.txt', 'w'))
+        captions(srt_words(a.srt), words, open(out + '/captions_vs_audio.txt', 'w'))
     with open(out + '/shots.txt', 'w') as w:
         tot = {}
         for q in s:
@@ -543,23 +556,124 @@ def head_boxes(a, d, det, out):
     os.rmdir(tmp)
 
 
-def shorts(files, out):
-    for f in files:
+def tella_timeline(f):
+    """This Short's edit, read from Tella by the video id its upload saved. Returns (edit or None, why not)."""
+    man = os.path.join(os.path.dirname(os.path.abspath(f)), 'tella_uploads.json')
+    if not os.path.exists(man):
+        return None, 'there is no tella_uploads.json beside the Short'
+    e = json.load(open(man, encoding='utf-8')).get(raw_name(f))
+    if not e or not e.get('videoId'):
+        return None, 'tella_uploads.json has no entry for this Short'
+    sys.path.insert(0, HERE + '/../../ewai-edit-video/scripts')
+    import tella_upload
+    try:
+        return tella_upload.Tella(tella_upload.api_key()).call('GET', '/videos/%s/timeline?include=all' % e['videoId']), ''
+    except (RuntimeError, SystemExit) as err:
+        return None, 'Tella did not return the edit (%s)' % str(err)[:120]
+
+
+def raw_name(f):
+    return re.sub(r'-export$', '', os.path.splitext(os.path.basename(f))[0]) + '.mp4'
+
+
+def raw_take(f, takes):
+    here = os.path.dirname(os.path.abspath(f))
+    for q in list(takes or []) + [here + '/' + raw_name(f), here + '/originals/' + raw_name(f)]:
+        if os.path.basename(q) == raw_name(f) and os.path.exists(q):
+            return audio(q)
+
+
+def short_cuts(d, x, raw):
+    """Where the cuts are in the finished Short, and the same spots in the raw take."""
+    det = {c['clipId']: c for c in d['details']['clips']}
+    seams, segs, rawcuts, kept = [], [], [], []
+    for n, c in enumerate(d['clips']):
+        cuts, p = det[c['id']].get('cuts') or [], c['timelineStartMs'] / 1000
+        raw_ms = c['durationMs'] + sum(q['durationMs'] for q in cuts)
+        if raw is not None:
+            raw_ms = min(raw_ms, round(len(raw) / SR * 1000))
+        ks = kept_segments(cuts, raw_ms)
+        if n:
+            seams.append(p)
+        for i, (s, e) in enumerate(ks):
+            segs.append((p, p + e - s, i == 0))
+            kept.append((s, e))
+            p += e - s
+            if i < len(ks) - 1:
+                seams.append(p)
+                rawcuts.append((p, e, ks[i + 1][0]))
+    if raw is None:
+        return seams, segs, []
+    # The finished file is louder than the raw take, so bring the take to the same level before measuring it
+    same = np.concatenate([raw[int(s * SR):int(e * SR)] for s, e in kept])
+    raw = raw * 10 ** ((speech_floor(x) - speech_floor(same)) / 20)
+    return seams, segs, [(t, raw, s, e) for t, s, e in rawcuts]
+
+
+def shown_captions(d):
+    """Caption words as they appear on screen: (time, word), hidden ones left out."""
+    at = {c['id']: c['timelineStartMs'] for c in d['clips']}
+    return [((at[c['clipId']] + q['startTimeMs']) / 1000, q['text'])
+            for c in sorted(d['details']['clips'], key=lambda c: at[c['clipId']]) for q in c.get('words') or [] if not q.get('hidden')]
+
+
+def short_frames(f, o, secs):
+    times = list(np.arange(1, secs, 3))
+    paths = ['%s/frames/%05.1fs.jpg' % (o, t) for t in times]
+    for t, q in zip(times, paths):
+        grab(f, t, q, 'scale=540:-2')
+    r = subprocess.run(['swift', HERE + '/face.swift'] + paths, stdout=subprocess.PIPE, universal_newlines=True)
+    v = [float(l.split()[1]) for l in r.stdout.splitlines() if re.search(r' [\d.]+$', l)]
+    with open(o + '/head_position.txt', 'w') as w:
+        w.write('Q7. Head centre, %% across the frame. Pass is 45-55. Median %.1f, range %.1f-%.1f, face found in %d of %d frames.\n%s' % (
+            np.median(v) if v else -1, min(v or [-1]), max(v or [-1]), len(v), len(paths), r.stdout))
+
+
+def short_text(d, why, raw, x, words, o):
+    """Cuts, transcript and captions of one Short."""
+    seams, segs, rawcuts = short_cuts(d, x, raw) if d else ([], [], [])
+    write_transcript(words, o + '/transcript.txt')
+    suspects(words, x, seams, segs, o, rawcuts, bool(d and d['details']['video'].get('backgroundMusic')))
+    with open(o + '/seams.txt', 'a') as w:
+        if not d:
+            w.write('\nNO CUT LIST: %s. Any cuts in this Short are not shown here.\n' % why)
+        else:
+            w.write('\nThis is every cut in the Short: %d. Changes of framing anywhere else are punch-ins, not cuts.\n' % len(seams))
+            if raw is None:
+                w.write('The raw take was not found, so sound lost at a cut could not be measured.\n')
+    with open(o + '/captions_vs_audio.txt', 'w') as w:
+        if not d:
+            w.write('Q13. NO CAPTION TEXT: %s.\n' % why)
+            return
+        shown = shown_captions(d)
+        w.write('Q13. The captions burned into this Short, compared with the audio.\n')
+        if not d['details']['video']['settings'].get('subtitlesEnabled'):
+            w.write('Captions are switched OFF in this edit.\n')
+        captions([(norm(q), q) for t, q in shown if norm(q)], words, w)
+        w.write('\nEvery caption word in order, with the time each line of ten starts:\n')
+        for i in range(0, len(shown), 10):
+            w.write('%s  %s\n' % (ts(shown[i][0]), ' '.join(q for t, q in shown[i:i + 10])))
+
+
+def shorts(files, out, takes=None):
+    def load(f):
         o = os.path.join(out, os.path.splitext(os.path.basename(f))[0])
         os.makedirs(o + '/frames', exist_ok=True)
         x = audio(f)
-        words = transcribe(x)
-        write_transcript(words, o + '/transcript.txt')
-        suspects(words, x, [], [], o)
-        times = list(np.arange(1, len(x) / SR, 3))
-        paths = ['%s/frames/%05.1fs.jpg' % (o, t) for t in times]
-        with ThreadPoolExecutor(4) as ex:
-            list(ex.map(lambda z: grab(f, z[0], z[1], 'scale=540:-2'), zip(times, paths)))
-        r = subprocess.run(['swift', HERE + '/face.swift'] + paths, stdout=subprocess.PIPE, universal_newlines=True)
-        v = [float(l.split()[1]) for l in r.stdout.splitlines() if re.search(r' [\d.]+$', l)]
-        with open(o + '/head_position.txt', 'w') as w:
-            w.write('Q7. Head centre, %% across the frame. Pass is 45-55. Median %.1f, range %.1f-%.1f, face found in %d of %d frames.\n%s' % (
-                np.median(v) if v else -1, min(v or [-1]), max(v or [-1]), len(v), len(paths), r.stdout))
+        d, why = tella_timeline(f)
+        if d and abs(d['video']['durationMs'] / 1000 - len(x) / SR) > .5:
+            why = 'the edit in Tella is %.1fs and this file is %.1fs, so they are not the same edit' % (d['video']['durationMs'] / 1000, len(x) / SR)
+            d = None
+        return o, x, d, why, raw_take(f, takes) if d else None
+    with ThreadPoolExecutor(3) as ex:             # files load and frames are pulled while Whisper works
+        jobs, frames = [ex.submit(load, f) for f in files], []
+        for f, j in zip(files, jobs):
+            o, x, d, why, raw = j.result()
+            frames.append(ex.submit(short_frames, f, o, len(x) / SR))
+            short_text(d, why, raw, x, transcribe(x), o)
+            print('%s: %s' % (os.path.basename(f), 'cuts and captions read' + ('' if raw is not None else ', RAW TAKE NOT FOUND') if d else 'NO CUTS OR CAPTIONS, ' + why))
+        for q in frames:
+            q.result()
 
 
 def questions(out):
@@ -591,7 +705,7 @@ def main():
     if a.report:
         open(a.out + '/edit_report.txt', 'w').write(open(a.report, encoding='utf-8').read())
     if a.shorts:
-        shorts(a.shorts, a.out)
+        shorts(a.shorts, a.out, a.takes)
     elif a.timeline and (a.video or a.takes):
         longform(a, a.out)
     else:
