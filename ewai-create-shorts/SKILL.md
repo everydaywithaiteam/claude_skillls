@@ -166,29 +166,38 @@ Repeat these five fields for every Short in this exact order: `Title`, `Descript
 
 ## Create the Elgato Studio Voice Sync file
 
-Save `elgato-prompter-shorts-v1.txt` as UTF-8 plain text, using the same version number as the Markdown file. For each Short, in Markdown order, write a heading line `Short N` (the same number as its `## Short N`), then its `Script` line, verbatim, on the next line. Keep each script on one physical line and separate consecutive Shorts with exactly two empty lines (three LF newline characters, `\n\n\n`). End the last script with one LF and no blank lines. Leave titles and production notes in the Markdown package.
+Don't write this file by hand. Run the script once the Markdown package is final:
 
-The heading shows Sam which Short he's on. Voice Sync scrolls only as he speaks, so he can read it aloud ("Short 3"); `ewai-edit-video` uses it to match the take to its Short, then cuts it. Keep it to those two words: no title, `#`, colon or brackets.
+```bash
+python3 ~/.claude/skills/ewai-create-shorts/scripts/build_prompter.py \
+  --markdown /absolute/path/to/youtube-shorts-package-vN.md \
+  --library-name "vNN shorts"
+```
+
+It writes the same text to two places:
+
+- **`elgato-prompter-shorts-vN.txt`** beside the package, with the same version number. `ewai-edit-video` reads it to correct captions, and Sam can paste it into Elgato Studio.
+- **Elgato Studio's Scripts library** (`~/Documents/Elgato Studio/Scripts/`), where a new file shows up at once, so Sam doesn't have to paste anything. Name it the way Sam does: `vNN shorts` for a long-form video (e.g. `v19 shorts`), or a few words for a standalone batch (e.g. `atomic habits shorts`). For a later package version, add it: `v19 shorts v2`. A name already taken gets the next free ` v2`, ` v3`, since the file may hold Sam's own edits. If the folder doesn't exist, the script skips it: say so.
+
+Each Short is a `Short N` heading, an empty line, and the spoken `Script` line, verbatim:
 
 ```text
 Short 1
+
 I built a tool to check the audio on my videos.
 
+⠀
+
+⠀
 
 Short 2
+
 I wanted to see why my exported videos sounded quiet.
 ```
 
-### Put the script straight into Elgato Studio
-
-Don't make Sam copy the `.txt` into Elgato Studio: a paste loses the gaps between Shorts, and he has to add them back by hand. Elgato Studio keeps its scripts as Markdown files in `~/Documents/Elgato Studio/Scripts/` and shows any new file there in its Scripts library at once. After validation passes, write the same scripts into that folder as a new `.md` file:
-
-- Each script under its own `## Short N` heading, in order, with a `---` line between consecutive Shorts (`## Short 1\n\nscript\n\n---\n\n## Short 2\n\nscript`), ending with one LF. Elgato shows `---` as a divider line, which Voice Sync skips because it has no words.
-- Name it the way Sam names his scripts: `vNN shorts.md` for a long-form video (e.g. `v19 shorts.md`), or a few words for a standalone batch (e.g. `atomic habits shorts.md`). For a later package version, add it: `v19 shorts v2.md`.
-- Never overwrite a file that's already there, since it may hold Sam's own edits. If the name is taken, add the next free ` v2`, ` v3`.
-- If the folder doesn't exist, skip this step and say so.
-
-Keep the `.txt` in `yt_shorts/` as well: `ewai-edit-video` reads it to correct captions.
+- **The gaps:** Elgato Studio reads text as Markdown, pasted or from a file, and Markdown drops empty lines. So the two blank lines between Shorts each hold an invisible character (U+2800), which survives the paste and shows as an empty line on the prompter. Don't replace them with plain empty lines, spaces or non-breaking spaces: those disappear.
+- **The heading** shows Sam which Short he's on. Voice Sync scrolls only as he speaks, so he can read it aloud ("Short 3"); `ewai-edit-video` uses it to match the take to its Short, then cuts it.
+- Titles and production notes stay in the Markdown package.
 
 ## Validate before delivery
 
@@ -205,4 +214,4 @@ Set `--expected-count` to the requested number of Shorts. Fix every reported err
 
 Review each Short in isolation, hiding the main video and the other scripts. For a build Short, confirm that a new viewer can identify the problem, what Sam built, the basic workflow, and the useful output or benefit. For a book or creator Short, confirm the idea, the spoken credit right after the hook, the credit in the description, and that nothing is presented as Sam's own experience unless he said so. When source code is published, confirm a spoken availability mention and the exact repository URL in that Short’s description. Rewrite anything that requires the main video to make sense. The format validator does not replace this editorial check.
 
-Return the two absolute saved paths, the name of the script now in Elgato Studio's Scripts library, and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the Voice Sync formatting with a `Short N` heading over each script. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`. In package mode, also remind Sam to choose the long video as each Short's **Related video** in YouTube Studio when uploading: it's the clickable way from a Short to the long video.
+Return the two absolute saved paths, the name of the script now in Elgato Studio's Scripts library, and a concise note confirming the number of Shorts, the upload-ready Markdown fields, and the Voice Sync formatting with a `Short N` heading over each script and two blank lines between Shorts. Then name the next step: record the takes in OBS, in 4K landscape (`ewai-edit-video` crops them to vertical), into that `yt_shorts/` folder, numbered by Short (`vNN K - Short_…` for a video, `K …` for standalone), then `/ewai-edit-video`. In package mode, also remind Sam to choose the long video as each Short's **Related video** in YouTube Studio when uploading: it's the clickable way from a Short to the long video.
