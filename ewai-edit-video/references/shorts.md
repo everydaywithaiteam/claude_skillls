@@ -22,7 +22,7 @@ It contains:
 | File | What it's for |
 |---|---|
 | `vNN K - <OBS scene name>_<timestamp>.mp4` (e.g. `v17 3 - LongForm_2026-12-08 15-57-11.mp4`) | The raw OBS take for short K. The leading `K` pairs it with `## Short K` in the package. |
-| `elgato-prompter-shorts-vN.txt` | The prompter script: one paragraph per short, in order, separated by blank lines, each under a `Short K` heading line (none in video 22 and before). Use the paragraph to correct caption words; the heading is a label, not part of the script. |
+| `elgato-prompter-shorts-vN.txt` | The prompter script: one paragraph per short, in order, separated by blank lines (some hold an invisible U+2800 character; ignore it), each under a `Short K` heading line (none in video 22 and before). Use the paragraph to correct caption words; the heading is a label, not part of the script. |
 | `youtube-shorts-package-vN.md` | `## Short K` → `### Title`, `### Script`, `### On-screen phrases`. Use the **title** to name the Tella video and the **on-screen phrases** for the text pop-ups. The description and tags are for `ewai-publish-video`, not for editing. |
 | `originals/` | Where raw takes go once their edit is exported (step 8). Ignore any files already in it. |
 | Photos or screenshots (`*.jpeg`, `*.png`, e.g. Sam's iPhone shots of device states) | Still images Sam wants shown. Use them as full-screen scenes (step 4b). Leave them where they are. |
