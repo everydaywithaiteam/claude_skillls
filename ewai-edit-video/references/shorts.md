@@ -136,7 +136,7 @@ Use Sam's YouTube Audio Library tracks, not Tella's built-in ones. The default i
 
 Use these only when Sam asks to try them, or on one short per batch to show him. Say which short got which.
 
-- **Phrase behind Sam:** put the hook phrase on `depth: behind_presenter`, overlapping the top of his head (`yPct ~6`). Tella mattes him out, so the text sits between the wall and Sam.
+- **Phrase behind Sam:** put the hook phrase on `depth: behind_presenter`, overlapping the top of his head (`yPct ~6`). Tella mattes him out, so the text sits between the wall and Sam. Shorts only: Sam finds it too tacky for long-form (2027-01-02).
 - **Pop sounds:** add a `ui-reveal` or `tick` sound effect (volume 0.25) as each phrase appears.
 - **Single-word captions:** `captionGrouping: singleWord` at `captionFontSize 110`, for a faster, punchier read.
 - **Eye contact:** `eyeContact` only works on Tella camera recordings, not uploaded OBS files, so it can't be used here.
