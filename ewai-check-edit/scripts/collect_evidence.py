@@ -295,7 +295,7 @@ def suspects(words, x, seams, segs, out, rawcuts=(), music=False):
         w.write('Q4. Phrases that look like spoken prompter labels or notes to himself.\n')
         text = ' '.join(q['w'] for q in words)
         pos = np.cumsum([0] + [len(q['w']) + 1 for q in words])
-        for m in re.finditer(r"(?i)\b(on camera|screen recording|visuali[sz]ation \w+|b[- ]?rolls?|be roll|section \w+|testing|what's the next|where's the|let me (redo|start)|start over|one more time|scratch that)\b", text):
+        for m in re.finditer(r"(?i)\b(on camera|screen recording|visuali[sz]ation \w+|b[- ]?rolls?|be roll|section \w+|short (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)|testing|what's the next|where's the|let me (redo|start)|start over|one more time|scratch that)\b", text):
             i = int(np.searchsorted(pos, m.start(), 'right')) - 1
             w.write('%s  %s\n' % (ts(words[i]['s']), ' '.join(q['w'] for q in words[max(0, i - 6):i + 10])))
     return gaps

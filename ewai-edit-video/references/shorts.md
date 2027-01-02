@@ -22,12 +22,12 @@ It contains:
 | File | What it's for |
 |---|---|
 | `vNN K - <OBS scene name>_<timestamp>.mp4` (e.g. `v17 3 - LongForm_2026-12-08 15-57-11.mp4`) | The raw OBS take for short K. The leading `K` pairs it with `## Short K` in the package. |
-| `elgato-prompter-shorts-vN.txt` | The prompter script: one paragraph per short, in order, separated by blank lines. Use it to correct caption words. |
+| `elgato-prompter-shorts-vN.txt` | The prompter script: one paragraph per short, in order, separated by blank lines (some hold an invisible U+2800 character; ignore it), each under a `Short K` heading line (none in video 22 and before). Use the paragraph to correct caption words; the heading is a label, not part of the script. |
 | `youtube-shorts-package-vN.md` | `## Short K` → `### Title`, `### Script`, `### On-screen phrases`. Use the **title** to name the Tella video and the **on-screen phrases** for the text pop-ups. The description and tags are for `ewai-publish-video`, not for editing. |
 | `originals/` | Where raw takes go once their edit is exported (step 8). Ignore any files already in it. |
 | Photos or screenshots (`*.jpeg`, `*.png`, e.g. Sam's iPhone shots of device states) | Still images Sam wants shown. Use them as full-screen scenes (step 4b). Leave them where they are. |
 
-Sam sometimes saves the takes elsewhere (v18: `fcp_export/shorts/`) or mislabels one (v18 had two `v18 1 -` files, the second being Short 2). Transcribe the first seconds of each take (`mlx_whisper`), match it to its `## Short K`, rename it if needed, and move the takes into `yt_shorts/`. Use the highest `vN` of the script and the package. Skip a raw file that already has a `…-export.mp4` beside it, unless Sam asks to redo it. Running this flow is the go-ahead for the whole batch: don't stop between shorts to confirm anything, except at the first-run look check below.
+Sam sometimes saves the takes elsewhere (v18: `fcp_export/shorts/`) or mislabels one (v18 had two `v18 1 -` files, the second being Short 2). Transcribe the first seconds of each take (`mlx_whisper`), match it to its `## Short K` (Sam may say the number first, "Short 3"; if it disagrees with the script he then reads, go by the script), rename it if needed, and move the takes into `yt_shorts/`. Use the highest `vN` of the script and the package. Skip a raw file that already has a `…-export.mp4` beside it, unless Sam asks to redo it. Running this flow is the go-ahead for the whole batch: don't stop between shorts to confirm anything, except at the first-run look check below.
 
 ## The look (house style)
 
@@ -76,7 +76,7 @@ If the script says there's no API key, check that `~/.config/tella/.env` still h
 
 Same order as long-form step 2, with these differences for shorts:
 
-1. **Trim the head and tail.** OBS captures 1–3 s of silence plus Sam reaching for the mouse before the first word and after the last. Cut from 0 to ~150 ms before the first word, and from ~250 ms after the last word to the end.
+1. **Trim the head and tail.** OBS captures 1–3 s of silence plus Sam reaching for the mouse before the first word and after the last. Cut from 0 to ~150 ms before the first word, and from ~250 ms after the last word to the end. If Sam reads the prompter heading aloud ("Short 3.", "Short three"), it's a slate: the first word is the one after it, so cut the heading too, and every repeat of it before a retake. It must never be heard or show in the captions.
 2. **Retakes and restarts** (`cut_clip_by_transcript`): Sam sometimes stops mid-short and restarts the paragraph. Keep the last complete take of each sentence, and compare against the paragraph in the prompter script. Long silences can be a restart or just pre-roll (v16 short 7 had ~17 s of silence before the first word, and no take in it). Check the words on both sides. Watch for repeated phrases at the end of a line, e.g. "…if the next | if the next import fails": keep the second one.
 3. `remove_fillers`, then `remove_silences` with `mode: natural`. Shorts should feel tight. If gaps over ~450 ms remain between sentences, cut them down to ~200 ms with `cut_clip`.
    - Silence removal can swallow a short word right after a cut false start (v17 short 6 lost "The"). Check `get_audio_levels` at each seam. If the word is audible but the transcript mis-timed it, fix the caption text instead of moving the cut. Never cut inside a sentence where it clips a word.

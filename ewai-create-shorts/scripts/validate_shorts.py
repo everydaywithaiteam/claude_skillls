@@ -11,7 +11,11 @@ from pathlib import Path
 
 
 SHORT_HEADING = re.compile(r"^## Short (\d+)$")
-PROMPTER_SEPARATOR = "\n\n\n"
+# Elgato Studio reads pasted text and script files as Markdown, which drops empty lines. A line
+# holding U+2800 (a blank character) survives the paste and the prompter display, and has no words
+# for Voice Sync. A space or non-breaking space doesn't: the display trims it away.
+BLANK_LINE = "\u2800"
+PROMPTER_SEPARATOR = f"\n\n{BLANK_LINE}\n\n{BLANK_LINE}\n\n"
 MARKDOWN_FIELDS = ("Title", "Description", "Tags", "Script", "On-screen phrases")
 
 
@@ -77,18 +81,29 @@ def parse_markdown(path: Path) -> list[Short]:
     return shorts
 
 
+def render_prompter(scripts: list[tuple[int, str]]) -> str:
+    return PROMPTER_SEPARATOR.join(f"Short {number}\n\n{script}" for number, script in scripts) + "\n"
+
+
 def parse_prompter(path: Path) -> list[str]:
     text = path.read_bytes().decode("utf-8")
     if not text.endswith("\n"):
         raise ValueError("The final script must end with one LF newline.")
 
-    scripts = text[:-1].split(PROMPTER_SEPARATOR)
-    for number, script in enumerate(scripts, start=1):
+    scripts: list[str] = []
+    for number, block in enumerate(text[:-1].split(PROMPTER_SEPARATOR), start=1):
+        heading, _, script = block.partition("\n\n")
+        if heading != f"Short {number}":
+            raise ValueError(
+                f"block {number} must start with the heading line 'Short {number}'; "
+                f"found {heading[:40]!r}. Write the file with build_prompter.py."
+            )
         if not script or script != script.strip() or script.splitlines() != [script]:
             raise ValueError(
-                f"Short {number} must be one spoken line, with exactly two empty "
-                "lines between scripts and no leading or trailing blank lines."
+                f"Short {number} must be its heading, an empty line and one spoken line, with two "
+                "blank-character lines between Shorts. Write the file with build_prompter.py."
             )
+        scripts.append(script)
     return scripts
 
 
@@ -220,7 +235,7 @@ def main() -> int:
     print(
         f"Validated {args.expected_count} Shorts: upload-ready Markdown field order, "
         "comma-separated tags, on-screen phrases, matching spoken scripts, and "
-        "two empty lines between Prompter scripts are correct."
+        "numbered Prompter headings, and gaps that survive pasting into Elgato Studio are correct."
     )
     return 0
 
