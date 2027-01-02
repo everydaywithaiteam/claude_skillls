@@ -38,6 +38,8 @@ Pick the best one to three. If none is left, update the log (section 5), report 
 4. **Show before and after.** Split the shot at a sentence end with `split_clip` and change only the second half. A video overlay keeps playing across a split, but adding it again restarts it. Read the layout and overlay IDs again after splitting.
 5. **Label each part** bottom left with a small text overlay: `TEST 2, before: framed card`.
 
+Sam's taste so far: he turned down the title behind him for long-form ("too tacky") and the cut-out over a graphic. He liked the color change. Lean toward quiet improvements over showy effects.
+
 What the first run (January 2027) found:
 
 - **Cut-out over a graphic:** a `custom` layout with `subject.shape: cutout`, and the graphic's overlay on `depth: behind_presenter`. Send `crop: null` to drop the old card crop. Objects touching Sam's outline, like a pillow, get cut out with him.
