@@ -11,6 +11,7 @@ Personal Claude Code skills for the Everyday With AI channel.
 | `ewai-edit-video` | Edit recordings in Tella, record missing screen/B-roll beats, export |
 | `ewai-check-edit` | Independent check of a finished edit: a script measures it, then a separate read-only agent answers Sam's yes/no questions in `checks.md`. Keeps the score history, learns from what Sam changed after each handover, and holds practice edits |
 | `ewai-coach-edits` | The coach: reads the edit scores and lessons, suggests one small change to `ewai-edit-video`, tests it on a copy against past edits, and changes nothing until Sam says yes. Never edits `checks.md` |
+| `ewai-scout-tella` | Monthly: reads Tella's changelog, tries the best new features on a private one-minute copy of the latest published video, and adds only what Sam approves to `ewai-edit-video` |
 | `ewai-create-thumbnails` | Three finished 4K thumbnails per video from Sam's headshots, real screens and generated backgrounds, checked by `ewai-checker` against the questions in `thumbnail-checks.md`, plus a Claude Design canvas |
 | `ewai-create-shorts` | Shorts package + Elgato prompter file in `yt_shorts/`, from a long-form package or standalone (a book, a creator's video, something Sam did) |
 
