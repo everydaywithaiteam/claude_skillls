@@ -215,6 +215,11 @@ python3 -c "import random; print(random.choice(['Soft drift', 'Room blur']))"
 - Set it with `update_clip` `background` on every talking-head clip, including any added later. The values, and the rounded card that goes behind each framed visual, are under "Background and visual card" in `shot-layouts.md`.
 - If the Soft drift source ID ever fails, upload `~/Desktop/Everyday With AI/Tella presets/backgrounds/soft_drift.mp4` again with `tella_upload.py assets` and update the ID in `shot-layouts.md`. If the file is gone too, `scripts/make_background.py` renders it.
 
+**Color (long-form):** on every OBS talking-head clip (`basicSubject`), including any added later, `set_clip_filters` with `screen: {temperature: -0.28, contrast: 0.2, shadows: -0.15, vibrance: 0.15}`. Sam approved this look on video 20's footage (2027-01-02): slightly cooler, with more contrast.
+
+- Use `screen`, not `camera`: his OBS footage is the clip's own recording. It changes only his picture. Screen recordings and visuals placed as layout media keep their colors (tested).
+- The values suit his usual room and light. If one 960px frame shows blue or grey skin, or he filmed somewhere else, soften or skip it and say so in the report.
+
 Build each beat's **Layout** from the edit map. First check each talking-head clip's `layoutSceneType` (`get_timeline` with `include: [layouts]`):
 
 - **`basicSubject`** (Sam's OBS recordings, the usual case since video 19): the camera is the clip's own footage. Tella's camera layouts show no Sam on these clips. Use the tested recipes in the Tella table of `ewai-create-yt-script-package/references/shot-layouts.md`: a `custom` layout that crops Sam to a card, plus the visual or screen as a media overlay beside it, and `side-by-side` `even` with the visual in the `camera` slot for `split-half`.
@@ -461,6 +466,7 @@ Add `add_blur` over each one. Blur coordinates are % of the screen footage. Conv
   - **every** beat where he quotes on-screen text: the words are yellow while he says them (step 6b);
   - viz: round badge only (`viz-full`); `viz-bubble` and each split with Sam's card on the named side, his face in frame, and the visual readable;
   - background: every talking-head clip has the same one (Soft drift or Room blur), and each framed visual on an OBS clip has its rounded card behind it, with the visual still animating;
+  - color: every OBS talking-head clip has the same filter (`get_clip_filters`), and his skin looks natural;
   - each viz animation→hold seam (if the hold workaround was used);
   - each Claude-recorded beat: `list_sound_effects` matches the generated ops, and a frame at a click's time shows the reaction (dialog open, row selected).
 - `get_storyboard` across the whole video, and the final duration via `get_timeline`.
