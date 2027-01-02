@@ -82,13 +82,20 @@ def parse_prompter(path: Path) -> list[str]:
     if not text.endswith("\n"):
         raise ValueError("The final script must end with one LF newline.")
 
-    scripts = text[:-1].split(PROMPTER_SEPARATOR)
-    for number, script in enumerate(scripts, start=1):
+    scripts: list[str] = []
+    for number, block in enumerate(text[:-1].split(PROMPTER_SEPARATOR), start=1):
+        heading, _, script = block.partition("\n")
+        if heading != f"Short {number}":
+            raise ValueError(
+                f"block {number} must start with the heading line 'Short {number}'; "
+                f"found {heading[:40]!r}."
+            )
         if not script or script != script.strip() or script.splitlines() != [script]:
             raise ValueError(
-                f"Short {number} must be one spoken line, with exactly two empty "
-                "lines between scripts and no leading or trailing blank lines."
+                f"Short {number} must be its heading and then one spoken line, with exactly "
+                "two empty lines between Shorts and no leading or trailing blank lines."
             )
+        scripts.append(script)
     return scripts
 
 
@@ -220,7 +227,7 @@ def main() -> int:
     print(
         f"Validated {args.expected_count} Shorts: upload-ready Markdown field order, "
         "comma-separated tags, on-screen phrases, matching spoken scripts, and "
-        "two empty lines between Prompter scripts are correct."
+        "numbered Prompter headings with two empty lines between Shorts are correct."
     )
     return 0
 
